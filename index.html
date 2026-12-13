@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rumbo</title>
-<meta name="claude:search" content="Rumbo, entrenador personal de rutina y hábitos para un testigo de Jehová, de estilo sobrio con tarjetas blancas sobre fondo crema, acento azul y cabecera con degradado azul violeta. Al entrar hace un examen de partida tarjeta a tarjeta (sueño, comida, ejercicio, ánimo, familia, pareja, amigos, estudios semipresenciales, vida espiritual, precursorado, PPAM y PPOC), dibuja una rueda de la vida y crea un horario semanal con hábitos que empiezan pequeños. Programa de 12 semanas con 2 o 3 objetivos concretos por semana, consejo diario y cierre del día con tres cosas buenas. Secciones que se deslizan de lado: Hoy, Semana, Hábitos, Predicación y Mi plan, con pocas opciones a la vista y el resto en un menú de tres puntos. Sincroniza con Google Calendar. Parecido a una agenda o planificador de hábitos. Incluye un planificador de predicación con meta mensual y margen de seguridad (previsión de horas y cuántas salidas faltan), un calendario semanal por horas con navegación entre semanas, una calculadora de sueño según la edad, exportación a PDF e impresión, y un chat en el que Rumbo añade y cambia actividades.">
+<meta name="claude:search" content="Rumbo, entrenador personal de rutina y hábitos para un testigo de Jehová, de estilo sobrio con tarjetas blancas sobre fondo crema, acento azul y cabecera con degradado azul violeta. Al entrar hace un examen de partida tarjeta a tarjeta (sueño, comida, ejercicio, ánimo, familia, pareja, amigos, estudios semipresenciales, vida espiritual, precursorado, PPAM y PPOC), dibuja una rueda de la vida y crea un horario semanal con hábitos que empiezan pequeños. Programa de 12 semanas con 2 o 3 objetivos concretos por semana, consejo diario y cierre del día con tres cosas buenas. Secciones que se deslizan de lado: Hoy, Semana, Hábitos, Predicación y Mi plan, con pocas opciones a la vista y el resto en un menú de tres puntos. Sincroniza con Google Calendar. Parecido a una agenda o planificador de hábitos. Incluye un planificador de predicación con meta mensual y margen de seguridad (previsión de horas y cuántas salidas faltan), un calendario semanal por horas con navegación entre semanas, una calculadora de sueño según la edad, exportación a PDF e impresión, un calendario mensual de predicación, lectura de la foto del cuadrante de PPOC/PPAM para añadir tus turnos, y un chat en el que Rumbo añade y cambia actividades.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -485,7 +485,10 @@ b.ok{color:var(--verde)}b.warn{color:var(--rojo)}
 .typing i{width:7px;height:7px;border-radius:50%;background:var(--soft);animation:blink 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes blink{50%{opacity:.25}}
-.ask{display:flex;align-items:flex-end;gap:8px;border:1px solid var(--line2);border-radius:24px;padding:6px 6px 6px 14px;background:var(--card)}
+.attb{flex:none;width:40px;height:40px;border:0;background:none;border-radius:50%;color:var(--soft);cursor:pointer;display:grid;place-items:center}.attb:hover{background:var(--tint);color:var(--acc)}.attb svg{width:22px;height:22px}
+.rrow{display:flex;align-items:center;gap:12px;padding:10px 4px;cursor:pointer;width:100%}.rrow input{width:20px;height:20px;flex:none;accent-color:var(--acc)}.rrow>span:nth-of-type(2){flex:1}.rrow em{font-style:normal;font-weight:600}.rrow.dim{opacity:.6}.rlist{max-height:52vh;overflow:auto}.warn{color:#b3261e}
+.cload{display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px 0;text-align:center}.spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--acc);animation:sp 0.9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.ask{display:flex;align-items:flex-end;gap:8px;border:1px solid var(--line2);border-radius:24px;padding:6px 6px 6px 4px;background:var(--card)}
 .ask textarea{border:0;min-height:0;height:40px;resize:none;padding:9px 0;outline:none!important;background:none}
 .send{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--grad);color:#fff;display:grid;place-items:center;cursor:pointer}
 .send:disabled{opacity:.5}.send svg{width:20px;height:20px}
@@ -616,7 +619,7 @@ b.ok{color:var(--verde)}b.warn{color:var(--rojo)}
  <div class="sh-h chath"><span class="av" id="chatAv"></span><div style="flex:1"><h3>Rumbo</h3><small class="meta">Tu entrenador personal</small></div><button class="ib" type="button" id="chatX" aria-label="Cerrar">✕</button></div>
  <div class="msgs" id="msgs" aria-live="polite"></div>
  <div class="chips ideas" id="ideas"></div>
- <form class="ask" id="ask"><textarea id="q" rows="1" placeholder="Escribe a Rumbo…"></textarea><button type="button" class="btn sm mic" id="mic1" hidden aria-pressed="false">Dictar</button><button type="submit" class="send" id="go" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+ <form class="ask" id="ask"><button type="button" class="attb" id="att" aria-label="Subir foto del cuadrante" title="Subir foto del cuadrante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></button><textarea id="q" rows="1" placeholder="Escribe a Rumbo…"></textarea><button type="button" class="btn sm mic" id="mic1" hidden aria-pressed="false">Dictar</button><button type="submit" class="send" id="go" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
 </div></dialog>
 
 <!-- EXAMEN (pantalla completa) -->
@@ -705,7 +708,7 @@ const rutina=()=>showEx?EX:S.rutina;
 
 
 /* ================= icons, sheets & menus ================= */
-const ICO={plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',redo:'<path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',down:'<path d="M12 5v14M6 13l6 6 6-6"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',check:'<path d="M5 12l5 5 9-10"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',pdf:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/>',print:'<path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/>',sync:'<path d="M4 4v6h6M20 20v-6h-6"/><path d="M20 10A8 8 0 0 0 6 6L4 10M4 14a8 8 0 0 0 14 4l2-4"/>'};
+const ICO={img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',redo:'<path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',down:'<path d="M12 5v14M6 13l6 6 6-6"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',check:'<path d="M5 12l5 5 9-10"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',pdf:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/>',print:'<path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/>',sync:'<path d="M4 4v6h6M20 20v-6h-6"/><path d="M20 10A8 8 0 0 0 6 6L4 10M4 14a8 8 0 0 0 14 4l2-4"/>'};
 const svgI=(k,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w||2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
 const CHECK=svgI('check',3);
 function openDlg(html){$('dlgIn').innerHTML=html;const d=$('dlg');if(!d.open)d.showModal();for(const b of d.querySelectorAll('[data-close]'))b.onclick=closeDlg}
@@ -734,6 +737,7 @@ const MENUS={
  habitos:()=>sheetMenu('Hábitos',[{l:'Nuevo hábito',d:'Con escalones de pequeño a grande',ic:'plus',f:()=>habDialog(null)}]),
  predicacion:()=>sheetMenu('Predicación',[
   {l:'Registrar tiempo',ic:'plus',f:prediSheet},
+  {l:'Subir cuadrante (foto)',d:'Rumbo lee el programa y añade tus turnos',ic:'img',f:()=>importSheet(null)},
   {l:'Añadir una salida',d:'A tu plan de cada semana o un día concreto',ic:'cal',f:()=>outingSheet(null)},
   {l:'Guardar en PDF',ic:'pdf',f:()=>exportPDF(false)},
   {l:'Copiar el informe del mes',d:'Para enviárselo a tu superintendente de grupo',ic:'copy',f:copyReport}]),
@@ -1349,16 +1353,17 @@ function renderPCal(){
  for(const x of mp.days){const past=x.date<mp.today;
   cells+=`<button type="button" class="pc-d${x.date===mp.today?' today':''}${past?' past':''}${sel&&sel.has(x.date)?' sel':''}" data-pd="${x.date}" aria-label="${x.day}: ${x.os.length?x.os.map(o=>o.title+' '+o.start).join(', '):'sin salidas'}${x.lg?', registrado '+fmtH(x.lg)+' h':''}"><b>${x.day}</b>${x.os.map(o=>`<i class="${o.date?'once':''}"><span>${esc(SHORT(o.title))} </span>${fmtH(dur(o))}h</i>`).join('')}${x.lg?`<u>✓ ${fmtH(x.lg)}h</u>`:''}</button>`}
  const left=tg?tg*60-mp.total:0;
- $('pCal').innerHTML=`<div class="cab"><div><h2>Calendario de predicación</h2><p class="sub">Toca un día para añadir una salida. Para varios a la vez, usa «Elegir varios días».</p></div></div>
+ $('pCal').innerHTML=`<div class="cab"><div><h2>Calendario de predicación</h2><p class="sub">Toca un día para añadir una salida, elige varios a la vez, o sube la foto del cuadrante y Rumbo añade tus turnos.</p></div></div>
  <div class="pc-nav"><button class="ib" type="button" data-pm="-1" aria-label="Mes anterior">‹</button><b>${ttl}</b><button class="ib" type="button" data-pm="1" aria-label="Mes siguiente">›</button></div>
  <div class="pc-sum"><span><b>${fmtH(mp.logged)} h</b> hechas</span><span><b>${fmtH(mp.plan)} h</b> planificadas</span><span class="${tg?(left<=0?'ok':'warn'):''}"><b>${fmtH(mp.total)} h</b> ${tg?(left<=0?'¡llegas a tus '+tg+' h!':'de '+tg+' h · faltan '+fmtH(left)):'al terminar el mes'}</span></div>
  <div class="pc-grid">${DAYS.map(x=>`<small>${x.slice(0,2)}</small>`).join('')}${cells}</div>
  <div class="pc-foot">${sel?`<span class="meta"><b>${sel.size}</b> ${sel.size===1?'día elegido':'días elegidos'}</span><span class="sp"></span><button class="btn" type="button" id="pcCancel">Cancelar</button><button class="btn main" type="button" id="pcGo" ${sel.size?'':'disabled'}>Añadir salida</button>`
-  :`<span class="pc-leg"><i></i>Cada semana <i class="once"></i>Solo ese día <u>✓</u>Registrado</span><span class="sp"></span><button class="btn" type="button" id="pcMulti">Elegir varios días</button>`}</div>`;
+  :`<span class="pc-leg"><i></i>Cada semana <i class="once"></i>Solo ese día <u>✓</u>Registrado</span><span class="sp"></span><button class="btn" type="button" id="pcImg">${svgI('img')}Subir cuadrante</button><button class="btn" type="button" id="pcMulti">Elegir varios días</button>`}</div>`;
 }
 $('pCal').onclick=e=>{
  const nv=e.target.closest('[data-pm]');if(nv){pCur=new Date(pCur.getFullYear(),pCur.getMonth()+ +nv.dataset.pm,1);renderPredi();return}
  if(e.target.closest('#pcMulti')){pcSel=new Set();renderPCal();return}
+ if(e.target.closest('#pcImg')){importSheet(null);return}
  if(e.target.closest('#pcCancel')){pcSel=null;renderPCal();return}
  if(e.target.closest('#pcGo')){const ds=[...pcSel].sort();if(ds.length)pDaySheet(ds);return}
  const b=e.target.closest('[data-pd]');if(!b)return;const date=b.dataset.pd;
@@ -1394,6 +1399,66 @@ function pDaySheet(dates){
  $('qOk').onclick=()=>{const st=$('qS').value||'10:00',et=$('qE').value||'12:00',base={title:tipo,start:st,end:et,cat:'predicacion'};
   const vs=$('qR').checked?[{...base,id:uid(),days:wds}]:dates.map(x=>({...base,id:uid(),date:x,days:[(parseYmd(x).getDay()+6)%7]}));
   closeDlg();pcSel=null;setAll('rutina',[...rutina().map(x=>({...x})),...vs],vs.length>1?`${vs.length} salidas añadidas`:'Salida añadida: '+tipo)};
+}
+
+/* ================= CUADRANTE: leer una foto y añadir mis turnos ================= */
+const pickImg=()=>new Promise(ok=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>ok(i.files&&i.files[0]||null);i.click()});
+async function shrinkImg(f){
+ try{const bm=await createImageBitmap(f),k=Math.min(1,2400/Math.max(bm.width,bm.height));if(k===1&&f.size<4e6)return f;
+  const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+  return await new Promise(ok=>c.toBlob(b=>ok(b||f),'image/jpeg',.9))}catch(e){return f}
+}
+function importSheet(file){
+ const p=profile()||{},nm=p.cname||p.name||'';
+ if(!sample){openDlg(sheetHead('Subir cuadrante')+`<p>Para leer la foto del cuadrante, Rumbo necesita la IA de Claude, y solo funciona cuando abres Rumbo dentro de claude.ai.</p><p class="meta">Mientras tanto, puedes añadir tus días tocándolos en el calendario de Predicación.</p><div class="row sh-f"><span class="sp"></span><button class="btn main" type="button" data-close>Entendido</button></div>`);return}
+ openDlg(sheetHead('Subir cuadrante')+`<p style="margin-top:0">Sube una foto o captura del programa de predicación y Rumbo añadirá los días en los que sales tú.</p>
+ <label class="f">¿Cómo apareces en el cuadrante?<input id="cN" maxlength="60" value="${esc(nm)}" placeholder="Ej.: Manuel Carrera" autocomplete="name"></label>
+ <p class="meta" style="margin:-4px 0 12px">Pon tu nombre y apellido tal como suele salir. Si sales con otra forma (por ejemplo «Hno. Carrera»), escríbela también separada por comas.</p>
+ <div class="f" id="cFW">Imagen<div class="row"><button class="btn" type="button" id="cPick">${svgI('plus')}${file?'Cambiar imagen':'Elegir imagen'}</button><span class="meta" id="cFile">${file?esc(file.name||'Imagen lista'):'Ninguna todavía'}</span></div></div>
+ <label class="qrep"><input type="checkbox" id="cDisp"><span>Añadir también los turnos «según disponibilidad»</span></label>
+ <div class="row sh-f"><span class="sp"></span><button class="btn main" type="button" id="cGo" ${file?'':'disabled'}>Leer cuadrante</button></div>`);
+ $('cPick').onclick=async()=>{const f=await pickImg();if(f){file=f;$('cFile').textContent=f.name||'Imagen lista';$('cGo').disabled=false;$('cPick').lastChild.textContent='Cambiar imagen'}};
+ $('cGo').onclick=async()=>{
+  const name=$('cN').value.trim(),disp=$('cDisp').checked;if(!name){$('cN').focus();toast('Escribe tu nombre');return}
+  if(name!==p.cname)put('meta',{...(profile()||{id:'perfil',...DEF}),cname:name});
+  $('dlgIn').innerHTML=sheetHead('Leyendo el cuadrante…')+`<div class="cload"><span class="spin"></span><p>Rumbo está buscando «${esc(name)}» en la imagen. Tarda unos segundos.</p></div>`;
+  try{const r=await readRoster(file,name,disp);reviewRoster(r,name)}
+  catch(err){openDlg(sheetHead('No he podido leerlo')+`<p>${esc(err.message||'Algo falló.')}</p><p class="meta">Prueba con una foto más nítida y recta, o una captura de pantalla.</p><div class="row sh-f"><span class="sp"></span><button class="btn main" type="button" id="cRe">Volver a intentar</button></div>`);$('cRe').onclick=()=>importSheet(file)}
+ };
+}
+async function readRoster(file,name,disp){
+ if(sample.limits){try{const l=await sample.limits();if(l&&l.images===false)throw 0}catch(e){if(e===0)throw new Error('Tu cuenta no permite enviar imágenes a la IA ahora mismo.')}}
+ const img=await shrinkImg(file),now=new Date();
+ const prompt=`Esta imagen es el programa mensual de salidas de predicación de una congregación de testigos de Jehová (por ejemplo PPOC, PPAM, salidas del grupo). Hoy es ${ymd(now)}.
+Busca a la persona «${name}» (pueden ser varias formas separadas por comas). Compara sin tildes ni mayúsculas y acepta el nombre con uno o dos apellidos, o el apellido con «Hno./Hna.». No confundas a personas con el mismo nombre pero distinto apellido.
+Para CADA casilla (día y turno) en la que aparece esa persona, devuelve un turno. ${disp?'Devuelve también los turnos que digan «según disponibilidad» o «PPOC S.D» aunque no aparezca su nombre, marcándolos con disponibilidad:true.':'No devuelvas turnos en los que no aparezca su nombre.'}
+Lee la fecha de la cabecera de la casilla (formato día/mes/año) y el horario del turno («10:00 A 12:30» → 10:00–12:30). El lugar suele ir en color junto al horario (por ejemplo PESET, BOULEVAR, TRAFICO, 1º MAYO, VALVANERA). Si su nombre va en azul o primero, es el encargado de esa salida.
+Responde SOLO con JSON, sin nada más:
+{"mes":"diciembre 2026","titulo":"título del cuadrante si lo hay (p. ej. PPOC La Torre)","turnos":[{"date":"YYYY-MM-DD","start":"HH:MM","end":"HH:MM","lugar":"PESET","tipo":"PPOC|PPAM|Grupo|Otra","encargado":false,"companeros":["Nombre Apellido"],"disponibilidad":false,"seguro":true}],"aviso":"una frase si algo no se lee bien o la persona no aparece; vacío si todo bien"}
+Usa seguro:false si dudas de que sea esa persona o de la fecha.`;
+ let r;try{r=await sample(prompt,{images:[img],modelTier:'complex',cache:false})}
+ catch(err){if(err&&err.code==='not_granted')throw new Error('No se dio permiso para usar la IA.');if(err&&err.code==='rate_limited')throw new Error('Demasiadas peticiones; espera un momento.');throw new Error('La IA no pudo leer la imagen.')}
+ const m=/\{[\s\S]*\}/.exec(r&&r.text||'');if(!m)throw new Error('No entendí la respuesta de la IA.');
+ let j;try{j=JSON.parse(m[0])}catch(e){throw new Error('No entendí la respuesta de la IA.')}
+ const ok=t=>/^\d{1,2}:\d{2}$/.test(t||'');
+ j.turnos=(Array.isArray(j.turnos)?j.turnos:[]).filter(t=>t&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)&&ok(t.start)).map(t=>({date:t.date,start:toT(toM(t.start)),end:ok(t.end)?toT(toM(t.end)):toT(toM(t.start)+120),lugar:String(t.lugar||'').slice(0,40),tipo:String(t.tipo||'').slice(0,20),encargado:!!t.encargado,disp:!!t.disponibilidad,seguro:t.seguro!==false,comp:(Array.isArray(t.companeros)?t.companeros:[]).map(String).slice(0,8)})).sort((a,b)=>a.date.localeCompare(b.date)||toM(a.start)-toM(b.start));
+ return j;
+}
+const rosterTitle=(t,j)=>{const tp=/ppam|carrit/i.test(t.tipo)?'PPAM':/grupo/i.test(t.tipo)?'Salida del grupo':/ppoc/i.test(t.tipo)||/ppoc/i.test(j.titulo||'')?'PPOC':'Predicación';return(tp+(t.lugar?' · '+t.lugar.replace(/^./,c=>c.toUpperCase()).replace(/\B\S+/g,w=>w.toLowerCase()):'')+(t.encargado?' (encargado)':'')).slice(0,80)};
+function reviewRoster(j,name){
+ const today=ymd(new Date()),ts=j.turnos,exists=t=>outings().some(o=>o.date===t.date&&o.start===t.start);
+ const pick=new Set(ts.map((t,i)=>i).filter(i=>ts[i].date>=today&&ts[i].seguro&&!exists(ts[i])));
+ if(!ts.length){openDlg(sheetHead('No te he encontrado')+`<p>No he visto a «${esc(name)}» en este cuadrante.</p>${j.aviso?`<p class="meta">${esc(j.aviso)}</p>`:''}<p class="meta">Revisa cómo está escrito tu nombre en la imagen y prueba otra vez.</p><div class="row sh-f"><span class="sp"></span><button class="btn main" type="button" id="cRe">Probar otra vez</button></div>`);$('cRe').onclick=()=>importSheet(null);return}
+ const row=(t,i)=>{const d=parseYmd(t.date),past=t.date<today,dup=exists(t);return `<li><label class="rrow${past||dup?' dim':''}"><input type="checkbox" data-ri="${i}" ${pick.has(i)?'checked':''}><span class="dt" style="--c:${CATS.predicacion[1]}">${d.getDate()}<small>${DAYS[(d.getDay()+6)%7].slice(0,3)}</small></span><span><b>${esc(t.start)}–${esc(t.end)}</b> · ${esc(rosterTitle(t,j))}${t.comp.length?`<small class="meta" style="display:block">Con ${esc(t.comp.join(', '))}</small>`:''}${t.disp?'<small class="meta" style="display:block">Según disponibilidad</small>':''}${!t.seguro?'<small class="warn" style="display:block">Revísalo: no estoy seguro</small>':''}${past?'<small class="meta" style="display:block">Ya pasó</small>':''}${dup?'<small class="meta" style="display:block">Ya lo tienes</small>':''}</span><em>${fmtDur(((toM(t.end)-toM(t.start))%1440+1440)%1440)}</em></label></li>`};
+ openDlg(sheetHead(`${ts.length} ${ts.length===1?'turno':'turnos'} para ti`)+`<p class="meta" style="margin-top:0">${esc(j.titulo||'Cuadrante')}${j.mes?' · '+esc(j.mes):''}. Marca los que quieras añadir a tu agenda.</p>${j.aviso?`<p class="meta">${esc(j.aviso)}</p>`:''}
+ <ul class="elist olist rlist">${ts.map(row).join('')}</ul><p class="meta" id="rSum" style="margin:8px 0 0"></p>
+ <div class="row sh-f"><button class="btn" type="button" id="rAll">Marcar todos</button><span class="sp"></span><button class="btn main" type="button" id="rOk">Añadir</button></div>`);
+ const sum=()=>{const n=pick.size,m=[...pick].reduce((s,i)=>s+(((toM(ts[i].end)-toM(ts[i].start))%1440+1440)%1440),0);$('rSum').textContent=n?`${n} ${n===1?'salida':'salidas'} · ${fmtDur(m)} en total`:'No hay ninguna marcada';$('rOk').disabled=!n;$('rOk').textContent=n?`Añadir ${n}`:'Añadir'};sum();
+ $('dlgIn').querySelector('.rlist').onchange=e=>{const c=e.target.closest('[data-ri]');if(!c)return;c.checked?pick.add(+c.dataset.ri):pick.delete(+c.dataset.ri);sum()};
+ $('rAll').onclick=()=>{for(const c of $('dlgIn').querySelectorAll('[data-ri]')){const i=+c.dataset.ri;if(ts[i].date>=today&&!exists(ts[i])){c.checked=true;pick.add(i)}}sum()};
+ $('rOk').onclick=()=>{const vs=[...pick].map(i=>{const t=ts[i];return{id:uid(),title:rosterTitle(t,j),start:t.start,end:t.end,cat:'predicacion',date:t.date,days:[(parseYmd(t.date).getDay()+6)%7]}});if(!vs.length)return;
+  closeDlg();pCur=parseYmd(vs[0].date.slice(0,7)+'-01');setAll('rutina',[...rutina().map(x=>({...x})),...vs],`${vs.length} ${vs.length===1?'salida añadida':'salidas añadidas'} del cuadrante`);show('predicacion');
+  if(mcp)setTimeout(()=>toast('¿Las quieres en Google Calendar? Usa «Enviar a Google Calendar» en Predicación.'),2600)};
 }
 
 /* ================= SUEÑO ================= */
@@ -1484,6 +1549,7 @@ async function sendChat(text){
 }
 const fitQ=()=>{const q=$('q');q.style.height='auto';q.style.height=Math.min(140,q.scrollHeight)+'px'};
 $('ask').addEventListener('submit',e=>{e.preventDefault();sendChat($('q').value)});
+$('att').onclick=async()=>{const f=await pickImg();if(!f)return;$('chat').close();importSheet(f)};
 $('q').addEventListener('input',fitQ);
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&matchMedia('(hover:hover)').matches){e.preventDefault();sendChat($('q').value)}});
 $('msgs').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){$('q').value=b.dataset.q+' ';$('q').focus();fitQ()}});

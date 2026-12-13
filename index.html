@@ -413,6 +413,24 @@ dialog .in.chatin{overflow:hidden}
 .blk.gc{background:var(--card);border:1.5px dashed var(--soft);border-left-width:1.5px;cursor:default}
 @media(max-width:760px){.blk{font-size:13px;padding:3px 8px}.blk span{font-size:12px}}
 /* predicación: plan */
+.pc-nav{display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px}.pc-nav b{font-size:17px}
+.pc-sum{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft);margin-bottom:12px}.pc-sum b{color:var(--ink);font-size:16px}.pc-sum .ok b,.pc-sum .ok{color:#2c7a4b}.pc-sum .warn b{color:#b3261e}
+.pc-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.pc-grid>small{text-align:center;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft);padding-bottom:2px}
+.pc-d{min-height:84px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:5px;display:flex;flex-direction:column;align-items:stretch;gap:3px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);transition:border-color .15s,transform .1s}
+.pc-d:hover{border-color:#2c5aa0}.pc-d:active{transform:scale(.97)}
+.pc-d b{font-size:14px;font-weight:600;line-height:1.2}
+.pc-d.today b{background:var(--acc);color:#fff;border-radius:99px;align-self:flex-start;padding:0 7px}
+.pc-d.past{background:var(--tint)}.pc-d.past i{opacity:.55}
+.pc-d.sel{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))}
+.pc-d i{font-style:normal;font-size:11.5px;line-height:1.25;background:color-mix(in srgb,#2c5aa0 15%,var(--card));color:#1f4680;border-left:3px solid #2c5aa0;border-radius:5px;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-d i.once{border-left-style:dotted;background:color-mix(in srgb,#2c5aa0 8%,var(--card))}
+.pc-d u{text-decoration:none;font-size:11.5px;font-weight:600;color:#2c7a4b}
+.pc-e{min-height:84px}
+.pc-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.pc-foot .sp{flex:1}
+.pc-leg{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--soft);flex-wrap:wrap}.pc-leg i{width:12px;height:12px;border-radius:3px;background:color-mix(in srgb,#2c5aa0 15%,var(--card));border-left:3px solid #2c5aa0;margin-left:6px}.pc-leg i:first-child{margin-left:0}.pc-leg i.once{border-left-style:dotted}.pc-leg u{text-decoration:none;color:#2c7a4b;font-weight:700;margin-left:6px}
+.qrep{display:flex;align-items:center;gap:10px;font-size:15px;margin:4px 0;cursor:pointer}.qrep input{width:20px;height:20px;accent-color:var(--acc)}
+@media (max-width:760px){.pc-d,.pc-e{min-height:62px}.pc-d{padding:3px;border-radius:9px;gap:2px}.pc-d i{font-size:10.5px;padding:1px 2px;border-left-width:2px;text-align:center}.pc-d i span{display:none}.pc-d u{font-size:10.5px;text-align:center}.pc-d b{font-size:13px;text-align:center}.pc-d.today b{align-self:center}.pc-grid{gap:3px}.pc-leg{display:none}}
 .pgoal{display:grid;gap:12px;margin-bottom:14px}
 .fc{background:var(--tint);border-radius:16px;padding:16px}
 .fcnum{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -557,6 +575,7 @@ b.ok{color:var(--verde)}b.warn{color:var(--rojo)}
 <!-- PREDICACION -->
 <section class="page" id="v-predicacion" aria-label="Predicación"><div class="pagina">
  <div class="phead"><span class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span><div><h1>Predicación</h1><p class="sub" id="pYear"></p></div><button class="more" type="button" data-menu="predicacion" aria-label="Más opciones de predicación"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>
+ <section class="carta" id="pCal" style="margin-bottom:16px"></section>
  <section class="carta" id="pPlan" style="margin-bottom:16px"></section>
  <div class="rejilla">
   <section class="carta pcard">
@@ -637,7 +656,7 @@ const dur=it=>{let d=toM(it.end)-toM(it.start);if(d<=0)d+=1440;return d};
 const fmtDur=d=>{d=Math.round(d);return d<60?d+' min':(d%60?Math.floor(d/60)+' h '+d%60+' min':d/60+' h')};
 const fmtH=m=>{const h=m/60;return (Math.round(h*10)/10).toLocaleString('es-ES')};
 const daysLabel=d=>{const k=d.join('');if(k==='0123456')return'todos los días';if(k==='01234')return'entre semana';if(k==='56')return'fines de semana';return d.map(x=>DAYS[x].slice(0,3).toLowerCase()).join(', ')};
-const cleanItem=it=>({id:String(it.id||uid()),title:String(it.title||'Actividad').slice(0,80),start:toT(toM(it.start)),end:toT(toM(it.end||it.start)),days:[...new Set((Array.isArray(it.days)&&it.days.length?it.days:[0,1,2,3,4,5,6]).map(Number).filter(n=>n>=0&&n<7))].sort(),cat:CATS[it.cat]?it.cat:'personal',done:typeof it.done==='string'?it.done:'',...(it.gcal&&it.gcal.id?{gcal:{id:String(it.gcal.id),sig:String(it.gcal.sig||'')}}:{}),...(/^\d{4}-\d{2}-\d{2}$/.test(it.date||'')?{date:it.date}:{})});
+const cleanItem=it=>({id:String(it.id||uid()),title:String(it.title||'Actividad').slice(0,80),start:toT(toM(it.start)),end:toT(toM(it.end||it.start)),days:[...new Set((Array.isArray(it.days)&&it.days.length?it.days:[0,1,2,3,4,5,6]).map(Number).filter(n=>n>=0&&n<7))].sort(),cat:CATS[it.cat]?it.cat:'personal',done:typeof it.done==='string'?it.done:'',...(it.gcal&&it.gcal.id?{gcal:{id:String(it.gcal.id),sig:String(it.gcal.sig||'')}}:{}),...(/^\d{4}-\d{2}-\d{2}$/.test(it.date||'')?{date:it.date}:{}),...(Array.isArray(it.skip)&&it.skip.length?{skip:it.skip.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).slice(-30)}:{})});
 const cleanHab=h=>({id:String(h.id||uid()),name:String(h.name||'Hábito').slice(0,60),cat:CATS[h.cat]?h.cat:'personal',levels:(Array.isArray(h.levels)&&h.levels.length?h.levels:['Empezar']).map(x=>String(x).slice(0,90)).slice(0,8),level:Math.max(0,Math.min(+h.level||0,(h.levels||[1]).length-1)),log:h.log&&typeof h.log==='object'?h.log:{},why:String(h.why||'').slice(0,160)});
 const sig=it=>[it.title,it.start,it.end,it.days.join(''),it.cat,it.date||''].join('|');
 
@@ -686,7 +705,7 @@ const rutina=()=>showEx?EX:S.rutina;
 
 
 /* ================= icons, sheets & menus ================= */
-const ICO={plus:'<path d="M12 5v14M5 12h14"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',redo:'<path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',down:'<path d="M12 5v14M6 13l6 6 6-6"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',check:'<path d="M5 12l5 5 9-10"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',pdf:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/>',print:'<path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/>',sync:'<path d="M4 4v6h6M20 20v-6h-6"/><path d="M20 10A8 8 0 0 0 6 6L4 10M4 14a8 8 0 0 0 14 4l2-4"/>'};
+const ICO={plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',redo:'<path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',down:'<path d="M12 5v14M6 13l6 6 6-6"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',check:'<path d="M5 12l5 5 9-10"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',pdf:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/>',print:'<path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/>',sync:'<path d="M4 4v6h6M20 20v-6h-6"/><path d="M20 10A8 8 0 0 0 6 6L4 10M4 14a8 8 0 0 0 14 4l2-4"/>'};
 const svgI=(k,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w||2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
 const CHECK=svgI('check',3);
 function openDlg(html){$('dlgIn').innerHTML=html;const d=$('dlg');if(!d.open)d.showModal();for(const b of d.querySelectorAll('[data-close]'))b.onclick=closeDlg}
@@ -778,7 +797,8 @@ addEventListener('keydown',e=>{if(!$('onb').hidden||$('dlg').open||$('chat').ope
 /* ================= HOY ================= */
 let wkOff=0;const wkMon=()=>addD(monday(),7*wkOff);
 function calFor(d,off=0){const date=ymd(addD(monday(),d+7*off));return cal.events.filter(e=>e.date===date)}
-function dayList(d,off=0){const dd=ymd(addD(monday(),d+7*off));return rutina().filter(i=>i.date?i.date===dd:i.days.includes(d)).sort((a,b)=>toM(a.start)-toM(b.start))}
+const onDate=(i,date)=>i.date?i.date===date:(i.days.includes((parseYmd(date).getDay()+6)%7)&&!(i.skip||[]).includes(date));
+function dayList(d,off=0){const dd=ymd(addD(monday(),d+7*off));return rutina().filter(i=>onDate(i,dd)).sort((a,b)=>toM(a.start)-toM(b.start))}
 function currentOf(list){const n=nowM();return list.find(i=>{const s=toM(i.start),e=s+dur(i);return(n>=s&&n<e)||(n+1440>=s&&n+1440<e)})}
 function overlaps(list){const o={};for(const a of list)for(const b of list){if(a===b||a.cat==='descanso'||b.cat==='descanso')continue;const pr=[a.cat,b.cat].sort().join();if(pr==='comida,trabajo'||pr==='comida,estudio')continue;const as=toM(a.start),ae=as+dur(a),bs=toM(b.start),be=bs+dur(b);if(as<be&&bs<ae)(o[a.id]=o[a.id]||[]).push(b.title)}return o}
 function renderHoy(){
@@ -951,15 +971,15 @@ function renderPredi(){
  const rows=[...pm.entries].sort((a,b)=>a.date<b.date?1:-1);
  $('pTable').innerHTML=rows.length?rows.map(e=>{const dt=parseYmd(e.date);return `<li><button type="button" data-e="${esc(e.id)}"><span class="dt">${dt.getDate()}<small>${MONTHS[dt.getMonth()].slice(0,3)}</small></span><span>${esc(e.note||DAYS[(dt.getDay()+6)%7])}${+e.studies?`<small class="meta" style="display:block">${+e.studies} ${+e.studies===1?'curso bíblico':'cursos bíblicos'}</small>`:''}</span><em>${fmtDur(+e.min)}</em></button></li>`}).join(''):'<li class="meta" style="padding:8px 0">Sin registros este mes.</li>';
  const sy=d.getMonth()>=8?d.getFullYear():d.getFullYear()-1;let tot=0;for(let m=0;m<12;m++)tot+=prediMonth(new Date(sy,8+m,1)).min;
- renderPlanPredi();
+ renderPCal();renderPlanPredi();
  const p=profile();$('pYear').textContent=`Año de servicio ${sy}–${sy+1}: ${fmtH(tot)} h${p&&p.rol==='reg'?' de 600 h':''}`;
 }
 $('pPrev').onclick=()=>{pCur=new Date(pCur.getFullYear(),pCur.getMonth()-1,1);renderPredi()};
 $('pNext').onclick=()=>{pCur=new Date(pCur.getFullYear(),pCur.getMonth()+1,1);renderPredi()};
 $('pAdd').onclick=()=>prediSheet();
-function prediSheet(){
+function prediSheet(d0){
  let h=1,m=30;
- openDlg(sheetHead('Registrar tiempo')+`<label class="f">Fecha<input type="date" id="pDate" value="${ymd(new Date())}"></label>
+ openDlg(sheetHead('Registrar tiempo')+`<label class="f">Fecha<input type="date" id="pDate" value="${typeof d0==='string'?d0:ymd(new Date())}"></label>
  <div class="g2"><div class="f">Horas<div class="stepper"><button class="ib" type="button" data-st="-1" aria-label="Menos">−</button><input id="pH" type="number" min="0" max="24" value="1" inputmode="numeric"><button class="ib" type="button" data-st="1" aria-label="Más">+</button></div></div>
  <div class="f">Minutos<div class="mins chips" id="pM">${[0,15,30,45].map(x=>`<button type="button" class="chip" data-m="${x}" aria-pressed="${x===m}">${x}</button>`).join('')}</div></div></div>
  <label class="f">Cursos bíblicos dirigidos este mes<input type="number" id="pS" min="0" max="50" value="${prediMonth(new Date()).studies||0}" inputmode="numeric"></label>
@@ -1250,7 +1270,7 @@ const margenOf=p=>p&&p.margen!==undefined&&p.margen!==''?+p.margen:(p&&+p.goal?M
 function forecast(){
  const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),pm=prediMonth(now),dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),today=ymd(now),loggedToday=pm.entries.some(e=>e.date===today);
  let plan=0;for(let day=now.getDate();day<=dim;day++){const dt=new Date(now.getFullYear(),now.getMonth(),day),date=ymd(dt),wd=(dt.getDay()+6)%7;
-  for(const o of outings()){if(!(o.date?o.date===date:o.days.includes(wd)))continue;if(date===today&&(loggedToday||toM(o.end)<=nowM()))continue;plan+=dur(o)}}
+  for(const o of outings()){if(!onDate(o,date))continue;if(date===today&&(loggedToday||toM(o.end)<=nowM()))continue;plan+=dur(o)}}
  const p=profile(),goal=prediGoal(),mg=margenOf(p),target=goal+(goal?mg:0),daysLeft=dim-now.getDate()+1;
  const week=outings().filter(o=>!o.date).reduce((s,o)=>s+dur(o)*o.days.length,0);
  return{logged:pm.min,plan,total:pm.min+plan,goal,margen:mg,target,dim,daysLeft,week,t0};
@@ -1308,6 +1328,72 @@ function outingSheet(o){
   if(once){if(!date){$('oDate').focus();return}v.date=date;v.days=[(parseYmd(date).getDay()+6)%7]}else{if(!days.length){toast('Elige al menos un día');return}v.days=[...days].sort();v.date=''}
   closeDlg();saveItem(v,'Salida guardada: '+tipo)};
  const d=$('oDel');if(d)d.onclick=()=>{closeDlg();delItem(o)};
+}
+
+/* ================= PREDICACIÓN: calendario del mes ================= */
+let pcSel=null;
+const SHORT=t=>/PPAM/.test(t)?'PPAM':/PPOC/.test(t)?'PPOC':/grupo/i.test(t)?'Grupo':/revisit/i.test(t)?'Revisitas':/curso/i.test(t)?'Curso':/tel[eé]f|carta/i.test(t)?'Cartas':t.split(' ')[0];
+const QH=[['10:00','12:00','10–12'],['10:00','13:00','10–13'],['17:00','19:00','17–19'],['18:00','20:00','18–20']];
+function monthPlan(d){
+ const y=d.getFullYear(),m=d.getMonth(),dim=new Date(y,m+1,0).getDate(),today=ymd(new Date()),pm=prediMonth(d),logged={};
+ for(const e of pm.entries)logged[e.date]=(logged[e.date]||0)+(+e.min||0);
+ const days=[];let plan=0;
+ for(let day=1;day<=dim;day++){const date=ymd(new Date(y,m,day)),os=outings().filter(o=>onDate(o,date)).sort((a,b)=>toM(a.start)-toM(b.start)),pm2=os.reduce((s,o)=>s+dur(o),0);
+  if(date>today||(date===today&&!logged[date]))plan+=pm2;days.push({day,date,os,min:pm2,lg:logged[date]||0})}
+ return{days,plan,logged:pm.min,total:pm.min+plan,first:(new Date(y,m,1).getDay()+6)%7,today};
+}
+function renderPCal(){
+ const d=pCur,mp=monthPlan(d),goal=prediGoal(),tg=goal?goal+margenOf(profile()):0,sel=pcSel;
+ const ttl=MONTHS[d.getMonth()].replace(/^./,c=>c.toUpperCase())+' '+d.getFullYear();
+ let cells='';for(let k=0;k<mp.first;k++)cells+='<span class="pc-e"></span>';
+ for(const x of mp.days){const past=x.date<mp.today;
+  cells+=`<button type="button" class="pc-d${x.date===mp.today?' today':''}${past?' past':''}${sel&&sel.has(x.date)?' sel':''}" data-pd="${x.date}" aria-label="${x.day}: ${x.os.length?x.os.map(o=>o.title+' '+o.start).join(', '):'sin salidas'}${x.lg?', registrado '+fmtH(x.lg)+' h':''}"><b>${x.day}</b>${x.os.map(o=>`<i class="${o.date?'once':''}"><span>${esc(SHORT(o.title))} </span>${fmtH(dur(o))}h</i>`).join('')}${x.lg?`<u>✓ ${fmtH(x.lg)}h</u>`:''}</button>`}
+ const left=tg?tg*60-mp.total:0;
+ $('pCal').innerHTML=`<div class="cab"><div><h2>Calendario de predicación</h2><p class="sub">Toca un día para añadir una salida. Para varios a la vez, usa «Elegir varios días».</p></div></div>
+ <div class="pc-nav"><button class="ib" type="button" data-pm="-1" aria-label="Mes anterior">‹</button><b>${ttl}</b><button class="ib" type="button" data-pm="1" aria-label="Mes siguiente">›</button></div>
+ <div class="pc-sum"><span><b>${fmtH(mp.logged)} h</b> hechas</span><span><b>${fmtH(mp.plan)} h</b> planificadas</span><span class="${tg?(left<=0?'ok':'warn'):''}"><b>${fmtH(mp.total)} h</b> ${tg?(left<=0?'¡llegas a tus '+tg+' h!':'de '+tg+' h · faltan '+fmtH(left)):'al terminar el mes'}</span></div>
+ <div class="pc-grid">${DAYS.map(x=>`<small>${x.slice(0,2)}</small>`).join('')}${cells}</div>
+ <div class="pc-foot">${sel?`<span class="meta"><b>${sel.size}</b> ${sel.size===1?'día elegido':'días elegidos'}</span><span class="sp"></span><button class="btn" type="button" id="pcCancel">Cancelar</button><button class="btn main" type="button" id="pcGo" ${sel.size?'':'disabled'}>Añadir salida</button>`
+  :`<span class="pc-leg"><i></i>Cada semana <i class="once"></i>Solo ese día <u>✓</u>Registrado</span><span class="sp"></span><button class="btn" type="button" id="pcMulti">Elegir varios días</button>`}</div>`;
+}
+$('pCal').onclick=e=>{
+ const nv=e.target.closest('[data-pm]');if(nv){pCur=new Date(pCur.getFullYear(),pCur.getMonth()+ +nv.dataset.pm,1);renderPredi();return}
+ if(e.target.closest('#pcMulti')){pcSel=new Set();renderPCal();return}
+ if(e.target.closest('#pcCancel')){pcSel=null;renderPCal();return}
+ if(e.target.closest('#pcGo')){const ds=[...pcSel].sort();if(ds.length)pDaySheet(ds);return}
+ const b=e.target.closest('[data-pd]');if(!b)return;const date=b.dataset.pd;
+ if(pcSel){pcSel.has(date)?pcSel.delete(date):pcSel.add(date);renderPCal();return}
+ pDaySheet([date]);
+};
+function pDaySheet(dates){
+ const one=dates.length===1,date=dates[0],dt=parseYmd(date),wd=(dt.getDay()+6)%7,today=ymd(new Date());
+ const os=one?outings().filter(o=>onDate(o,date)).sort((a,b)=>toM(a.start)-toM(b.start)):[];
+ const lg=one?prediMonth(dt).entries.filter(x=>x.date===date):[];
+ const wds=[...new Set(dates.map(x=>(parseYmd(x).getDay()+6)%7))].sort();
+ const last=outings()[outings().length-1];let tipo=last?last.title:'Salida del grupo',s=last?last.start:'10:00',en=last?last.end:'12:00';
+ const head=one?`${DAYS[wd]} ${dt.getDate()} de ${MONTHS[dt.getMonth()]}`:`${dates.length} días: ${dates.map(x=>parseYmd(x).getDate()).join(', ')}`;
+ openDlg(sheetHead(head)+`
+ ${os.length?`<div class="f">Salidas de este día<ul class="elist olist">${os.map(o=>`<li><button type="button" data-po="${esc(o.id)}"><span class="dt" style="--c:${CATS.predicacion[1]}">${esc(o.start)}</span><span>${esc(o.title)}<small class="meta" style="display:block">${o.date?'Solo este día':'Cada '+DAYS[wd].toLowerCase()} · hasta ${esc(o.end)}</small></span><em>${fmtDur(dur(o))}</em></button></li>`).join('')}</ul></div>`:''}
+ ${lg.length?`<p class="meta" style="margin:0 0 10px">✓ Registrado este día: <b>${fmtDur(lg.reduce((a,x)=>a+(+x.min||0),0))}</b></p>`:''}
+ <div class="f">${os.length?'Añadir otra salida':'Añadir una salida'}<div class="chips" id="qT">${[...new Set([...SALT.slice(0,5),tipo])].map(t=>`<button type="button" class="chip" data-t="${esc(t)}" aria-pressed="${t===tipo}">${esc(t)}</button>`).join('')}</div></div>
+ <div class="f">Horario<div class="chips" id="qH">${QH.map(([a,b,l])=>`<button type="button" class="chip" data-h="${a}-${b}" aria-pressed="${a===s&&b===en}">${l}</button>`).join('')}</div></div>
+ <div class="g2"><label class="f">Desde<input type="time" id="qS" value="${esc(s)}"></label><label class="f">Hasta<input type="time" id="qE" value="${esc(en)}"></label></div>
+ <label class="qrep"><input type="checkbox" id="qR"><span>Repetir cada semana${wds.length?' ('+wds.map(x=>DAYS[x].slice(0,3).toLowerCase()).join(', ')+')':''}</span></label>
+ <p class="meta" id="qSum" style="margin:6px 0 0"></p>
+ <div class="row sh-f">${one&&date<=today?'<button class="btn" type="button" id="qLog">Registrar tiempo</button>':''}<span class="sp"></span><button class="btn main" type="button" id="qOk">Añadir</button></div>`);
+ const sum=()=>{const d=((toM($('qE').value)-toM($('qS').value))%1440+1440)%1440;$('qSum').textContent=d?(dates.length>1&&!$('qR').checked?`${fmtDur(d)} cada día · ${fmtDur(d*dates.length)} en total`:$('qR').checked?`${fmtDur(d*wds.length)} a la semana`:fmtDur(d)):''};
+ const syncH=()=>{for(const x of $('qH').children)x.setAttribute('aria-pressed',x.dataset.h===$('qS').value+'-'+$('qE').value);sum()};sum();
+ $('qS').oninput=$('qE').oninput=syncH;$('qR').onchange=sum;
+ $('qT').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tipo=b.dataset.t;for(const x of $('qT').children)x.setAttribute('aria-pressed',x===b)};
+ $('qH').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;const[a,c]=b.dataset.h.split('-');$('qS').value=a;$('qE').value=c;syncH()};
+ const lb=$('qLog');if(lb)lb.onclick=()=>{closeDlg();prediSheet(date)};
+ $('dlgIn').querySelector('.olist')?.addEventListener('click',e=>{const b=e.target.closest('[data-po]');if(!b)return;const o=outings().find(x=>x.id===b.dataset.po);if(!o)return;closeDlg();
+  sheetMenu(`${o.title} · ${o.start}–${o.end}`,[{l:'Cambiar',d:o.date?'Hora o tipo de esta salida':'Cambia la salida de todas las semanas',ic:'edit',f:()=>outingSheet(o)},
+   ...(o.date?[]:[{l:'Quitar solo este día',d:'Las demás semanas se queda igual',ic:'x',f:()=>saveItem({id:o.id,skip:[...(o.skip||[]).filter(x=>x>=today),date]},'Quitada el '+dt.getDate()+' de '+MONTHS[dt.getMonth()])}]),
+   {l:o.date?'Borrar':'Borrar todas las semanas',ic:'trash',red:true,f:()=>delItem(o)}])});
+ $('qOk').onclick=()=>{const st=$('qS').value||'10:00',et=$('qE').value||'12:00',base={title:tipo,start:st,end:et,cat:'predicacion'};
+  const vs=$('qR').checked?[{...base,id:uid(),days:wds}]:dates.map(x=>({...base,id:uid(),date:x,days:[(parseYmd(x).getDay()+6)%7]}));
+  closeDlg();pcSel=null;setAll('rutina',[...rutina().map(x=>({...x})),...vs],vs.length>1?`${vs.length} salidas añadidas`:'Salida añadida: '+tipo)};
 }
 
 /* ================= SUEÑO ================= */

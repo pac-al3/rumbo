@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rumbo</title>
-<meta name="claude:search" content="Rumbo, entrenador personal de rutina y hábitos para un testigo de Jehová, de estilo sobrio con tarjetas blancas sobre fondo crema, acento azul y cabecera con degradado azul violeta. Al entrar hace un examen de partida tarjeta a tarjeta (sueño, comida, ejercicio, ánimo, familia, pareja, amigos, estudios semipresenciales, vida espiritual, precursorado, PPAM y PPOC), dibuja una rueda de la vida y crea un horario semanal con hábitos que empiezan pequeños. Programa de 12 semanas con 2 o 3 objetivos concretos por semana, consejo diario y cierre del día con tres cosas buenas. Secciones que se deslizan de lado: Hoy, Semana, Hábitos, Predicación y Mi plan, con pocas opciones a la vista y el resto en un menú de tres puntos. Sincroniza con Google Calendar. Parecido a una agenda o planificador de hábitos. Incluye un planificador de predicación con meta mensual y margen de seguridad (previsión de horas y cuántas salidas faltan), un calendario semanal por horas con navegación entre semanas, una calculadora de sueño según la edad, exportación a PDF e impresión, un calendario mensual de predicación, un panel Personalizar con cinco colores, modo oscuro, texto grande, secciones que se pueden ocultar y tono de Rumbo, una barra de añadir rápido en Hoy, hábitos sugeridos de un toque, lectura de la foto del cuadrante de PPOC/PPAM para añadir tus turnos, y un chat en el que Rumbo añade y cambia actividades.">
+<meta name="claude:search" content="Rumbo, entrenador personal de rutina y hábitos para un testigo de Jehová, de estilo sobrio con tarjetas blancas sobre fondo crema, acento azul y cabecera con degradado azul violeta. Al entrar hace un examen de partida tarjeta a tarjeta (sueño, comida, ejercicio, ánimo, familia, pareja, amigos, estudios semipresenciales, vida espiritual, precursorado, PPAM y PPOC), dibuja una rueda de la vida y crea un horario semanal con hábitos que empiezan pequeños. Programa de 12 semanas con 2 o 3 objetivos concretos por semana, consejo diario y cierre del día con tres cosas buenas. Secciones que se deslizan de lado: Hoy, Semana, Hábitos, Predicación y Mi plan, con pocas opciones a la vista y el resto en un menú de tres puntos. Sincroniza con Google Calendar. Parecido a una agenda o planificador de hábitos. Incluye un planificador de predicación con meta mensual y margen de seguridad (previsión de horas y cuántas salidas faltan), un calendario semanal por horas con navegación entre semanas, una calculadora de sueño según la edad, exportación a PDF e impresión, un calendario mensual de predicación, un panel Personalizar con cinco colores, modo oscuro, texto grande, secciones que se pueden ocultar y tono de Rumbo, una barra de añadir rápido en Hoy, hábitos sugeridos de un toque, lectura del cuadrante de PPOC/PPAM en PDF (sin IA) o foto (con IA) para añadir los días en que eres responsable, y un chat en el que Rumbo añade y cambia actividades.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -675,7 +675,7 @@ button.hpill:hover{background:rgba(255,255,255,.28)}.hpill svg{width:17px;height
  <div class="sh-h chath"><span class="av" id="chatAv"></span><div style="flex:1"><h3>Rumbo</h3><small class="meta">Tu entrenador personal</small></div><button class="ib" type="button" id="chatX" aria-label="Cerrar">✕</button></div>
  <div class="msgs" id="msgs" aria-live="polite"></div>
  <div class="chips ideas" id="ideas"></div>
- <form class="ask" id="ask"><button type="button" class="attb" id="att" aria-label="Subir foto del cuadrante" title="Subir foto del cuadrante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></button><textarea id="q" rows="1" placeholder="Escribe a Rumbo…"></textarea><button type="button" class="btn sm mic" id="mic1" hidden aria-pressed="false">Dictar</button><button type="submit" class="send" id="go" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+ <form class="ask" id="ask"><button type="button" class="attb" id="att" aria-label="Subir cuadrante (PDF o foto)" title="Subir cuadrante (PDF o foto)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></button><textarea id="q" rows="1" placeholder="Escribe a Rumbo…"></textarea><button type="button" class="btn sm mic" id="mic1" hidden aria-pressed="false">Dictar</button><button type="submit" class="send" id="go" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
 </div></dialog>
 
 <!-- EXAMEN (pantalla completa) -->
@@ -793,7 +793,7 @@ const MENUS={
  habitos:()=>sheetMenu('Hábitos',[{l:'Nuevo hábito',d:'Con escalones de pequeño a grande',ic:'plus',f:()=>habDialog(null)}]),
  predicacion:()=>sheetMenu('Predicación',[
   {l:'Registrar tiempo',ic:'plus',f:prediSheet},
-  {l:'Subir cuadrante (foto)',d:'Rumbo lee el programa y añade tus turnos',ic:'img',f:()=>importSheet(null)},
+  {l:'Subir cuadrante (PDF o foto)',d:'Añade los días en que eres responsable',ic:'img',f:()=>importSheet(null)},
   {l:'Añadir una salida',d:'A tu plan de cada semana o un día concreto',ic:'cal',f:()=>outingSheet(null)},
   {l:'Guardar en PDF',ic:'pdf',f:()=>exportPDF(false)},
   {l:'Copiar el informe del mes',d:'Para enviárselo a tu superintendente de grupo',ic:'copy',f:copyReport}]),
@@ -1459,56 +1459,124 @@ function pDaySheet(dates){
   closeDlg();pcSel=null;setAll('rutina',[...rutina().map(x=>({...x})),...vs],vs.length>1?`${vs.length} salidas añadidas`:'Salida añadida: '+tipo)};
 }
 
-/* ================= CUADRANTE: leer una foto y añadir mis turnos ================= */
-const pickImg=()=>new Promise(ok=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>ok(i.files&&i.files[0]||null);i.click()});
+/* ================= CUADRANTE: PDF (sin IA) o foto (con IA), solo días como responsable ================= */
+const pickImg=()=>new Promise(ok=>{const i=document.createElement('input');i.type='file';i.accept='image/*,application/pdf,.pdf';i.onchange=()=>ok(i.files&&i.files[0]||null);i.click()});
+const isPdf=f=>f&&(/pdf/i.test(f.type)||/\.pdf$/i.test(f.name||''));
 async function shrinkImg(f){
  try{const bm=await createImageBitmap(f),k=Math.min(1,2400/Math.max(bm.width,bm.height));if(k===1&&f.size<4e6)return f;
   const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
   return await new Promise(ok=>c.toBlob(b=>ok(b||f),'image/jpeg',.9))}catch(e){return f}
 }
+const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+let pdfjsP=null;
+const loadScript=src=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>ko(new Error('No se pudo cargar el lector de PDF. Revisa tu conexión.'));document.head.appendChild(s)});
+const loadPdfJs=()=>pdfjsP||(pdfjsP=(async()=>{if(!window.pdfjsLib)await loadScript(PDFJS+'pdf.min.js');if(!window.pdfjsWorker)await loadScript(PDFJS+'pdf.worker.min.js');window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';return window.pdfjsLib})().catch(e=>{pdfjsP=null;throw e}));
+const normN=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z0-9ÑÇ ]+/g,' ').replace(/\s+/g,' ').trim();
+const nameForms=name=>String(name).split(',').map(x=>normN(x).replace(/^(HNO|HNA|HERMANO|HERMANA) /,'')).filter(Boolean);
+const hasName=(txt,forms)=>{const t=' '+normN(txt)+' ';return forms.some(f=>f.split(' ').every(w=>t.includes(' '+w+' ')))};
+function inkHue(img,x0,y0,x1,y1){
+ const W=img.width,H=img.height;x0=Math.max(0,Math.floor(x0));y0=Math.max(0,Math.floor(y0));x1=Math.min(W,Math.ceil(x1));y1=Math.min(H,Math.ceil(y1));
+ let r=0,g=0,b=0,n=0;for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const i=(y*W+x)*4,R=img.data[i],G=img.data[i+1],B=img.data[i+2];if(R+G+B<600){r+=R;g+=G;b+=B;n++}}
+ if(!n)return'';r/=n;g/=n;b/=n;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(d<40)return'negro';
+ let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h=(h*60+360)%360;
+ return h>=185&&h<=250?'azul':(h<25||h>=330)?'rojo':h>=255&&h<330?'morado':h>=85&&h<185?'verde':'otro';
+}
+async function pdfLines(file){
+ const L=await loadPdfJs(),doc=await L.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise,out=[];
+ for(let pn=1;pn<=Math.min(doc.numPages,6);pn++){
+  const page=await doc.getPage(pn),vp=page.getViewport({scale:2}),cv=document.createElement('canvas');cv.width=Math.ceil(vp.width);cv.height=Math.ceil(vp.height);
+  const cx=cv.getContext('2d',{willReadFrequently:true});cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);await page.render({canvasContext:cx,viewport:vp}).promise;
+  const img=cx.getImageData(0,0,cv.width,cv.height),tc=await page.getTextContent();
+  for(const it of tc.items){const s=(it.str||'').trim();if(!s)continue;const[x,y]=vp.convertToViewportPoint(it.transform[4],it.transform[5]),h=Math.max(4,Math.hypot(it.transform[2],it.transform[3])*vp.scale),w=it.width*vp.scale;
+   out.push({p:pn,x,y,w,h,s,c:inkHue(img,x,y-h*.85,x+w,y+h*.1)})}
+ }
+ return{items:out,text:out.map(i=>i.s).join(' ')};
+}
+function parseRosterItems(items,name,also){
+ const forms=nameForms(name),dateRe=/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/,timeRe=/(\d{1,2})[:.](\d{2})\s*(?:A|-|–|HASTA)\s*(\d{1,2})[:.](\d{2})/i;
+ const dates=items.filter(i=>dateRe.test(i.s)).map(i=>{const m=dateRe.exec(i.s),y=+m[3]<100?2000+ +m[3]:+m[3];return{...i,date:`${y}-${pad(+m[2])}-${pad(+m[1])}`,cx:i.x+i.w/2}});
+ if(!dates.length)return null;
+ const colW=(()=>{const xs=[...new Set(dates.map(d=>Math.round(d.cx)))].sort((a,b)=>a-b),gs=xs.slice(1).map((x,i)=>x-xs[i]).filter(g=>g>20);return gs.length?Math.min(...gs):300})();
+ const cells=new Map();
+ for(const it of items){if(dateRe.test(it.s))continue;const cx=it.x+it.w/2;let best=null;
+  for(const d of dates){if(d.p!==it.p||Math.abs(d.cx-cx)>colW*.55||d.y>it.y+2)continue;if(!best||d.y>best.y)best=d}
+  if(best){if(!cells.has(best))cells.set(best,[]);cells.get(best).push(it)}}
+ const turns=[];
+ for(const[d,its]of cells){
+  its.sort((a,b)=>a.y-b.y||a.x-b.x);const lines=[];
+  for(const it of its){const l=lines.find(l=>Math.abs(l.y-it.y)<it.h*.5);if(l){l.parts.push(it)}else lines.push({y:it.y,parts:[it]})}
+  for(const l of lines){l.parts.sort((a,b)=>a.x-b.x);l.s=l.parts.map(p=>p.s).join(' ').replace(/\s+/g,' ');const cs=l.parts.map(p=>p.c);l.c=cs.includes('azul')?'azul':cs[0]||''}
+  let cur=null;
+  for(const l of lines){const m=timeRe.exec(l.s);
+   if(m){cur={date:d.date,start:toT(+m[1]*60+ +m[2]),end:toT(+m[3]*60+ +m[4]),lugar:l.s.slice(m.index+m[0].length).replace(/^[\s.·:-]+/,'').trim(),names:[]};turns.push(cur);continue}
+   if(cur)cur.names.push(l)}
+ }
+ const res=[];
+ for(const t of turns){const named=t.names.filter(l=>{const n=normN(l.s);return n.length>2&&!/SEGUN|\bS ?D$|DISPONIBILIDAD|RESPONSABLE|SALDRAN|GRUPOS?\b|FESTIVO|^(LUNES|MARTES|MIERCOLES|JUEVES|VIERNES|SABADO|DOMINGO)$/.test(n)});
+  const idx=named.findIndex(l=>hasName(l.s,forms));if(idx<0)continue;
+  const anyBlue=named.some(l=>l.c==='azul'),resp=anyBlue?named[idx].c==='azul':idx===0;
+  if(!resp&&!also)continue;
+  res.push({date:t.date,start:t.start,end:t.end,lugar:t.lugar.slice(0,40),tipo:'',encargado:resp,disp:false,seguro:true,comp:named.filter((_,i)=>i!==idx).map(l=>l.s.toLowerCase().split(' ').map(w=>w&&!/^(de|del|la|y)$/.test(w)?w[0].toUpperCase()+w.slice(1):w).join(' ')).slice(0,8)})}
+ return res.sort((a,b)=>a.date.localeCompare(b.date)||toM(a.start)-toM(b.start));
+}
+async function pdfToImage(file){
+ const L=await loadPdfJs(),doc=await L.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise,page=await doc.getPage(1),vp0=page.getViewport({scale:1}),k=Math.min(3,2400/Math.max(vp0.width,vp0.height)),vp=page.getViewport({scale:k}),cv=document.createElement('canvas');
+ cv.width=Math.ceil(vp.width);cv.height=Math.ceil(vp.height);const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);await page.render({canvasContext:cx,viewport:vp}).promise;
+ return await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.92));
+}
 function importSheet(file){
  const p=profile()||{},nm=p.cname||p.name||'';
- if(!sample){openDlg(sheetHead('Subir cuadrante')+`<p>Para leer la foto del cuadrante, Rumbo necesita la IA de Claude, y solo funciona cuando abres Rumbo dentro de claude.ai.</p><p class="meta">Mientras tanto, puedes añadir tus días tocándolos en el calendario de Predicación.</p><div class="row sh-f"><span class="sp"></span><button class="btn main" type="button" data-close>Entendido</button></div>`);return}
- openDlg(sheetHead('Subir cuadrante')+`<p style="margin-top:0">Sube una foto o captura del programa de predicación y Rumbo añadirá los días en los que sales tú.</p>
+ openDlg(sheetHead('Subir cuadrante')+`<p style="margin-top:0">Sube el programa de predicación en <b>PDF</b> o en <b>foto</b>. Rumbo busca los días en los que <b>tú eres el responsable</b> y los añade a tu agenda.</p>
  <label class="f">¿Cómo apareces en el cuadrante?<input id="cN" maxlength="60" value="${esc(nm)}" placeholder="Ej.: Manuel Carrera" autocomplete="name"></label>
- <p class="meta" style="margin:-4px 0 12px">Pon tu nombre y apellido tal como suele salir. Si sales con otra forma (por ejemplo «Hno. Carrera»), escríbela también separada por comas.</p>
- <div class="f" id="cFW">Imagen<div class="row"><button class="btn" type="button" id="cPick">${svgI('plus')}${file?'Cambiar imagen':'Elegir imagen'}</button><span class="meta" id="cFile">${file?esc(file.name||'Imagen lista'):'Ninguna todavía'}</span></div></div>
- <label class="qrep"><input type="checkbox" id="cDisp"><span>Añadir también los turnos «según disponibilidad»</span></label>
+ <p class="meta" style="margin:-4px 0 12px">Nombre y apellido tal como salen. Si a veces sales de otra forma, añádela separada por comas.</p>
+ <div class="f">Archivo<div class="row"><button class="btn" type="button" id="cPick">${svgI('plus')}<span>${file?'Cambiar archivo':'Elegir PDF o foto'}</span></button><span class="meta" id="cFile">${file?esc(file.name||'Archivo listo'):'Ninguno todavía'}</span></div></div>
+ <label class="qrep"><input type="checkbox" id="cAlso"><span>Añadir también los días en que salgo pero no soy el responsable</span></label>
+ <p class="meta" id="cHow" style="margin:6px 0 0"></p>
  <div class="row sh-f"><span class="sp"></span><button class="btn main" type="button" id="cGo" ${file?'':'disabled'}>Leer cuadrante</button></div>`);
- $('cPick').onclick=async()=>{const f=await pickImg();if(f){file=f;$('cFile').textContent=f.name||'Imagen lista';$('cGo').disabled=false;$('cPick').lastChild.textContent='Cambiar imagen'}};
+ const how=()=>{$('cHow').textContent=!file?'':isPdf(file)?'Un PDF con texto lo lee Rumbo directamente, sin IA.':(sample?'Una foto la lee la IA de Claude.':'Las fotos solo se pueden leer dentro de claude.ai. Si tienes el PDF, súbelo: ese se lee sin IA.')};how();
+ $('cPick').onclick=async()=>{const f=await pickImg();if(f){file=f;$('cFile').textContent=f.name||'Archivo listo';$('cGo').disabled=false;$('cPick').querySelector('span').textContent='Cambiar archivo';how()}};
  $('cGo').onclick=async()=>{
-  const name=$('cN').value.trim(),disp=$('cDisp').checked;if(!name){$('cN').focus();toast('Escribe tu nombre');return}
+  const name=$('cN').value.trim(),also=$('cAlso').checked;if(!name){$('cN').focus();toast('Escribe tu nombre');return}
   if(name!==p.cname)put('meta',{...(profile()||{id:'perfil',...DEF}),cname:name});
-  $('dlgIn').innerHTML=sheetHead('Leyendo el cuadrante…')+`<div class="cload"><span class="spin"></span><p>Rumbo está buscando «${esc(name)}» en la imagen. Tarda unos segundos.</p></div>`;
-  try{const r=await readRoster(file,name,disp);reviewRoster(r,name)}
-  catch(err){openDlg(sheetHead('No he podido leerlo')+`<p>${esc(err.message||'Algo falló.')}</p><p class="meta">Prueba con una foto más nítida y recta, o una captura de pantalla.</p><div class="row sh-f"><span class="sp"></span><button class="btn main" type="button" id="cRe">Volver a intentar</button></div>`);$('cRe').onclick=()=>importSheet(file)}
+  $('dlgIn').innerHTML=sheetHead('Leyendo el cuadrante…')+`<div class="cload"><span class="spin"></span><p>Buscando los días en que «${esc(name)}» es responsable.</p></div>`;
+  try{const r=await readRoster(file,name,also);reviewRoster(r,name,also)}
+  catch(err){openDlg(sheetHead('No he podido leerlo')+`<p>${esc(err.message||'Algo falló.')}</p><p class="meta">${isPdf(file)?'Comprueba que el PDF es el programa del mes.':'Prueba con una foto más nítida y recta, o mejor con el PDF.'}</p><div class="row sh-f"><span class="sp"></span><button class="btn main" type="button" id="cRe">Volver a intentar</button></div>`);$('cRe').onclick=()=>importSheet(file)}
  };
 }
-async function readRoster(file,name,disp){
+async function readRoster(file,name,also){
+ if(isPdf(file)){
+  const {items,text}=await pdfLines(file);
+  if(text.replace(/\s/g,'').length>40){const t=parseRosterItems(items,name,also);if(t)return{titulo:/PPOC/i.test(text)?'PPOC':(/PPAM/i.test(text)?'PPAM':'Cuadrante'),mes:'',turnos:t,via:'pdf'}}
+  if(!sample)throw new Error('Este PDF es una imagen escaneada y no tiene texto. Para leerlo hace falta la IA, que solo funciona dentro de claude.ai.');
+  return readWithAI(await pdfToImage(file),name,also);
+ }
+ if(!sample)throw new Error('Las fotos solo se pueden leer con la IA, dentro de claude.ai. Si tienes el cuadrante en PDF, súbelo: ese se lee sin IA.');
+ return readWithAI(await shrinkImg(file),name,also);
+}
+async function readWithAI(img,name,also){
  if(sample.limits){try{const l=await sample.limits();if(l&&l.images===false)throw 0}catch(e){if(e===0)throw new Error('Tu cuenta no permite enviar imágenes a la IA ahora mismo.')}}
- const img=await shrinkImg(file),now=new Date();
- const prompt=`Esta imagen es el programa mensual de salidas de predicación de una congregación de testigos de Jehová (por ejemplo PPOC, PPAM, salidas del grupo). Hoy es ${ymd(now)}.
-Busca a la persona «${name}» (pueden ser varias formas separadas por comas). Compara sin tildes ni mayúsculas y acepta el nombre con uno o dos apellidos, o el apellido con «Hno./Hna.». No confundas a personas con el mismo nombre pero distinto apellido.
-Para CADA casilla (día y turno) en la que aparece esa persona, devuelve un turno. ${disp?'Devuelve también los turnos que digan «según disponibilidad» o «PPOC S.D» aunque no aparezca su nombre, marcándolos con disponibilidad:true.':'No devuelvas turnos en los que no aparezca su nombre.'}
-Lee la fecha de la cabecera de la casilla (formato día/mes/año) y el horario del turno («10:00 A 12:30» → 10:00–12:30). El lugar suele ir en color junto al horario (por ejemplo PESET, BOULEVAR, TRAFICO, 1º MAYO, VALVANERA). Si su nombre va en azul o primero, es el encargado de esa salida.
-Responde SOLO con JSON, sin nada más:
-{"mes":"diciembre 2026","titulo":"título del cuadrante si lo hay (p. ej. PPOC La Torre)","turnos":[{"date":"YYYY-MM-DD","start":"HH:MM","end":"HH:MM","lugar":"PESET","tipo":"PPOC|PPAM|Grupo|Otra","encargado":false,"companeros":["Nombre Apellido"],"disponibilidad":false,"seguro":true}],"aviso":"una frase si algo no se lee bien o la persona no aparece; vacío si todo bien"}
-Usa seguro:false si dudas de que sea esa persona o de la fecha.`;
+ const prompt=`Esta imagen es el programa mensual de salidas de predicación de una congregación (PPOC, PPAM o salidas de grupo). Hoy es ${ymd(new Date())}.
+Cada casilla es un día (fecha dd/mm/aaaa en la cabecera). Dentro hay uno o varios turnos: una línea con el horario y el lugar (p. ej. «10:00 A 12:30. PESET»), después el nombre del RESPONSABLE (normalmente en azul y el primero) y debajo los demás participantes en negro.
+Busca a la persona «${name}» (formas separadas por comas). Compara sin tildes ni mayúsculas. No confundas a personas con el mismo nombre y distinto apellido.
+${also?'Devuelve los turnos en los que aparece, indicando si es el responsable.':'Devuelve SOLO los turnos en los que esa persona es el RESPONSABLE. Si solo aparece como participante, no lo devuelvas.'}
+Responde SOLO con JSON:
+{"mes":"diciembre 2026","titulo":"p. ej. PPOC La Torre","turnos":[{"date":"YYYY-MM-DD","start":"HH:MM","end":"HH:MM","lugar":"PESET","tipo":"PPOC|PPAM|Grupo|Otra","encargado":true,"companeros":["Nombre Apellido"],"seguro":true}],"aviso":"una frase si algo no se lee bien o la persona no aparece; vacío si todo bien"}
+Usa seguro:false si dudas de la persona, de la fecha o de si es el responsable.`;
  let r;try{r=await sample(prompt,{images:[img],modelTier:'complex',cache:false})}
  catch(err){if(err&&err.code==='not_granted')throw new Error('No se dio permiso para usar la IA.');if(err&&err.code==='rate_limited')throw new Error('Demasiadas peticiones; espera un momento.');throw new Error('La IA no pudo leer la imagen.')}
  const m=/\{[\s\S]*\}/.exec(r&&r.text||'');if(!m)throw new Error('No entendí la respuesta de la IA.');
  let j;try{j=JSON.parse(m[0])}catch(e){throw new Error('No entendí la respuesta de la IA.')}
  const ok=t=>/^\d{1,2}:\d{2}$/.test(t||'');
- j.turnos=(Array.isArray(j.turnos)?j.turnos:[]).filter(t=>t&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)&&ok(t.start)).map(t=>({date:t.date,start:toT(toM(t.start)),end:ok(t.end)?toT(toM(t.end)):toT(toM(t.start)+120),lugar:String(t.lugar||'').slice(0,40),tipo:String(t.tipo||'').slice(0,20),encargado:!!t.encargado,disp:!!t.disponibilidad,seguro:t.seguro!==false,comp:(Array.isArray(t.companeros)?t.companeros:[]).map(String).slice(0,8)})).sort((a,b)=>a.date.localeCompare(b.date)||toM(a.start)-toM(b.start));
- return j;
+ j.turnos=(Array.isArray(j.turnos)?j.turnos:[]).filter(t=>t&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)&&ok(t.start)&&(also||t.encargado)).map(t=>({date:t.date,start:toT(toM(t.start)),end:ok(t.end)?toT(toM(t.end)):toT(toM(t.start)+120),lugar:String(t.lugar||'').slice(0,40),tipo:String(t.tipo||'').slice(0,20),encargado:!!t.encargado,disp:false,seguro:t.seguro!==false,comp:(Array.isArray(t.companeros)?t.companeros:[]).map(String).slice(0,8)})).sort((a,b)=>a.date.localeCompare(b.date)||toM(a.start)-toM(b.start));
+ j.via='ia';return j;
 }
-const rosterTitle=(t,j)=>{const tp=/ppam|carrit/i.test(t.tipo)?'PPAM':/grupo/i.test(t.tipo)?'Salida del grupo':/ppoc/i.test(t.tipo)||/ppoc/i.test(j.titulo||'')?'PPOC':'Predicación';return(tp+(t.lugar?' · '+t.lugar.replace(/^./,c=>c.toUpperCase()).replace(/\B\S+/g,w=>w.toLowerCase()):'')+(t.encargado?' (encargado)':'')).slice(0,80)};
-function reviewRoster(j,name){
+const rosterTitle=(t,j)=>{const tp=/ppam|carrit/i.test(t.tipo)?'PPAM':/grupo/i.test(t.tipo)?'Salida del grupo':/ppoc/i.test(t.tipo)||/ppoc/i.test(j.titulo||'')?'PPOC':'Predicación';return(tp+(t.lugar?' · '+t.lugar.replace(/^./,c=>c.toUpperCase()).replace(/\B\S+/g,w=>w.toLowerCase()):'')+(t.encargado?' · responsable':'')).slice(0,80)};
+function reviewRoster(j,name,also){
  const today=ymd(new Date()),ts=j.turnos,exists=t=>outings().some(o=>o.date===t.date&&o.start===t.start);
  const pick=new Set(ts.map((t,i)=>i).filter(i=>ts[i].date>=today&&ts[i].seguro&&!exists(ts[i])));
- if(!ts.length){openDlg(sheetHead('No te he encontrado')+`<p>No he visto a «${esc(name)}» en este cuadrante.</p>${j.aviso?`<p class="meta">${esc(j.aviso)}</p>`:''}<p class="meta">Revisa cómo está escrito tu nombre en la imagen y prueba otra vez.</p><div class="row sh-f"><span class="sp"></span><button class="btn main" type="button" id="cRe">Probar otra vez</button></div>`);$('cRe').onclick=()=>importSheet(null);return}
+ if(!ts.length){openDlg(sheetHead(also?'No te he encontrado':'No eres responsable ningún día')+`<p>${also?`No he visto a «${esc(name)}» en este cuadrante.`:`No he encontrado ningún día en que «${esc(name)}» sea el responsable.`}</p>${j.aviso?`<p class="meta">${esc(j.aviso)}</p>`:''}<p class="meta">Revisa cómo está escrito tu nombre en la imagen y prueba otra vez.</p><div class="row sh-f"><span class="sp"></span><button class="btn main" type="button" id="cRe">Probar otra vez</button></div>`);$('cRe').onclick=()=>importSheet(null);return}
  const row=(t,i)=>{const d=parseYmd(t.date),past=t.date<today,dup=exists(t);return `<li><label class="rrow${past||dup?' dim':''}"><input type="checkbox" data-ri="${i}" ${pick.has(i)?'checked':''}><span class="dt" style="--c:${CATS.predicacion[1]}">${d.getDate()}<small>${DAYS[(d.getDay()+6)%7].slice(0,3)}</small></span><span><b>${esc(t.start)}–${esc(t.end)}</b> · ${esc(rosterTitle(t,j))}${t.comp.length?`<small class="meta" style="display:block">Con ${esc(t.comp.join(', '))}</small>`:''}${t.disp?'<small class="meta" style="display:block">Según disponibilidad</small>':''}${!t.seguro?'<small class="warn" style="display:block">Revísalo: no estoy seguro</small>':''}${past?'<small class="meta" style="display:block">Ya pasó</small>':''}${dup?'<small class="meta" style="display:block">Ya lo tienes</small>':''}</span><em>${fmtDur(((toM(t.end)-toM(t.start))%1440+1440)%1440)}</em></label></li>`};
- openDlg(sheetHead(`${ts.length} ${ts.length===1?'turno':'turnos'} para ti`)+`<p class="meta" style="margin-top:0">${esc(j.titulo||'Cuadrante')}${j.mes?' · '+esc(j.mes):''}. Marca los que quieras añadir a tu agenda.</p>${j.aviso?`<p class="meta">${esc(j.aviso)}</p>`:''}
+ openDlg(sheetHead(also?`${ts.length} ${ts.length===1?'turno':'turnos'} para ti`:`Eres responsable ${ts.length} ${ts.length===1?'día':'días'}`)+`<p class="meta" style="margin-top:0">${esc(j.titulo||'Cuadrante')}${j.mes?' · '+esc(j.mes):''} · ${j.via==='pdf'?'leído del PDF, sin IA':'leído por la IA'}. Marca los que quieras añadir a tu agenda.</p>${j.aviso?`<p class="meta">${esc(j.aviso)}</p>`:''}
  <ul class="elist olist rlist">${ts.map(row).join('')}</ul><p class="meta" id="rSum" style="margin:8px 0 0"></p>
  <div class="row sh-f"><button class="btn" type="button" id="rAll">Marcar todos</button><span class="sp"></span><button class="btn main" type="button" id="rOk">Añadir</button></div>`);
  const sum=()=>{const n=pick.size,m=[...pick].reduce((s,i)=>s+(((toM(ts[i].end)-toM(ts[i].start))%1440+1440)%1440),0);$('rSum').textContent=n?`${n} ${n===1?'salida':'salidas'} · ${fmtDur(m)} en total`:'No hay ninguna marcada';$('rOk').disabled=!n;$('rOk').textContent=n?`Añadir ${n}`:'Añadir'};sum();

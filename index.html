@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rumbo</title>
-<meta name="claude:search" content="Rumbo, entrenador personal de rutina y hábitos para un testigo de Jehová, de estilo sobrio con tarjetas blancas sobre fondo crema, acento azul y cabecera con degradado azul violeta. Al entrar hace un examen de partida tarjeta a tarjeta (sueño, comida, ejercicio, ánimo, familia, pareja, amigos, estudios semipresenciales, vida espiritual, precursorado, PPAM y PPOC), dibuja una rueda de la vida y crea un horario semanal con hábitos que empiezan pequeños. Programa de 12 semanas con 2 o 3 objetivos concretos por semana, consejo diario y cierre del día con tres cosas buenas. Secciones que se deslizan de lado: Hoy, Semana, Hábitos, Predicación y Mi plan, con pocas opciones a la vista y el resto en un menú de tres puntos. Sincroniza con Google Calendar. Parecido a una agenda o planificador de hábitos. Incluye un planificador de predicación con meta mensual y margen de seguridad (previsión de horas y cuántas salidas faltan), un calendario semanal por horas con navegación entre semanas, una calculadora de sueño según la edad, exportación a PDF e impresión, un calendario mensual de predicación, lectura de la foto del cuadrante de PPOC/PPAM para añadir tus turnos, y un chat en el que Rumbo añade y cambia actividades.">
+<meta name="claude:search" content="Rumbo, entrenador personal de rutina y hábitos para un testigo de Jehová, de estilo sobrio con tarjetas blancas sobre fondo crema, acento azul y cabecera con degradado azul violeta. Al entrar hace un examen de partida tarjeta a tarjeta (sueño, comida, ejercicio, ánimo, familia, pareja, amigos, estudios semipresenciales, vida espiritual, precursorado, PPAM y PPOC), dibuja una rueda de la vida y crea un horario semanal con hábitos que empiezan pequeños. Programa de 12 semanas con 2 o 3 objetivos concretos por semana, consejo diario y cierre del día con tres cosas buenas. Secciones que se deslizan de lado: Hoy, Semana, Hábitos, Predicación y Mi plan, con pocas opciones a la vista y el resto en un menú de tres puntos. Sincroniza con Google Calendar. Parecido a una agenda o planificador de hábitos. Incluye un planificador de predicación con meta mensual y margen de seguridad (previsión de horas y cuántas salidas faltan), un calendario semanal por horas con navegación entre semanas, una calculadora de sueño según la edad, exportación a PDF e impresión, un calendario mensual de predicación, un panel Personalizar con cinco colores, modo oscuro, texto grande, secciones que se pueden ocultar y tono de Rumbo, una barra de añadir rápido en Hoy, hábitos sugeridos de un toque, lectura de la foto del cuadrante de PPOC/PPAM para añadir tus turnos, y un chat en el que Rumbo añade y cambia actividades.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -137,7 +137,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
 .day b{font-size:18px;font-weight:600;color:var(--ink)}
 .day:hover{background:var(--hover)}
 .day.today small{color:var(--acc);font-weight:700}
-.day[aria-pressed=true]{background:var(--acc);color:#fff}
+.day[aria-pressed=true]{background:var(--grad);color:#fff;box-shadow:0 4px 12px var(--glow)}
 .day[aria-pressed=true] b,.day[aria-pressed=true] small{color:#fff}
 .list{list-style:none;margin:0;padding:0}
 .it{display:grid;grid-template-columns:3.2em 34px minmax(0,1fr);gap:10px;align-items:center;padding:6px 0;position:relative}
@@ -420,7 +420,7 @@ dialog .in.chatin{overflow:hidden}
 .pc-d{min-height:84px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:5px;display:flex;flex-direction:column;align-items:stretch;gap:3px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);transition:border-color .15s,transform .1s}
 .pc-d:hover{border-color:#2c5aa0}.pc-d:active{transform:scale(.97)}
 .pc-d b{font-size:14px;font-weight:600;line-height:1.2}
-.pc-d.today b{background:var(--acc);color:#fff;border-radius:99px;align-self:flex-start;padding:0 7px}
+.pc-d.today b{background:var(--grad);color:#fff;border-radius:99px;align-self:flex-start;padding:0 7px}
 .pc-d.past{background:var(--tint)}.pc-d.past i{opacity:.55}
 .pc-d.sel{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))}
 .pc-d i{font-style:normal;font-size:11.5px;line-height:1.25;background:color-mix(in srgb,#2c5aa0 15%,var(--card));color:#1f4680;border-left:3px solid #2c5aa0;border-radius:5px;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -518,6 +518,58 @@ b.ok{color:var(--verde)}b.warn{color:var(--rojo)}
 }
 @media(max-width:560px){.carta{padding:16px}.mood{gap:6px}.mood button{width:40px;height:40px}.wbar{grid-template-columns:7em minmax(0,1fr) 4em}.wscale,.wrow{grid-template-columns:3em minmax(0,1fr);gap:8px}.it{grid-template-columns:2.9em 34px minmax(0,1fr);gap:8px}.it+.it::before{left:calc(2.9em + 24px)}.fab span{display:none}.fab{padding:0;width:54px;justify-content:center}}
 @media(max-width:380px){.hero-dial{display:none}}
+
+/* ===== temas de color ===== */
+:root{--g1:#3765e0;--g2:#8a4fd0;--glow:rgba(70,70,200,.25)}
+:root[data-acc=violeta]{--acc:light-dark(#6b46c1,#b9a2f7);--acc2:light-dark(#5a37ab,#cbb9fa);--selec:light-dark(#f0eafc,#2d2546);--grad:linear-gradient(135deg,#6a4cdb 0%,#8a4fd0 55%,#c04fb0 100%);--g1:#6a4cdb;--g2:#c04fb0;--glow:rgba(130,70,200,.28)}
+:root[data-acc=verde]{--acc:light-dark(#17795a,#6fd3a8);--acc2:light-dark(#11644a,#91e0bf);--selec:light-dark(#e3f3ec,#1b3a30);--grad:linear-gradient(135deg,#138a6b 0%,#1f9e8f 50%,#2f7fd0 100%);--g1:#138a6b;--g2:#2f7fd0;--glow:rgba(20,130,110,.26)}
+:root[data-acc=coral]{--acc:light-dark(#c2410c,#ffa27a);--acc2:light-dark(#a5370a,#ffb998);--selec:light-dark(#fdece4,#45291c);--grad:linear-gradient(135deg,#f2704a 0%,#e4507a 55%,#a24fd0 100%);--g1:#f2704a;--g2:#a24fd0;--glow:rgba(230,90,80,.27)}
+:root[data-acc=noche]{--acc:light-dark(#1e4e8c,#8ab4f8);--acc2:light-dark(#173f72,#a8c7fa);--selec:light-dark(#e6edf8,#1f2d45);--grad:linear-gradient(135deg,#1e3a8a 0%,#2f4fbf 55%,#4f46e5 100%);--g1:#1e3a8a;--g2:#4f46e5;--glow:rgba(30,58,138,.3)}
+:root[data-size=l] .pagina,:root[data-size=l] dialog .in{zoom:1.12}
+#rg stop:first-child{stop-color:var(--g1)}#rg stop:last-child{stop-color:var(--g2)}
+/* ===== pulido visual ===== */
+body{background:radial-gradient(900px 340px at 85% -120px,color-mix(in srgb,var(--g2) 13%,transparent),transparent 70%),radial-gradient(900px 340px at 10% -140px,color-mix(in srgb,var(--g1) 12%,transparent),transparent 70%),var(--bg)}
+.carta{border-radius:20px;border-color:color-mix(in srgb,var(--line) 80%,transparent)}
+.btn.main{background:var(--grad);border:0;color:#fff;box-shadow:0 4px 14px var(--glow)}
+.btn.main:hover{background:var(--grad);filter:brightness(1.08)}
+.hero,.pico{box-shadow:0 12px 30px var(--glow)}
+.hbtn{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;margin-left:4px;transition:transform .2s}
+.hbtn:hover{transform:rotate(-12deg);color:var(--acc)}.hbtn svg{width:21px;height:21px}
+.hacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.hacts:empty{display:none}
+.hpill{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:6px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.16);color:#fff;font-size:14px;font-weight:600;cursor:pointer;backdrop-filter:blur(4px)}
+button.hpill:hover{background:rgba(255,255,255,.28)}.hpill svg{width:17px;height:17px}.hpill.ok{background:#fff;color:var(--acc);border-color:#fff}.hpill.soft{cursor:default;font-weight:400;border-color:transparent;background:rgba(0,0,0,.14)}.hpill b{font-weight:700}
+.quick{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 10px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:8px 8px 8px 14px;margin-bottom:16px;box-shadow:var(--sombra)}
+.quick input{border:0!important;outline:none!important;min-height:40px!important;padding:6px 0!important;background:none!important}
+.quick .qi{width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center}.quick .qi svg{width:17px;height:17px}
+.qideas{grid-column:1/-1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 2px}.qideas::-webkit-scrollbar{display:none}
+.qideas button{flex:none;border:1px dashed var(--line2);background:none;border-radius:99px;padding:5px 12px;font-size:13px;color:var(--soft);cursor:pointer}.qideas button:hover{color:var(--acc);border-color:var(--acc)}
+.no-quick #quick,.no-mood #moodBox,.no-mood #moodTip,.no-coach #cCoach,.no-hab #cHab,.no-pre #cPre,.no-cierre #cCierre,.hide-habitos #cHab,.hide-predicacion #cPre{display:none!important}
+#v-hoy.solo .rejilla{grid-template-columns:minmax(0,1fr)}#v-hoy.solo .rejilla>.col{display:none}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.sw{border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:13px;color:var(--soft);padding:2px}
+.sw i{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 3px var(--card),0 0 0 2px transparent;transition:box-shadow .15s,transform .15s}
+.sw:hover i{transform:scale(1.06)}.sw[aria-pressed=true] i{box-shadow:inset 0 0 0 3px var(--card),0 0 0 2px var(--ink)}.sw[aria-pressed=true]{color:var(--ink);font-weight:600}
+.tgls{display:grid;gap:2px;border:1px solid var(--line);border-radius:14px;padding:4px 12px;background:var(--card)}
+.tgl{display:flex;align-items:center;gap:12px;padding:9px 0;cursor:pointer;color:var(--ink);font-size:15px}.tgl+.tgl{border-top:1px solid var(--line)}
+.tgl span{flex:1;display:flex;flex-direction:column}.tgl b{font-weight:500}.tgl small{color:var(--soft);font-size:13px;font-weight:400}
+.tgl input{appearance:none;-webkit-appearance:none;width:44px!important;height:26px!important;border-radius:99px;background:var(--line2);position:relative;cursor:pointer;transition:background .2s;flex:none;margin:0}
+.tgl input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.tgl input:checked{background:var(--acc)}.tgl input:checked::after{transform:translateX(18px)}
+.hsug{grid-column:1/-1}
+.hsg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.hsi{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:color-mix(in srgb,var(--c) 6%,var(--card));border-radius:16px;padding:12px;cursor:pointer;transition:transform .15s,border-color .15s}
+.hsi:hover{transform:translateY(-2px);border-color:var(--c)}
+.hsi i{flex:none;width:36px;height:36px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center}.hsi i svg{width:18px;height:18px}
+.hsi span{display:flex;flex-direction:column}.hsi b{font-weight:600}.hsi small{color:var(--soft);font-size:13px}
+#planEmpty{display:none}.noexam #planEmpty{display:flex}.noexam #wheelCard,.noexam #areasCard,.noexam #focosCard{display:none}
+.pempty{align-items:center;gap:20px;margin-bottom:16px;background:var(--grad);color:#fff;border:0;padding:24px 26px;box-shadow:0 12px 30px var(--glow)}
+.pempty>div{flex:1}.pempty h2{font-size:22px;margin-bottom:6px}.pempty ul{margin:0 0 16px;padding-left:20px;opacity:.95}.pempty li{margin:3px 0}
+.pempty .btn.main{background:#fff;color:var(--acc);box-shadow:none}.pempty svg{width:120px;height:120px;flex:none;color:#fff}
+@media(max-width:860px){
+ .nav{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:saturate(1.4) blur(16px)}
+ .cabecera{justify-content:space-between}.hbtn{margin-left:auto}
+ .pempty svg{display:none}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -532,16 +584,19 @@ b.ok{color:var(--verde)}b.warn{color:var(--rojo)}
   <a href="#predicacion" data-v="predicacion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>Predicación</a>
   <a href="#perfil" data-v="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Mi plan</a>
  </nav>
+ <button class="hbtn" type="button" id="uiBtn" aria-label="Personalizar" title="Personalizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
 </header>
 
 <main class="pages" id="pages">
 <!-- HOY -->
 <section class="page" id="v-hoy" aria-label="Hoy"><div class="pagina">
  <div class="hero">
-  <div class="hero-txt"><div class="hero-saludo" id="hello">Hola</div><h1 id="heroTitle">Tu día</h1><div class="hero-sub" id="helloSub"></div>
+  <div class="hero-txt"><div class="hero-saludo" id="hello">Hola</div><h1 id="heroTitle">Tu día</h1><div class="hero-sub" id="helloSub"></div><div class="hacts" id="heroActs"></div>
    <div class="moodw" id="moodBox"></div><p class="tipline" id="moodTip"></p></div>
   <div class="hero-dial" data-sleep title="Calcular mi sueño"><svg id="dial" role="img" aria-label="Reloj de 24 horas con las actividades de hoy"></svg></div>
  </div>
+ <form class="quick" id="quick" autocomplete="off"><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><input id="quickQ" maxlength="200" placeholder="Añade algo: «el jueves dentista de 10 a 11»" aria-label="Añadir rápido"><button type="submit" class="btn main sm">Añadir</button>
+  <div class="qideas" id="quickIdeas"><button type="button" data-q="Mañana a las 18 salgo a predicar 2 horas">Salida de predicación</button><button type="button" data-q="El viernes a las 20 cena con amigos">Plan con amigos</button><button type="button" data-q="Esta semana tengo exámenes, dame más tiempo de estudio">Semana de exámenes</button></div></form>
  <div class="banda" id="setupBanner" hidden><span>Haz tu examen de partida: te conoceré y te prepararé un plan a tu medida.</span><button class="btn main sm" type="button" id="bannerGo">Empezar</button></div>
  <section class="carta rumbo" id="cCoach" hidden></section>
  <div class="rejilla">
@@ -596,15 +651,16 @@ b.ok{color:var(--verde)}b.warn{color:var(--rojo)}
 <!-- ENTRENADOR -->
 <section class="page" id="v-perfil" aria-label="Mi plan"><div class="pagina">
  <div class="phead"><span class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><div><h1 id="coachTitle">Tu plan</h1><p class="sub">Tu programa de 12 semanas y cómo está cada área de tu vida.</p></div><button class="more" type="button" data-menu="perfil" aria-label="Más opciones de tu plan"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>
+ <section class="carta pempty" id="planEmpty"><div><h2>Conóceme en 5 minutos</h2><p>Hazme el examen de partida y te preparo un plan a tu medida:</p><ul><li>Tu rueda de la vida y tus 3 focos</li><li>Una rutina con tus horarios, estudios y predicación</li><li>Un programa de 12 semanas con hábitos que empiezan pequeños</li></ul><button class="btn main" type="button" onclick="openOnb(0)">Empezar el examen</button></div><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="10"/><path d="M60 8a52 52 0 0 1 49 35" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M75 45l-9 22-22 9 9-22z" fill="#fff"/></svg></section>
  <section class="carta prog" id="prog" hidden></section>
  <div class="rejilla">
   <div class="col">
-   <section class="carta"><div class="cab"><div><h2>Tu rueda de la vida</h2><p class="sub">De 0 a 10 en cada área</p></div></div><div class="fig"><svg id="wheel" role="img" aria-label="Rueda de la vida con la puntuación de cada área"></svg></div></section>
+   <section class="carta" id="wheelCard"><div class="cab"><div><h2>Tu rueda de la vida</h2><p class="sub">De 0 a 10 en cada área</p></div></div><div class="fig"><svg id="wheel" role="img" aria-label="Rueda de la vida con la puntuación de cada área"></svg></div></section>
    <section class="carta"><div class="cab"><div><h2>Tu ánimo estas dos semanas</h2></div></div><div id="moodChart"></div></section>
   </div>
   <div class="col">
-   <section class="carta"><div class="cab"><div><h2>Tus 3 focos ahora</h2></div></div><div id="focos"></div></section>
-   <section class="carta"><div class="cab"><div><h2>Todas las áreas</h2></div></div><div id="areas"></div></section>
+   <section class="carta" id="focosCard"><div class="cab"><div><h2>Tus 3 focos ahora</h2></div></div><div id="focos"></div></section>
+   <section class="carta" id="areasCard"><div class="cab"><div><h2>Todas las áreas</h2></div></div><div id="areas"></div></section>
    <section class="carta" id="cSleep"></section>
    <section class="carta"><div class="cab"><div><h2>Google Calendar</h2></div></div><div id="calBox"></div><p class="meta" id="store" style="margin:12px 0 0"></p></section>
   </div>
@@ -742,6 +798,7 @@ const MENUS={
   {l:'Guardar en PDF',ic:'pdf',f:()=>exportPDF(false)},
   {l:'Copiar el informe del mes',d:'Para enviárselo a tu superintendente de grupo',ic:'copy',f:copyReport}]),
  perfil:()=>sheetMenu('Rumbo',[
+  {l:'Personalizar Rumbo',d:'Color, tamaño, secciones y tono',ic:'star',f:uiSheet},
   {l:'Cómo funciona Rumbo',d:'Una guía de 4 pasos',ic:'eye',f:tour},
   {l:'Calcular mi sueño',d:'A qué hora dormir y levantarte',ic:'moon',f:sleepSheet},
   {l:'Cambiar mis respuestas',d:'Vuelve al examen sin perder nada',ic:'edit',f:()=>openOnb(1)},
@@ -759,7 +816,7 @@ const AVATAR='<svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" heigh
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go)});
 /* celebración al marcar algo como hecho */
 document.addEventListener('click',e=>{
- const t=e.target.closest('.it .ck[aria-pressed=false],.hchip[aria-pressed=false],.hab .ck[aria-pressed=false],.obj[aria-pressed=false]');if(!t)return;
+ const t=e.target.closest('.it .ck[aria-pressed=false],.hchip[aria-pressed=false],.hab .ck[aria-pressed=false],.obj[aria-pressed=false],.hpill[data-hd]');if(!t)return;
  const k=t.matches('.ck')?t:t.querySelector('.ck')||t,r=k.getBoundingClientRect(),c=getComputedStyle(t).getPropertyValue('--c')||'#2c5aa0';
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}
@@ -783,7 +840,7 @@ function tour(){
  try{localStorage.setItem(LS+'tour','1')}catch(x){}
 }
 /* ================= pages (horizontal) ================= */
-const VIEWS=['hoy','semana','habitos','predicacion','perfil'];
+let VIEWS=['hoy','semana','habitos','predicacion','perfil'];
 let curV=-1;const pages=$('pages');
 function setNav(i){if(i===curV)return;curV=i;for(const a of document.querySelectorAll('#nav a')){if(a.dataset.v===VIEWS[i])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
  document.body.dataset.v=VIEWS[i];if(VIEWS[i]==='hoy')draw();if(VIEWS[i]==='perfil')renderCoach()}
@@ -809,7 +866,7 @@ function renderHoy(){
  const h=new Date().getHours(),p=profile(),nd=new Date(),td=todayIdx(),mon=monday(),today=ymd(nd);
  $('hello').textContent=(h<6?'Buenas noches':h<13?'Buenos días':h<20?'Buenas tardes':'Buenas noches')+(p&&p.name?', '+p.name:'');
  $('brandSub').textContent=DAYS[td]+', '+nd.getDate()+' de '+MONTHS[nd.getMonth()];
- {const tl=dayList(td),c=currentOf(tl),nx=tl.find(i=>toM(i.start)>nowM());$('heroTitle').textContent=c?'Ahora: '+c.title:(nx?'Luego: '+nx.title:'Día completado');$('helloSub').textContent=c?'Hasta las '+c.end+(nx?' · después, '+nx.title.toLowerCase()+' a las '+nx.start:''):(nx?'A las '+nx.start+' · hasta entonces, tiempo libre':'Descansa; mañana seguimos.')}
+ {const tl=dayList(td),c=currentOf(tl),nx=tl.find(i=>toM(i.start)>nowM());heroActs(c,nx);$('heroTitle').textContent=c?'Ahora: '+c.title:(nx?'Luego: '+nx.title:'Día completado');$('helloSub').textContent=c?'Hasta las '+c.end+(nx?' · después, '+nx.title.toLowerCase()+' a las '+nx.start:''):(nx?'A las '+nx.start+' · hasta entonces, tiempo libre':'Descansa; mañana seguimos.')}
  $('setupBanner').hidden=!!(p&&p.done);
  $('days').innerHTML=DAYS.map((d,i)=>`<button class="day${i===td?' today':''}" type="button" aria-pressed="${i===sel}" data-d="${i}" aria-label="${d}"><small>${d.slice(0,2)}</small><b>${addD(mon,i).getDate()}</b></button>`).join('');
  const list=dayList(sel),isToday=sel===td,cur=isToday?currentOf(list):null,ov=overlaps(list),evs=calFor(sel);
@@ -926,6 +983,7 @@ function renderHabitos(){
   <div class="cal28">${cells}</div>
   <div class="meta">Racha: <b style="color:var(--ink)">${st} ${st===1?'día':'días'}</b> · ${l7}/7 esta semana${h.why?'<br>'+esc(h.why):''}</div></article>`}).join('')
  :`<div class="carta"><h2>Todavía no tienes hábitos</h2><p class="meta" style="margin:6px 0 12px">Haz el examen y te propondré unos pocos hábitos pequeños que crecen, como leer la Biblia 5 minutos e ir subiendo hasta 20.</p><button class="btn main" type="button" onclick="this.dispatchEvent(new CustomEvent('habnew',{bubbles:true}))">Crear un hábito</button></div>`;
+ $('habs').insertAdjacentHTML('beforeend',habSugHtml());
 }
 $('habs').addEventListener('habnew',()=>habDialog(null));
 $('habs').onclick=e=>{
@@ -1263,7 +1321,7 @@ $('week').onclick=e=>{
  const wk=e.target.closest('[data-wk]');if(wk){const v=+wk.dataset.wk;wkOff=v?wkOff+v:0;renderSemana();return}
  const sd=e.target.closest('[data-sd]');if(sd){semSel=+sd.dataset.sd;renderGrid();return}
  const b=e.target.closest('.blk[data-id]');if(b){const it=rutina().find(i=>i.id===b.dataset.id);if(it)itemSheet(it);return}
- const c=e.target.closest('.ccol');if(c&&e.target===c){const r=c.getBoundingClientRect(),m=$('week')._lo+(e.clientY-r.top)/$('week')._ppm;itemSheet(null,{day:+c.dataset.d,start:Math.floor(m/30)*30,date:wkOff?ymd(addD(wkMon(),+c.dataset.d)):''})}
+ const c=e.target.closest('.ccol');if(c&&e.target===c){const r=c.getBoundingClientRect(),m=$('week')._lo+(e.clientY-r.top)/(c.currentCSSZoom||1)/$('week')._ppm;itemSheet(null,{day:+c.dataset.d,start:Math.floor(m/30)*30,date:wkOff?ymd(addD(wkMon(),+c.dataset.d)):''})}
 };
 addEventListener('resize',()=>{clearTimeout(renderGrid._t);renderGrid._t=setTimeout(renderGrid,150)});
 document.addEventListener('click',e=>{if(e.target.closest('[data-sleep]'))sleepSheet()});
@@ -1461,6 +1519,61 @@ function reviewRoster(j,name){
   if(mcp)setTimeout(()=>toast('¿Las quieres en Google Calendar? Usa «Enviar a Google Calendar» en Predicación.'),2600)};
 }
 
+/* ================= PERSONALIZAR ================= */
+const ALLV=['hoy','semana','habitos','predicacion','perfil'];
+const ACCS=[['azul','Azul','linear-gradient(135deg,#3765e0,#8a4fd0)'],['violeta','Violeta','linear-gradient(135deg,#6a4cdb,#c04fb0)'],['verde','Verde','linear-gradient(135deg,#138a6b,#2f7fd0)'],['coral','Coral','linear-gradient(135deg,#f2704a,#a24fd0)'],['noche','Noche','linear-gradient(135deg,#1e3a8a,#4f46e5)']];
+const TONOS={cercano:'cercano y cálido, como un buen amigo',directo:'directo y breve, sin rodeos',motivador:'motivador y con energía, celebrando cada avance'};
+const UIDEF={acc:'azul',theme:'auto',size:'n',hide:{},cards:{coach:true,mood:true,quick:true,hab:true,pre:true,cierre:true},tono:'cercano'};
+let UI=(()=>{try{const u=JSON.parse(localStorage.getItem(LS+'ui')||'{}');return{...UIDEF,...u,hide:{...(u.hide||{})},cards:{...UIDEF.cards,...(u.cards||{})}}}catch(e){return{...UIDEF,cards:{...UIDEF.cards},hide:{}}}})();
+function applyUI(){
+ const r=document.documentElement;r.dataset.acc=UI.acc;r.dataset.size=UI.size;if(UI.theme==='auto')delete r.dataset.theme;else r.dataset.theme=UI.theme;
+ const b=document.body;for(const k of Object.keys(UIDEF.cards))b.classList.toggle('no-'+k,!UI.cards[k]);
+ for(const v of ['habitos','predicacion']){const off=!!UI.hide[v];b.classList.toggle('hide-'+v,off);$('v-'+v).hidden=off;const a=document.querySelector(`#nav a[data-v="${v}"]`);if(a)a.hidden=off}
+ const side=['hab','pre','cierre'].filter(k=>UI.cards[k]&&!(k==='hab'&&UI.hide.habitos)&&!(k==='pre'&&UI.hide.predicacion)).length;$('v-hoy').classList.toggle('solo',!side);
+ const was=VIEWS[curV];VIEWS=ALLV.filter(v=>!UI.hide[v]);curV=-1;show(VIEWS.includes(was)?was:'hoy',false);
+}
+const saveUI=()=>{try{localStorage.setItem(LS+'ui',JSON.stringify(UI))}catch(e){}applyUI()};
+function uiSheet(){
+ const sw=(k,v,l)=>`<button type="button" class="chip" data-k="${k}" data-v="${v}" aria-pressed="${UI[k]===v}">${l}</button>`;
+ const tg=(grp,k,l,d,on)=>`<label class="tgl"><span><b>${l}</b>${d?`<small>${d}</small>`:''}</span><input type="checkbox" role="switch" data-g="${grp}" data-t="${k}" ${on?'checked':''}></label>`;
+ openDlg(sheetHead('Personalizar Rumbo')+`<p class="meta" style="margin-top:0">Hazlo a tu medida. Los cambios se ven al momento.</p>
+ <div class="f">Color<div class="swatches">${ACCS.map(([v,l,g])=>`<button type="button" class="sw" data-k="acc" data-v="${v}" aria-pressed="${UI.acc===v}" aria-label="${l}"><i style="background:${g}"></i><span>${l}</span></button>`).join('')}</div></div>
+ <div class="g2"><div class="f">Apariencia<div class="chips">${sw('theme','auto','Automática')}${sw('theme','light','Clara')}${sw('theme','dark','Oscura')}</div></div>
+ <div class="f">Tamaño del texto<div class="chips">${sw('size','n','Normal')}${sw('size','l','Grande')}</div></div></div>
+ <div class="f">Cómo te habla Rumbo<div class="chips">${sw('tono','cercano','Cercano')}${sw('tono','directo','Directo')}${sw('tono','motivador','Motivador')}</div></div>
+ <div class="f">Secciones<div class="tgls">${tg('hide','habitos','Hábitos','Pestaña de hábitos que crecen',!UI.hide.habitos)}${tg('hide','predicacion','Predicación','Calendario, horas y cuadrantes',!UI.hide.predicacion)}</div></div>
+ <div class="f">En la pantalla Hoy<div class="tgls">${tg('cards','quick','Añadir rápido','Escribe algo y Rumbo lo apunta',UI.cards.quick)}${tg('cards','mood','¿Cómo te sientes?','El ánimo del día',UI.cards.mood)}${tg('cards','coach','Consejos de Rumbo','Objetivos de la semana y consejos',UI.cards.coach)}${tg('cards','hab','Hábitos de hoy','',UI.cards.hab)}${tg('cards','pre','Predicación del mes','',UI.cards.pre)}${tg('cards','cierre','Cierre del día','Tres cosas buenas antes de dormir',UI.cards.cierre)}</div></div>
+ <div class="row sh-f"><button class="btn red" type="button" id="uiReset">Restablecer</button><span class="sp"></span><button class="btn main" type="button" data-close>Listo</button></div>`);
+ const box=$('dlgIn');
+ box.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;UI[b.dataset.k]=b.dataset.v;for(const x of box.querySelectorAll(`[data-k="${b.dataset.k}"]`))x.setAttribute('aria-pressed',x===b);saveUI()};
+ box.onchange=e=>{const c=e.target.closest('[data-g]');if(!c)return;if(c.dataset.g==='hide'){UI.hide[c.dataset.t]=!c.checked}else UI.cards[c.dataset.t]=c.checked;saveUI()};
+ $('uiReset').onclick=()=>{UI={...UIDEF,cards:{...UIDEF.cards},hide:{}};saveUI();uiSheet();toast('Rumbo vuelve a su aspecto inicial')};
+}
+/* ================= HOY: acciones rápidas ================= */
+const inMin=m=>m<60?`en ${m} min`:`en ${Math.floor(m/60)} h${m%60?' '+m%60+' min':''}`;
+function heroActs(c,nx){
+ const t=ymd(new Date()),out=[];
+ if(c&&!isSleep(c))out.push(c.done===t?`<span class="hpill ok">${svgI('check')}Hecho</span>`:`<button type="button" class="hpill" data-hd="${esc(c.id)}">${svgI('check')}Marcar hecho</button>`);
+ $('heroActs').innerHTML=out.join('');
+}
+$('heroActs').onclick=e=>{const b=e.target.closest('[data-hd]');if(!b)return;const id=b.dataset.hd;if(showEx)adoptEx();const cur=S.rutina.find(i=>i.id===id);if(!cur)return;put('rutina',{...cur,done:ymd(new Date())},'¡Bien! '+cur.title+' hecho')};
+$('quick').addEventListener('submit',e=>{e.preventDefault();const v=$('quickQ').value.trim();if(!v){$('quickQ').focus();return}$('quickQ').value='';openChat();sendChat(v)});
+for(const b of document.querySelectorAll('#quickIdeas [data-q]'))b.onclick=()=>{$('quickQ').value=b.dataset.q;$('quickQ').focus()};
+$('uiBtn').onclick=uiSheet;
+/* ================= HÁBITOS sugeridos ================= */
+const HSUG=[
+ {name:'Leer la Biblia',cat:'espiritual',levels:['5 minutos','10 minutos','15 minutos','20 minutos'],why:'Un poco cada día pesa más que mucho de vez en cuando.'},
+ {name:'Orar al levantarme',cat:'espiritual',levels:['Una oración corta','Oración y un texto','Oración, texto y pensar en el día'],why:'Empezar el día con Jehová.'},
+ {name:'Acostarme a mi hora',cat:'descanso',levels:['3 noches a la semana','5 noches','Todas las noches'],why:'Dormir bien lo mejora casi todo.'},
+ {name:'Sin móvil en la cama',cat:'descanso',levels:['10 minutos antes','30 minutos antes','1 hora antes'],why:'Te duermes antes y descansas mejor.'},
+ {name:'Moverme',cat:'ejercicio',levels:['Caminar 10 minutos','Caminar 20 minutos','30 minutos de ejercicio'],why:'Más energía y mejor ánimo.'},
+ {name:'Beber agua',cat:'comida',levels:['Un vaso al levantarme','4 vasos al día','8 vasos al día'],why:'Fácil y se nota.'},
+ {name:'Preparar la reunión',cat:'espiritual',levels:['Leer los párrafos','Subrayar respuestas','Preparar un comentario'],why:'Disfrutas más y animas a otros.'},
+ {name:'Ordenar 10 minutos',cat:'personal',levels:['5 minutos','10 minutos','15 minutos'],why:'Casa ordenada, mente tranquila.'}];
+function habSugHtml(){const have=new Set(S.habitos.map(h=>h.name.toLowerCase()));const list=HSUG.filter(h=>!have.has(h.name.toLowerCase()));if(!list.length)return'';
+ return `<section class="carta hsug"><div class="cab"><div><h2>Ideas para empezar</h2><p class="sub">Toca uno y empieza por el escalón más pequeño.</p></div></div><div class="hsg">${list.map(h=>`<button type="button" class="hsi" data-sug="${esc(h.name)}" style="--c:${CATS[h.cat][1]}"><i>${svgI('plus')}</i><span><b>${esc(h.name)}</b><small>Empieza: ${esc(h.levels[0])}</small></span></button>`).join('')}</div></section>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sug]');if(!b)return;const h=HSUG.find(x=>x.name===b.dataset.sug);if(!h)return;put('habitos',cleanHab({...h,id:uid(),level:0,log:{}}),'Nuevo hábito: '+h.name)});
+
 /* ================= SUEÑO ================= */
 function sleepRange(age){age=+age||0;return age&&age<14?'9–11 h':age&&age<18?'8–10 h':age>=65?'7–8 h':'7–9 h'}
 function sleepSheet(){
@@ -1512,6 +1625,7 @@ function chatPrompt(text,cur){
  const f=forecast(),hist=chatLog.slice(-10).map(m=>(m.w==='yo'?'ÉL: ':'RUMBO: ')+m.t).join('\n');
  const week=[...Array(7)].map((_,i)=>`${i}=${DAYS[i]} ${ymd(addD(monday(),i))}`).join(', ');
  return planPrompt(profile(),text,cur)+`
+TONO: habla de forma ${TONOS[UI.tono]||TONOS.cercano}.
 PREDICACIÓN ESTE MES: hecho ${fmtH(f.logged)} h, planificado hasta fin de mes ${fmtH(f.plan)} h, meta ${f.goal} h con margen de ${f.margen} h.
 FECHAS DE ESTA SEMANA: ${week}.
 CONVERSACIÓN RECIENTE:
@@ -1733,7 +1847,7 @@ function renderMood(){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('#moodBox [data-m]');if(!b)return;const d=moodDoc(),t=ymd(new Date()),v=+b.dataset.m;put('meta',{...d,log:{...d.log,[t]:{v}}},v>=4?'¡Me alegro! Ánimo anotado':'Ánimo anotado')});
 function renderCoach(){
- const p=profile();
+ const p=profile();document.body.classList.toggle('noexam',!p||!p.done);
  $('coachTitle').textContent=p&&p.name?'Tu plan, '+p.name:'Tu plan';renderProgram();
  {const q={...DEF,...(p||{})},slp=rutina().find(isSleep);$('cSleep').innerHTML=`<div class="cab"><div><h2>Tu sueño</h2><p class="sub">Necesitas ${sleepRange(q.age)}${+q.age?' con '+q.age+' años':''}</p></div></div>${slp?`<div class="slbig"><div><span>${svgI('moon')}A dormir</span><b>${esc(slp.start)}</b></div><div><span>${svgI('sun')}En pie</span><b>${esc(slp.end)}</b><small>${fmtDur(dur(slp))} de sueño</small></div></div>`:''}<button class="btn wide" type="button" data-sleep style="margin-top:12px">Calcular y cambiar</button>`}
  if(!p||!p.done){$('focos').innerHTML='<p>Todavía no has hecho el examen. </p><button class="btn main" type="button" id="coachGo">Hacer el examen</button>';$('coachGo').onclick=()=>openOnb(0);$('areas').innerHTML='';$('wheel').innerHTML='';}
@@ -1918,7 +2032,7 @@ function wireMic(btn,ta){
 function renderAll(){renderHoy();renderRumbo();renderCierre();renderSemana();renderHabitos();renderPredi();renderMood();renderCoach()}
 for(const n of Object.keys(S)){const v=lsLoad(n);if(v)S[n]=v.map(CLEAN[n])}
 if(S.rutina.length)showEx=false;
-route();renderAll();
+applyUI();route();renderAll();
 $('bannerGo').onclick=()=>openOnb(0);
 if(!(profile()&&profile().done))openOnb(0);
 setInterval(()=>{if(!editing&&!$('dlg').open)renderHoy()},60000);

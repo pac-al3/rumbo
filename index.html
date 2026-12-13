@@ -431,6 +431,21 @@ dialog .in.chatin{overflow:hidden}
 .pc-leg{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--soft);flex-wrap:wrap}.pc-leg i{width:12px;height:12px;border-radius:3px;background:color-mix(in srgb,#2c5aa0 15%,var(--card));border-left:3px solid #2c5aa0;margin-left:6px}.pc-leg i:first-child{margin-left:0}.pc-leg i.once{border-left-style:dotted}.pc-leg u{text-decoration:none;color:#2c7a4b;font-weight:700;margin-left:6px}
 .qrep{display:flex;align-items:center;gap:10px;font-size:15px;margin:4px 0;cursor:pointer}.qrep input{width:20px;height:20px;accent-color:var(--acc)}
 @media (max-width:760px){.pc-d,.pc-e{min-height:62px}.pc-d{padding:3px;border-radius:9px;gap:2px}.pc-d i{font-size:10.5px;padding:1px 2px;border-left-width:2px;text-align:center}.pc-d i span{display:none}.pc-d u{font-size:10.5px;text-align:center}.pc-d b{font-size:13px;text-align:center}.pc-d.today b{align-self:center}.pc-grid{gap:3px}.pc-leg{display:none}}
+.fx{display:grid;gap:6px}
+.fxrow{display:grid;grid-template-columns:4.2em minmax(0,1fr) 3.2em;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.fxrow.empty{background:none;border-style:dashed}
+.fxd{font-weight:700;font-size:16px;display:flex;flex-direction:column;line-height:1.1}.fxd small{font-weight:400;font-size:12px;color:var(--soft)}
+.fxl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fxc{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;border:0;border-left:4px solid #2c5aa0;background:color-mix(in srgb,#2c5aa0 12%,var(--card));color:var(--ink);border-radius:10px;padding:6px 12px 6px 10px;cursor:pointer;font-size:14px;transition:transform .12s}
+.fxc:hover{transform:translateY(-1px)}.fxc b{font-weight:700}.fxc small{font-size:12px;color:var(--soft)}
+.fxadd{display:inline-flex;align-items:center;gap:5px;border:1px dashed var(--line2);background:none;border-radius:99px;min-height:36px;padding:4px 12px 4px 9px;color:var(--soft);cursor:pointer;font-size:14px}
+.fxadd:hover{color:var(--acc);border-color:var(--acc)}.fxadd svg{width:16px;height:16px}
+.fxrow em{font-style:normal;font-weight:700;text-align:right;color:#2c5aa0}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--tint);border-radius:14px;padding:4px;gap:4px}
+.seg button{border:0;background:none;border-radius:10px;min-height:40px;font-weight:600;color:var(--soft);cursor:pointer;font-size:14px;padding:4px 6px}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--acc);box-shadow:var(--sombra)}
+.osum{margin:4px 0 0;padding:10px 14px;border-radius:12px;background:var(--selec);color:var(--ink);font-size:15px}.osum:empty{display:none}
+@media(max-width:560px){.fxrow{grid-template-columns:3em minmax(0,1fr);padding:8px}.fxrow em{display:none}.fxd small{display:none}}
 .pgoal{display:grid;gap:12px;margin-bottom:14px}
 .fc{background:var(--tint);border-radius:16px;padding:16px}
 .fcnum{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -715,9 +730,9 @@ const dur=it=>{let d=toM(it.end)-toM(it.start);if(d<=0)d+=1440;return d};
 const fmtDur=d=>{d=Math.round(d);return d<60?d+' min':(d%60?Math.floor(d/60)+' h '+d%60+' min':d/60+' h')};
 const fmtH=m=>{const h=m/60;return (Math.round(h*10)/10).toLocaleString('es-ES')};
 const daysLabel=d=>{const k=d.join('');if(k==='0123456')return'todos los días';if(k==='01234')return'entre semana';if(k==='56')return'fines de semana';return d.map(x=>DAYS[x].slice(0,3).toLowerCase()).join(', ')};
-const cleanItem=it=>({id:String(it.id||uid()),title:String(it.title||'Actividad').slice(0,80),start:toT(toM(it.start)),end:toT(toM(it.end||it.start)),days:[...new Set((Array.isArray(it.days)&&it.days.length?it.days:[0,1,2,3,4,5,6]).map(Number).filter(n=>n>=0&&n<7))].sort(),cat:CATS[it.cat]?it.cat:'personal',done:typeof it.done==='string'?it.done:'',...(it.gcal&&it.gcal.id?{gcal:{id:String(it.gcal.id),sig:String(it.gcal.sig||'')}}:{}),...(/^\d{4}-\d{2}-\d{2}$/.test(it.date||'')?{date:it.date}:{}),...(Array.isArray(it.skip)&&it.skip.length?{skip:it.skip.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).slice(-30)}:{})});
+const cleanItem=it=>({id:String(it.id||uid()),title:String(it.title||'Actividad').slice(0,80),start:toT(toM(it.start)),end:toT(toM(it.end||it.start)),days:[...new Set((Array.isArray(it.days)&&it.days.length?it.days:[0,1,2,3,4,5,6]).map(Number).filter(n=>n>=0&&n<7))].sort(),cat:CATS[it.cat]?it.cat:'personal',done:typeof it.done==='string'?it.done:'',...(it.gcal&&it.gcal.id?{gcal:{id:String(it.gcal.id),sig:String(it.gcal.sig||'')}}:{}),...(/^\d{4}-\d{2}-\d{2}$/.test(it.date||'')?{date:it.date}:{}),...(Array.isArray(it.wk)&&it.wk.length&&!it.date?{wk:[...new Set(it.wk.map(Number).filter(n=>n>=1&&n<=5))].sort()}:{}),...(Array.isArray(it.skip)&&it.skip.length?{skip:it.skip.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).slice(-30)}:{})});
 const cleanHab=h=>({id:String(h.id||uid()),name:String(h.name||'Hábito').slice(0,60),cat:CATS[h.cat]?h.cat:'personal',levels:(Array.isArray(h.levels)&&h.levels.length?h.levels:['Empezar']).map(x=>String(x).slice(0,90)).slice(0,8),level:Math.max(0,Math.min(+h.level||0,(h.levels||[1]).length-1)),log:h.log&&typeof h.log==='object'?h.log:{},why:String(h.why||'').slice(0,160)});
-const sig=it=>[it.title,it.start,it.end,it.days.join(''),it.cat,it.date||''].join('|');
+const sig=it=>[it.title,it.start,it.end,it.days.join(''),it.cat,it.date||'',(it.wk||[]).join('')].join('|');
 
 /* ================= state & storage ================= */
 const S={rutina:[],habitos:[],predi:[],meta:[]};
@@ -858,7 +873,7 @@ addEventListener('keydown',e=>{if(!$('onb').hidden||$('dlg').open||$('chat').ope
 /* ================= HOY ================= */
 let wkOff=0;const wkMon=()=>addD(monday(),7*wkOff);
 function calFor(d,off=0){const date=ymd(addD(monday(),d+7*off));return cal.events.filter(e=>e.date===date)}
-const onDate=(i,date)=>i.date?i.date===date:(i.days.includes((parseYmd(date).getDay()+6)%7)&&!(i.skip||[]).includes(date));
+const onDate=(i,date)=>i.date?i.date===date:(i.days.includes((parseYmd(date).getDay()+6)%7)&&!(i.skip||[]).includes(date)&&!(i.wk&&i.wk.length&&!i.wk.includes(Math.ceil(+date.slice(8,10)/7))));
 function dayList(d,off=0){const dd=ymd(addD(monday(),d+7*off));return rutina().filter(i=>onDate(i,dd)).sort((a,b)=>toM(a.start)-toM(b.start))}
 function currentOf(list){const n=nowM();return list.find(i=>{const s=toM(i.start),e=s+dur(i);return(n>=s&&n<e)||(n+1440>=s&&n+1440<e)})}
 function overlaps(list){const o={};for(const a of list)for(const b of list){if(a===b||a.cat==='descanso'||b.cat==='descanso')continue;const pr=[a.cat,b.cat].sort().join();if(pr==='comida,trabajo'||pr==='comida,estudio')continue;const as=toM(a.start),ae=as+dur(a),bs=toM(b.start),be=bs+dur(b);if(as<be&&bs<ae)(o[a.id]=o[a.id]||[]).push(b.title)}return o}
@@ -1334,7 +1349,7 @@ function forecast(){
  let plan=0;for(let day=now.getDate();day<=dim;day++){const dt=new Date(now.getFullYear(),now.getMonth(),day),date=ymd(dt),wd=(dt.getDay()+6)%7;
   for(const o of outings()){if(!onDate(o,date))continue;if(date===today&&(loggedToday||toM(o.end)<=nowM()))continue;plan+=dur(o)}}
  const p=profile(),goal=prediGoal(),mg=margenOf(p),target=goal+(goal?mg:0),daysLeft=dim-now.getDate()+1;
- const week=outings().filter(o=>!o.date).reduce((s,o)=>s+dur(o)*o.days.length,0);
+ const week=outings().filter(o=>!o.date).reduce((s,o)=>s+perWeek(o),0);
  return{logged:pm.min,plan,total:pm.min+plan,goal,margen:mg,target,dim,daysLeft,week,t0};
 }
 function renderPlanPredi(){
@@ -1355,9 +1370,7 @@ function renderPlanPredi(){
   <div class="fbar"><i class="lg" style="width:${pc(f.logged)}%"></i><i class="pl" style="width:${pc(f.plan)}%"></i>${f.goal?`<s style="left:${pc(f.goal*60)}%" data-t="${f.goal} h"></s>${f.margen?`<s class="tg" style="left:${pc(tgtH*60)}%" data-t="${tgtH} h"></s>`:''}`:''}</div>
   <div class="fleg"><span><i class="lg"></i>Hecho: ${fmtH(f.logged)} h</span><span><i class="pl"></i>Planificado: ${fmtH(f.plan)} h</span></div>
   <p style="margin:10px 0 0">${msg}</p></div>
- <div class="cab" style="margin:18px 0 8px"><div><h2>Tus salidas</h2><p class="sub">${fmtH(f.week)} h cada semana${Object.keys(cnt).length?' · '+Object.entries(cnt).map(([k,n])=>`${esc(k)} ×${n}`).join(' · '):''}</p></div></div>
- <ul class="elist olist">${os.map(o=>`<li><button type="button" data-o="${esc(o.id)}"><span class="dt" style="--c:${CATS.predicacion[1]}">${o.date?parseYmd(o.date).getDate()+`<small>${MONTHS[parseYmd(o.date).getMonth()].slice(0,3)}</small>`:esc(o.days.length===1?DAYS[o.days[0]].slice(0,3):o.days.length+'×')+'<small>'+(o.days.length===1?'cada sem.':'semana')+'</small>'}</span><span>${esc(o.title)}<small class="meta" style="display:block">${o.date?'Solo ese día':esc(daysLabel(o.days))} · ${esc(o.start)}–${esc(o.end)}${o.gcal?' · en Calendar':''}</small></span><em>${fmtDur(dur(o))}</em></button></li>`).join('')||'<li class="meta" style="padding:8px 0">Aún no tienes salidas. Añade la primera.</li>'}</ul>
- <div class="row" style="margin-top:12px"><button class="btn main" type="button" id="oAdd">${svgI('plus')}Añadir salida</button>${mcp?'<button class="btn" type="button" id="oSync">Enviar a Google Calendar</button>':''}</div>
+ ${fixedHtml()}
  ${f.goal?`<details class="calc"><summary>¿Cuántas salidas necesito para ${tgtH} h?</summary><p class="meta" style="margin:8px 0">Un mes tiene unas ${fmtH(f.dim/7*60)} semanas: necesitas unas <b>${fmtH(need*60)} h por semana</b>.</p><div class="ctab">${[[90,'1 h 30'],[120,'2 h'],[150,'2 h 30'],[180,'3 h'],[240,'4 h']].map(([m,l])=>`<div><b>${Math.ceil(need*60/m)}</b><span>salidas de ${l}</span></div>`).join('')}</div></details>`:''}`;
 }
 document.addEventListener('click',e=>{
@@ -1365,33 +1378,12 @@ document.addEventListener('click',e=>{
  const g=e.target.closest('[data-g]');if(g){if(g.dataset.g==='otra'){goalSheet();return}setGoal(+g.dataset.g,undefined);return}
  const m=e.target.closest('[data-m]');if(m){setGoal(prediGoal(),+m.dataset.m);return}
  const o=e.target.closest('[data-o]');if(o){const it=rutina().find(i=>i.id===o.dataset.o);if(it)outingSheet(it);return}
+ const fa=e.target.closest('[data-fa]');if(fa){outingSheet(null,{day:+fa.dataset.fa});return}
  if(e.target.closest('#oAdd'))outingSheet(null);
  if(e.target.closest('#oSync'))syncDialog('predicacion');
 });
 function setGoal(goal,margen){const p=profile()||{id:'perfil',...DEF};const np={...p,goal};if(margen!==undefined)np.margen=margen;else if(goal!==+p.goal)delete np.margen;put('meta',np,goal?`Meta: ${goal} h al mes`:'Sin meta de horas')}
 function goalSheet(){openDlg(sheetHead('Tu meta de horas')+`<label class="f">Horas al mes<input id="gN" type="number" min="1" max="200" inputmode="numeric" value="${prediGoal()||40}"></label><div class="row sh-f"><span class="sp"></span><button class="btn main" type="button" id="gOk">Guardar</button></div>`);$('gOk').onclick=()=>{const v=Math.max(0,Math.min(200,+$('gN').value||0));closeDlg();setGoal(v,undefined)}}
-function outingSheet(o){
- const isNew=!o;o=o||{id:uid(),title:'Salida del grupo',start:'10:00',end:'12:00',days:[5],cat:'predicacion'};
- let tipo=o.title,days=[...o.days],once=!!o.date;
- openDlg(sheetHead(isNew?'Nueva salida':'Salida de predicación')+`
- <div class="f">Tipo<div class="chips" id="oT">${[...new Set([...SALT,tipo])].map(t=>`<button type="button" class="chip" data-t="${esc(t)}" aria-pressed="${t===tipo}">${esc(t)}</button>`).join('')}</div></div>
- <div class="f">¿Cuándo?<div class="chips" id="oW"><button type="button" class="chip" data-w="0" aria-pressed="${!once}">Cada semana</button><button type="button" class="chip" data-w="1" aria-pressed="${once}">Un día concreto</button></div></div>
- <div class="f" id="oDaysW" ${once?'hidden':''}>Días<div class="chips" id="oD">${DAYS.map((d,i)=>`<button type="button" class="chip" data-d="${i}" aria-pressed="${days.includes(i)}">${d.slice(0,3)}</button>`).join('')}</div></div>
- <label class="f" id="oDateW" ${once?'':'hidden'}>Fecha<input type="date" id="oDate" value="${esc(o.date||ymd(new Date()))}"></label>
- <div class="g2"><label class="f">Desde<input type="time" id="oS" value="${esc(o.start)}"></label><label class="f">Hasta<input type="time" id="oE" value="${esc(o.end)}"></label></div>
- <p class="meta" id="oSum" style="margin:0"></p>
- <div class="row sh-f">${isNew?'':'<button class="btn red" type="button" id="oDel">Borrar</button>'}<span class="sp"></span><button class="btn main" type="button" id="oOk">Guardar</button></div>`);
- const sum=()=>{const d=((toM($('oE').value)-toM($('oS').value))%1440+1440)%1440,n=once?1:days.length;$('oSum').textContent=d?`${fmtDur(d)} cada vez${once?'':` · ${fmtDur(d*n)} a la semana`}`:''};sum();
- $('oS').oninput=$('oE').oninput=sum;
- $('oT').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tipo=b.dataset.t;for(const x of $('oT').children)x.setAttribute('aria-pressed',x===b)};
- $('oW').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;once=b.dataset.w==='1';for(const x of $('oW').children)x.setAttribute('aria-pressed',x===b);$('oDaysW').hidden=once;$('oDateW').hidden=!once;sum()};
- $('oD').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const n=+b.dataset.d;days=days.includes(n)?days.filter(x=>x!==n):[...days,n];b.setAttribute('aria-pressed',days.includes(n));sum()};
- $('oOk').onclick=()=>{const date=$('oDate').value,v={id:o.id,title:tipo,start:$('oS').value||'10:00',end:$('oE').value||'12:00',cat:'predicacion'};
-  if(once){if(!date){$('oDate').focus();return}v.date=date;v.days=[(parseYmd(date).getDay()+6)%7]}else{if(!days.length){toast('Elige al menos un día');return}v.days=[...days].sort();v.date=''}
-  closeDlg();saveItem(v,'Salida guardada: '+tipo)};
- const d=$('oDel');if(d)d.onclick=()=>{closeDlg();delItem(o)};
-}
-
 /* ================= PREDICACIÓN: calendario del mes ================= */
 let pcSel=null;
 const SHORT=t=>/PPAM/.test(t)?'PPAM':/PPOC/.test(t)?'PPOC':/grupo/i.test(t)?'Grupo':/revisit/i.test(t)?'Revisitas':/curso/i.test(t)?'Curso':/tel[eé]f|carta/i.test(t)?'Cartas':t.split(' ')[0];
@@ -1641,6 +1633,56 @@ const HSUG=[
 function habSugHtml(){const have=new Set(S.habitos.map(h=>h.name.toLowerCase()));const list=HSUG.filter(h=>!have.has(h.name.toLowerCase()));if(!list.length)return'';
  return `<section class="carta hsug"><div class="cab"><div><h2>Ideas para empezar</h2><p class="sub">Toca uno y empieza por el escalón más pequeño.</p></div></div><div class="hsg">${list.map(h=>`<button type="button" class="hsi" data-sug="${esc(h.name)}" style="--c:${CATS[h.cat][1]}"><i>${svgI('plus')}</i><span><b>${esc(h.name)}</b><small>Empieza: ${esc(h.levels[0])}</small></span></button>`).join('')}</div></section>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sug]');if(!b)return;const h=HSUG.find(x=>x.name===b.dataset.sug);if(!h)return;put('habitos',cleanHab({...h,id:uid(),level:0,log:{}}),'Nuevo hábito: '+h.name)});
+
+const WKN=['1ª','2ª','3ª','4ª','5ª'];
+const wkLabel=o=>o.wk&&o.wk.length?WKN.filter((_,i)=>o.wk.includes(i+1)).join(', ').replace(/, ([^,]*)$/,' y $1')+' del mes':'cada semana';
+const perWeek=o=>dur(o)*o.days.length*(o.wk&&o.wk.length?o.wk.length*12/52:1);
+function outingSheet(o,pre){
+ const isNew=!o;pre=pre||{};
+ o=o||{id:uid(),title:pre.title||'Salida del grupo',start:pre.start||'10:00',end:pre.end||'12:00',days:pre.days||[pre.day!=null?pre.day:5],cat:'predicacion',...(pre.date?{date:pre.date}:{}),...(pre.wk?{wk:pre.wk}:{})};
+ let tipo=o.title,days=[...o.days],mode=o.date?'once':(o.wk&&o.wk.length?'some':'week'),wk=o.wk&&o.wk.length?[...o.wk]:[1,3];
+ const T=[...new Set([...SALT,tipo])],chip=(a,v,l,on)=>`<button type="button" class="chip" ${a}="${esc(v)}" aria-pressed="${on}">${l}</button>`;
+ openDlg(sheetHead(isNew?'Nueva salida':'Tu salida de predicación')+`
+ <div class="f">¿Qué salida es?<div class="chips" id="oT">${T.map(t=>chip('data-t',t,esc(t),t===tipo)).join('')}</div></div>
+ <div class="f">¿Se repite?<div class="seg" id="oW">${[['week','Cada semana'],['some','Algunas semanas'],['once','Solo un día']].map(([v,l])=>`<button type="button" data-w="${v}" aria-pressed="${mode===v}">${l}</button>`).join('')}</div></div>
+ <div class="f" id="oDaysW">¿Qué día?<div class="chips" id="oD">${DAYS.map((d,i)=>chip('data-d',i,d.slice(0,3),days.includes(i))).join('')}</div></div>
+ <div class="f" id="oWkW">¿Qué semanas del mes?<div class="chips" id="oK">${WKN.map((l,i)=>chip('data-k',i+1,l,wk.includes(i+1))).join('')}</div><small class="meta" style="font-weight:400">Por ejemplo, 1ª y 3ª = el primer y el tercer ${'martes'} de cada mes.</small></div>
+ <label class="f" id="oDateW">Fecha<input type="date" id="oDate" value="${esc(o.date||pre.date||ymd(new Date()))}"></label>
+ <div class="f">Horario<div class="chips" id="oH">${QH.map(([a,b,l])=>chip('data-h',a+'-'+b,l,a===o.start&&b===o.end)).join('')}</div></div>
+ <div class="g2"><label class="f">Desde<input type="time" id="oS" value="${esc(o.start)}"></label><label class="f">Hasta<input type="time" id="oE" value="${esc(o.end)}"></label></div>
+ <p class="osum" id="oSum"></p>
+ <div class="row sh-f">${isNew?'':`<button class="btn red" type="button" id="oDel">Borrar</button><button class="btn" type="button" id="oDup">Duplicar</button>`}<span class="sp"></span>${isNew?'<button class="btn" type="button" id="oMore">Guardar y añadir otra</button>':''}<button class="btn main" type="button" id="oOk">Guardar</button></div>`);
+ const vis=()=>{$('oDaysW').hidden=mode==='once';$('oWkW').hidden=mode!=='some';$('oDateW').hidden=mode!=='once';const dn=days.length?DAYS[days[0]].toLowerCase():'martes';$('oWkW').querySelector('small').textContent=`Por ejemplo, 1ª y 3ª = el primer y el tercer ${dn} de cada mes.`};
+ const sum=()=>{const d=((toM($('oE').value)-toM($('oS').value))%1440+1440)%1440;if(!d){$('oSum').textContent='';return}
+  const v={days:mode==='once'?[0]:days,wk:mode==='some'?wk:[],start:$('oS').value,end:$('oE').value};const pw=perWeek(v);
+  $('oSum').innerHTML=mode==='once'?`<b>${fmtDur(d)}</b> ese día`:!days.length?'Elige al menos un día':`<b>${fmtDur(d)}</b> cada vez · unas <b>${fmtH(pw*52/12)} h al mes</b>`;
+  for(const x of $('oH').children)x.setAttribute('aria-pressed',x.dataset.h===$('oS').value+'-'+$('oE').value)};
+ vis();sum();
+ $('oS').oninput=$('oE').oninput=sum;
+ $('oT').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tipo=b.dataset.t;for(const x of $('oT').children)x.setAttribute('aria-pressed',x===b)};
+ $('oW').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;mode=b.dataset.w;for(const x of $('oW').children)x.setAttribute('aria-pressed',x===b);vis();sum()};
+ $('oD').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const n=+b.dataset.d;days=days.includes(n)?days.filter(x=>x!==n):[...days,n];b.setAttribute('aria-pressed',days.includes(n));vis();sum()};
+ $('oK').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const n=+b.dataset.k;wk=wk.includes(n)?wk.filter(x=>x!==n):[...wk,n].sort();b.setAttribute('aria-pressed',wk.includes(n));sum()};
+ $('oH').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;const[a,c]=b.dataset.h.split('-');$('oS').value=a;$('oE').value=c;sum()};
+ const build=id=>{const date=$('oDate').value,v={id,title:tipo,start:$('oS').value||'10:00',end:$('oE').value||'12:00',cat:'predicacion'};
+  if(mode==='once'){if(!date){$('oDate').focus();return null}v.date=date;v.days=[(parseYmd(date).getDay()+6)%7];v.wk=[]}
+  else{if(!days.length){toast('Elige al menos un día');return null}if(mode==='some'&&!wk.length){toast('Elige al menos una semana del mes');return null}v.days=[...days].sort();v.date='';v.wk=mode==='some'?[...wk]:[]}
+  return v};
+ $('oOk').onclick=()=>{const v=build(o.id);if(!v)return;closeDlg();saveItem(v,'Salida guardada: '+tipo+' · '+(v.date?'el '+parseYmd(v.date).getDate():daysLabel(v.days).toLowerCase()))};
+ const mo=$('oMore');if(mo)mo.onclick=()=>{const v=build(o.id);if(!v)return;saveItem(v,'Salida guardada: '+tipo);setTimeout(()=>outingSheet(null,{title:v.title,start:v.start,end:v.end,days:v.days,wk:v.wk&&v.wk.length?v.wk:null,date:v.date||''}),60)};
+ const du=$('oDup');if(du)du.onclick=()=>{closeDlg();setTimeout(()=>outingSheet(null,{title:o.title,start:o.start,end:o.end,days:o.days,wk:o.wk&&o.wk.length?o.wk:null,date:o.date||''}),60)};
+ const d=$('oDel');if(d)d.onclick=()=>{closeDlg();delItem(o)};
+}
+function fixedHtml(){
+ const fx=outings().filter(o=>!o.date),t=ymd(new Date()),once=outings().filter(o=>o.date&&o.date>=t).sort((a,b)=>a.date.localeCompare(b.date)||toM(a.start)-toM(b.start));
+ const tot=fx.reduce((s,o)=>s+perWeek(o),0);
+ const rows=DAYS.map((dn,d)=>{const its=fx.filter(o=>o.days.includes(d)).sort((a,b)=>toM(a.start)-toM(b.start)),h=its.reduce((s,o)=>s+dur(o)*(o.wk&&o.wk.length?o.wk.length*12/52:1),0);
+  return `<div class="fxrow${its.length?'':' empty'}"><b class="fxd">${dn.slice(0,3)}<small>${dn}</small></b><div class="fxl">${its.map(o=>`<button type="button" class="fxc" data-o="${esc(o.id)}"><span><b>${esc(o.start)}–${esc(o.end)}</b> ${esc(SHORT(o.title))}</span><small>${wkLabel(o)}${o.days.length>1?' · también '+o.days.filter(x=>x!==d).map(x=>DAYS[x].slice(0,3).toLowerCase()).join(', '):''}</small></button>`).join('')}<button type="button" class="fxadd" data-fa="${d}" aria-label="Añadir salida el ${dn.toLowerCase()}">${svgI('plus')}<span>${its.length?'Otra':'Añadir'}</span></button></div><em>${h?fmtH(h)+' h':''}</em></div>`}).join('');
+ return `<div class="cab" style="margin:18px 0 8px"><div><h2>Tus salidas fijas</h2><p class="sub">${tot?`Unas <b>${fmtH(tot)} h a la semana</b> · ${fmtH(tot*52/12)} h al mes. `:''}Toca <b>+</b> en un día para añadir una; puedes poner varias el mismo día.</p></div></div>
+ <div class="fx">${rows}</div>
+ ${once.length?`<div class="cab" style="margin:16px 0 6px"><div><h2 style="font-size:15px">Salidas sueltas</h2></div></div><ul class="elist olist">${once.slice(0,8).map(o=>`<li><button type="button" data-o="${esc(o.id)}"><span class="dt" style="--c:${CATS.predicacion[1]}">${parseYmd(o.date).getDate()}<small>${MONTHS[parseYmd(o.date).getMonth()].slice(0,3)}</small></span><span>${esc(o.title)}<small class="meta" style="display:block">${DAYS[(parseYmd(o.date).getDay()+6)%7]} · ${esc(o.start)}–${esc(o.end)}</small></span><em>${fmtDur(dur(o))}</em></button></li>`).join('')}</ul>`:''}
+ <div class="row" style="margin-top:12px"><button class="btn main" type="button" id="oAdd">${svgI('plus')}Añadir salida</button>${mcp?'<button class="btn" type="button" id="oSync">Enviar a Google Calendar</button>':''}</div>`;
+}
 
 /* ================= SUEÑO ================= */
 function sleepRange(age){age=+age||0;return age&&age<14?'9–11 h':age&&age<18?'8–10 h':age>=65?'7–8 h':'7–9 h'}
@@ -2079,7 +2121,7 @@ function syncDialog(only){
    try{
     if(i.gcal)await calCall('delete_event',{eventId:i.gcal.id,notificationLevel:'NONE'}).catch(()=>{});
     const d=i.date?parseYmd(i.date):nextDate(i.days),s0=toM(i.start),d2=dur(i);
-    const p=await calCall('create_event',{summary:i.title,startTime:localISO(d,s0),endTime:localISO(addD(d,s0+d2>=1440?1:0),s0+d2),...(i.date?{}:{recurrenceData:['RRULE:FREQ=WEEKLY;BYDAY='+i.days.map(x=>RR[x]).join(',')]}),description:'[Mi rutina] '+CATS[i.cat][0],colorId:String(CATS[i.cat][2]),notificationLevel:'NONE',...(rem?{overrideReminders:[{method:'popup',minutes:10}]}:{useDefaultReminders:false})});
+    const p=await calCall('create_event',{summary:i.title,startTime:localISO(d,s0),endTime:localISO(addD(d,s0+d2>=1440?1:0),s0+d2),...(i.date?{}:{recurrenceData:[i.wk&&i.wk.length?'RRULE:FREQ=MONTHLY;BYDAY='+i.wk.flatMap(n=>i.days.map(x=>n+RR[x])).join(','):'RRULE:FREQ=WEEKLY;BYDAY='+i.days.map(x=>RR[x]).join(',')]}),description:'[Mi rutina] '+CATS[i.cat][0],colorId:String(CATS[i.cat][2]),notificationLevel:'NONE',...(rem?{overrideReminders:[{method:'popup',minutes:10}]}:{useDefaultReminders:false})});
     const eid=p&&(p.id||(p.event&&p.event.id)||p.eventId);
     await put('rutina',{...S.rutina.find(x=>x.id===id),gcal:{id:String(eid||'desconocido'),sig:sig(i)}});ok++;
    }catch(err){fail++;if(err&&err.code==='not_granted'){msg.textContent='No se dio permiso para usar Google Calendar.';break}}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rumbo</title>
-<meta name="claude:search" content="Rumbo, entrenador personal de rutina y hábitos para un testigo de Jehová, de estilo sobrio con tarjetas blancas sobre fondo crema, acento azul y cabecera con degradado azul violeta. Al entrar hace un examen de partida tarjeta a tarjeta (sueño, comida, ejercicio, ánimo, familia, pareja, amigos, estudios semipresenciales, vida espiritual, precursorado, PPAM y PPOC), dibuja una rueda de la vida y crea un horario semanal con hábitos que empiezan pequeños. Programa de 12 semanas con 2 o 3 objetivos concretos por semana, consejo diario y cierre del día con tres cosas buenas. Secciones que se deslizan de lado: Hoy, Semana, Hábitos, Predicación y Mi plan, con pocas opciones a la vista y el resto en un menú de tres puntos. Sincroniza con Google Calendar. Parecido a una agenda o planificador de hábitos. Incluye un planificador de predicación con meta mensual y margen de seguridad (previsión de horas y cuántas salidas faltan), un calendario semanal por horas con navegación entre semanas, una calculadora de sueño según la edad, exportación a PDF e impresión, un calendario mensual de predicación, un panel Personalizar con cinco colores, modo oscuro, texto grande, secciones que se pueden ocultar y tono de Rumbo, una barra de añadir rápido en Hoy, hábitos sugeridos de un toque, lectura del cuadrante de PPOC/PPAM en PDF (sin IA) o foto (con IA) para añadir los días en que eres responsable, y un chat en el que Rumbo añade y cambia actividades.">
+<meta name="claude:search" content="Rumbo, entrenador personal de rutina y hábitos para un testigo de Jehová, de estilo sobrio con tarjetas blancas sobre fondo crema, acento azul y cabecera con degradado azul violeta. Al entrar hace un examen de partida tarjeta a tarjeta (sueño, comida, ejercicio, ánimo, familia, pareja, amigos, estudios semipresenciales, vida espiritual, precursorado, PPAM y PPOC), dibuja una rueda de la vida y crea un horario semanal con hábitos que empiezan pequeños. Programa de 12 semanas con 2 o 3 objetivos concretos por semana, consejo diario y cierre del día con tres cosas buenas. Secciones que se deslizan de lado: Hoy, Semana, Hábitos, Predicación y Mi plan, con pocas opciones a la vista y el resto en un menú de tres puntos. Sincroniza con Google Calendar. Parecido a una agenda o planificador de hábitos. Incluye un planificador de predicación con meta mensual y margen de seguridad (previsión de horas y cuántas salidas faltan), un calendario semanal por horas con navegación entre semanas, una calculadora de sueño según la edad, exportación a PDF e impresión, un calendario mensual de predicación, un panel Personalizar con cinco colores, modo oscuro, texto grande, secciones que se pueden ocultar y tono de Rumbo, una barra de añadir rápido en Hoy, hábitos sugeridos de un toque, lectura del cuadrante de PPOC/PPAM en PDF (sin IA) o foto (con IA) para añadir los días en que eres responsable, inicio de sesión con correo para tener lo mismo en todos los dispositivos (cifrado), y un chat en el que Rumbo añade y cambia actividades.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -585,6 +585,13 @@ button.hpill:hover{background:rgba(255,255,255,.28)}.hpill svg{width:17px;height
  .cabecera{justify-content:space-between}.hbtn{margin-left:auto}
  .pempty svg{display:none}
 }
+.hbtn.acct{position:relative}.hbtn.acct+.hbtn{margin-left:6px}
+.ndot{position:absolute;right:1px;bottom:1px;width:11px;height:11px;border-radius:50%;border:2px solid var(--card);background:var(--tenue)}
+.ndot.ok{background:var(--verde)}.ndot.go{background:#f3c969}.ndot.err{background:var(--rojo)}.ndot.off{display:none}
+.nico{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--tint);color:var(--soft)}.nico svg{width:20px;height:20px}
+.nico.ok{background:color-mix(in srgb,var(--verde) 15%,var(--card));color:var(--verde)}.nico.go{background:var(--selec);color:var(--acc)}.nico.go svg{animation:sp 1.2s linear infinite}.nico.err{background:color-mix(in srgb,var(--rojo) 12%,var(--card));color:var(--rojo)}
+.onblogin{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:14px;border:1px solid var(--line2);background:var(--card);border-radius:16px;padding:12px 14px;cursor:pointer;color:var(--ink)}
+.onblogin:hover{border-color:var(--acc)}.onblogin svg{flex:none;width:24px;height:24px;color:var(--acc)}.onblogin span{display:flex;flex-direction:column}.onblogin small{color:var(--soft);font-size:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -599,6 +606,7 @@ button.hpill:hover{background:rgba(255,255,255,.28)}.hpill svg{width:17px;height
   <a href="#predicacion" data-v="predicacion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>Predicación</a>
   <a href="#perfil" data-v="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Mi plan</a>
  </nav>
+ <button class="hbtn acct" type="button" aria-label="Tu cuenta y tus dispositivos" title="Tu cuenta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><i class="ndot off" id="nubeDot"></i></button>
  <button class="hbtn" type="button" id="uiBtn" aria-label="Personalizar" title="Personalizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
 </header>
 
@@ -676,6 +684,7 @@ button.hpill:hover{background:rgba(255,255,255,.28)}.hpill svg{width:17px;height
   <div class="col">
    <section class="carta" id="focosCard"><div class="cab"><div><h2>Tus 3 focos ahora</h2></div></div><div id="focos"></div></section>
    <section class="carta" id="areasCard"><div class="cab"><div><h2>Todas las áreas</h2></div></div><div id="areas"></div></section>
+   <section class="carta" id="cNube"></section>
    <section class="carta" id="cSleep"></section>
    <section class="carta"><div class="cab"><div><h2>Google Calendar</h2></div></div><div id="calBox"></div><p class="meta" id="store" style="margin:12px 0 0"></p></section>
   </div>
@@ -762,7 +771,7 @@ async function setAll(n,next,undoMsg){
  next=next.map(CLEAN[n]);
  if(undoMsg!==undefined){undoStack.push({n,prev:S[n].map(x=>JSON.parse(JSON.stringify(x))),ex:showEx});if(undoStack.length>40)undoStack.shift()}
  const prev=new Map(S[n].map(i=>[i.id,JSON.stringify(i)])),ids=new Set(next.map(i=>i.id)),old=S[n];
- S[n]=next;if(n==='rutina')showEx=false;lsSave(n);renderAll();
+ S[n]=next;if(n==='rutina')showEx=false;lsSave(n);renderAll();nTouch();
  if(undoMsg)toast(undoMsg,true);
  if(!db)return;
  try{
@@ -1184,7 +1193,7 @@ function renderQ(){
  $('onbSkip').hidden=q.type==='intro'||q.type==='diag'||q.id==='name';
  $('onbNext').textContent=q.type==='intro'?'Empezar':q.type==='diag'?(sample?'Crear mi plan con Claude':'Crear mi plan'):'Continuar';
  let h='';
- if(q.type==='intro'){const p=profile();h=`<svg class="hello-art" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="var(--selec)"/><circle cx="60" cy="60" r="36" fill="none" stroke="#2c5aa0" stroke-width="6"/><path d="M60 30l9 30H51z" fill="#f3c969"/><path d="M60 90l-9-30h18z" fill="#2c5aa0"/></svg><h1>${p&&p.name?'Hola de nuevo, '+esc(p.name):'Hola, soy Rumbo'}</h1><p class="lead2">Tu entrenador personal. Antes de organizarte nada, quiero conocerte: cómo duermes, cómo comes, cómo estás por dentro, tu familia, tus amigos, tus estudios o tu trabajo, tu vida espiritual y tu predicación.</p><p class="lead2">Son unas preguntas cortas, casi todas de tocar una opción. Tardas unos 5 minutos. Al final te enseño cómo estás y te preparo tu horario y un programa de 12 semanas con objetivos concretos, empezando por pasos pequeños.</p>`}
+ if(q.type==='intro'){const p=profile();h=`<svg class="hello-art" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="var(--selec)"/><circle cx="60" cy="60" r="36" fill="none" stroke="#2c5aa0" stroke-width="6"/><path d="M60 30l9 30H51z" fill="#f3c969"/><path d="M60 90l-9-30h18z" fill="#2c5aa0"/></svg><h1>${p&&p.name?'Hola de nuevo, '+esc(p.name):'Hola, soy Rumbo'}</h1><p class="lead2">Tu entrenador personal. Antes de organizarte nada, quiero conocerte: cómo duermes, cómo comes, cómo estás por dentro, tu familia, tus amigos, tus estudios o tu trabajo, tu vida espiritual y tu predicación.</p><p class="lead2">Son unas preguntas cortas, casi todas de tocar una opción. Tardas unos 5 minutos. Al final te enseño cómo estás y te preparo tu horario y un programa de 12 semanas con objetivos concretos, empezando por pasos pequeños.</p>${nube?'':'<button type="button" class="onblogin" data-login="entrar">'+svgI('sync')+'<span><b>¿Ya usas Rumbo en otro dispositivo?</b><small>Inicia sesión y tendrás aquí todo lo tuyo, sin repetir el examen.</small></span></button>'}`}
  else if(q.type==='diag')h=`<span class="onb-sec">${q.sec}</span>`+diagHtml();
  else{
   h=`<span class="onb-sec">${esc(q.sec)}</span><h1>${esc(val(q.t,A))}</h1>${val(q.s,A)?`<p class="lead2">${esc(val(q.s,A))}</p>`:''}`;
@@ -1592,7 +1601,7 @@ function applyUI(){
  const side=['hab','pre','cierre'].filter(k=>UI.cards[k]&&!(k==='hab'&&UI.hide.habitos)&&!(k==='pre'&&UI.hide.predicacion)).length;$('v-hoy').classList.toggle('solo',!side);
  const was=VIEWS[curV];VIEWS=ALLV.filter(v=>!UI.hide[v]);curV=-1;show(VIEWS.includes(was)?was:'hoy',false);
 }
-const saveUI=()=>{try{localStorage.setItem(LS+'ui',JSON.stringify(UI))}catch(e){}applyUI()};
+const saveUI=()=>{try{localStorage.setItem(LS+'ui',JSON.stringify(UI))}catch(e){}applyUI();nTouch()};
 function uiSheet(){
  const sw=(k,v,l)=>`<button type="button" class="chip" data-k="${k}" data-v="${v}" aria-pressed="${UI[k]===v}">${l}</button>`;
  const tg=(grp,k,l,d,on)=>`<label class="tgl"><span><b>${l}</b>${d?`<small>${d}</small>`:''}</span><input type="checkbox" role="switch" data-g="${grp}" data-t="${k}" ${on?'checked':''}></label>`;
@@ -1684,6 +1693,133 @@ function fixedHtml(){
  <div class="row" style="margin-top:12px"><button class="btn main" type="button" id="oAdd">${svgI('plus')}Añadir salida</button>${mcp?'<button class="btn" type="button" id="oSync">Enviar a Google Calendar</button>':''}</div>`;
 }
 
+/* ================= EN LA NUBE: cuenta y sincronización entre dispositivos (Supabase, cifrado en el dispositivo) ================= */
+const NUBE_URL='https://lgzifyeeexnqrwlcrjzz.supabase.co',NUBE_CLAVE='sb_publishable_lRrlMHzr6NNlTxTvg7BfVw_71Yu17jW',NTAB='rumbo_datos';
+const NK=LS+'nube',NBASE=LS+'nube.base';
+let nube=(()=>{try{return JSON.parse(localStorage.getItem(NK)||'null')}catch(e){return null}})(),sbc=null,nKey=null,nState=nube?'conectando':'apagado',nErr='',nTimer=null,nBusy=false,nAgain=false;
+const saveN=()=>{try{nube?localStorage.setItem(NK,JSON.stringify(nube)):localStorage.removeItem(NK)}catch(e){}};
+const nb64=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode(...u8.subarray(i,i+0x8000));return btoa(s)};
+const nunb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const nEncT=new TextEncoder(),nDecT=new TextDecoder();
+async function sbClient(){
+ if(sbc)return sbc;let mod;
+ try{mod=await import(new URL('vendor/supabase.mjs',location.href).href)}catch(e){mod=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm')}
+ sbc=mod.createClient(NUBE_URL,NUBE_CLAVE,{auth:{persistSession:true,storageKey:LS+'nube.sesion',autoRefreshToken:true}});return sbc;
+}
+async function nDerive(pass,sal){const k=await crypto.subtle.importKey('raw',nEncT.encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:nunb64(sal),iterations:150000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},true,['encrypt','decrypt'])}
+async function nZip(u8,c){const s=new Blob([u8]).stream().pipeThrough(c?new CompressionStream('gzip'):new DecompressionStream('gzip'));return new Uint8Array(await new Response(s).arrayBuffer())}
+async function nEnc(v,key=nKey){let d=nEncT.encode(JSON.stringify(v));const z=typeof CompressionStream!=='undefined';if(z)d=await nZip(d,true);const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,d)),all=new Uint8Array(12+ct.length);all.set(iv);all.set(ct,12);return(z?'z1:':'j1:')+nb64(all)}
+async function nDec(t,key=nKey){const all=nunb64(t.slice(3));let d=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:all.subarray(0,12)},key,all.subarray(12)));if(t.startsWith('z1:'))d=await nZip(d,false);return JSON.parse(nDecT.decode(d))}
+const NLISTS=['rutina','habitos','predi','meta'];
+function nSnap(){const o={v:1};for(const n of NLISTS)o[n]=S[n];o.ui=UI;o.chat=chatLog;return o}
+function nMerge(b,l,r){
+ const out={v:1};
+ for(const n of NLISTS){const B=new Map((b&&b[n]||[]).map(x=>[x.id,JSON.stringify(x)])),L=new Map((l[n]||[]).map(x=>[x.id,x])),R=new Map((r[n]||[]).map(x=>[x.id,x])),ids=[...new Set([...R.keys(),...L.keys()])],res=[];
+  for(const id of ids){const lj=L.has(id)?JSON.stringify(L.get(id)):undefined,rj=R.has(id)?JSON.stringify(R.get(id)):undefined,bj=B.get(id);
+   let pick;if(!b)pick=R.has(id)?R.get(id):L.get(id);else if(lj===bj)pick=R.get(id);else if(rj===bj)pick=L.get(id);else pick=L.has(id)?L.get(id):R.get(id);
+   if(pick)res.push(pick)}
+  out[n]=res}
+ for(const k of ['ui','chat']){const lj=JSON.stringify(l[k]),bj=b?JSON.stringify(b[k]):undefined;out[k]=!b?(r[k]!==undefined?r[k]:l[k]):(lj===bj?(r[k]!==undefined?r[k]:l[k]):l[k])}
+ return out;
+}
+let nApplying=false;
+async function nApply(m){
+ nApplying=true;
+ try{for(const n of NLISTS){const next=(m[n]||[]).map(CLEAN[n]);if(JSON.stringify(next)!==JSON.stringify(S[n]))await setAll(n,next)}
+  if(m.ui&&JSON.stringify(m.ui)!==JSON.stringify(UI)){UI={...UIDEF,...m.ui,hide:{...(m.ui.hide||{})},cards:{...UIDEF.cards,...(m.ui.cards||{})}};try{localStorage.setItem(LS+'ui',JSON.stringify(UI))}catch(e){}applyUI()}
+  if(Array.isArray(m.chat)&&JSON.stringify(m.chat)!==JSON.stringify(chatLog)){chatLog=m.chat.slice(-40);try{localStorage.setItem(LS+'chat',JSON.stringify(chatLog))}catch(e){}}
+  const pp=profile();if(pp&&pp.done&&!$('onb').hidden)closeOnb();
+ }finally{nApplying=false}
+}
+const nErrText=e=>{const m=String(e&&(e.message||e.code)||e||'');
+ if(/invalid login|invalid_credentials|Invalid login/i.test(m))return'El correo o la contraseña no son correctos.';
+ if(/rumbo_datos|42P01|PGRST20[0-9]|schema cache|does not exist/i.test(m))return'La nube de Rumbo aún no está preparada (falta el paso del SQL en Supabase).';
+ if(/rate|too many/i.test(m))return'Demasiados intentos. Espera un minuto.';
+ if(/fetch|network|Failed|load|import|conexi/i.test(m))return'No se puede conectar con la nube. Revisa tu conexión a internet.';
+ if(/not confirmed|confirm/i.test(m))return'Falta confirmar la cuenta desde el correo que te hemos enviado.';
+ return m||'Algo falló.'};
+function setN(s,e=''){nState=s;nErr=e;renderNube()}
+function nTouch(){if(!nube||!nKey||nApplying)return;clearTimeout(nTimer);nTimer=setTimeout(nSync,1500)}
+async function nSync(){
+ if(!nube||!nKey)return;if(nBusy){nAgain=true;return}nBusy=true;setN('sincronizando');
+ try{
+  const c=await sbClient(),{data:ses}=await c.auth.getSession();if(!ses||!ses.session){nube=null;saveN();nKey=null;setN('apagado','Tu sesión se ha cerrado. Vuelve a entrar con tu correo y contraseña.');return}
+  const {data,error}=await c.from(NTAB).select('datos,version').maybeSingle();if(error)throw error;
+  let baseS=null;try{baseS=JSON.parse(localStorage.getItem(NBASE)||'null')}catch(e){}
+  const local=nSnap();let merged=local,remoteJ=null,ver=0;
+  if(data){ver=+data.version;if(baseS&&ver===nube.ver){remoteJ=JSON.stringify(baseS);merged=nMerge(baseS,local,baseS)}else{const remote=await nDec(data.datos);remoteJ=JSON.stringify(remote);
+   const localEmpty=!S.rutina.length&&!S.habitos.length&&!S.predi.length&&!S.meta.length;merged=localEmpty?remote:nMerge(baseS,local,remote)}}
+  if(JSON.stringify(merged)!==JSON.stringify(local))await nApply(merged);
+  const now=nSnap(),nowJ=JSON.stringify(now);
+  if(!data){const {error:e2}=await c.from(NTAB).insert({sal:nube.sal,datos:await nEnc(now),version:1});if(e2)throw e2;ver=1}
+  else if(nowJ!==remoteJ){const {data:u,error:e3}=await c.from(NTAB).update({datos:await nEnc(now),version:ver+1,actualizado:new Date().toISOString()}).eq('usuario',nube.uid).eq('version',ver).select('version');if(e3)throw e3;if(!u||!u.length){nAgain=true;return}ver=ver+1}
+  nube.ver=ver;nube.last=Date.now();saveN();try{localStorage.setItem(NBASE,nowJ)}catch(e){}setN('ok');
+ }catch(e){setN('error',nErrText(e))}
+ finally{nBusy=false;if(nAgain){nAgain=false;setTimeout(nSync,400)}}
+}
+async function nLogin(correo,pass,crear){
+ correo=String(correo||'').trim().toLowerCase();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo))throw new Error('Ese correo no está bien escrito.');
+ if(String(pass||'').length<8)throw new Error('La contraseña tiene que tener al menos 8 caracteres.');
+ const c=await sbClient();await c.auth.signOut({scope:'local'}).catch(()=>{});
+ let r;
+ if(crear){r=await c.auth.signUp({email:correo,password:pass});if(r.error&&/already|registered|exists/i.test(r.error.message||''))r=await c.auth.signInWithPassword({email:correo,password:pass})}
+ else r=await c.auth.signInWithPassword({email:correo,password:pass});
+ if(r.error)throw new Error(nErrText(r.error));
+ if(!r.data.session)throw new Error('Te hemos enviado un correo para confirmar la cuenta. Ábrelo y después entra aquí con tu correo y contraseña.');
+ const uidv=r.data.session.user.id;
+ const {data,error}=await c.from(NTAB).select('sal,datos').maybeSingle();if(error)throw new Error(nErrText(error));
+ const sal=data?data.sal:nb64(crypto.getRandomValues(new Uint8Array(16))),key=await nDerive(pass,sal);
+ if(data){try{await nDec(data.datos,key)}catch(e){throw new Error('Esta contraseña no abre los datos guardados en tu cuenta.')}}
+ nKey=key;nube={correo,uid:uidv,sal,key:nb64(new Uint8Array(await crypto.subtle.exportKey('raw',key))),ver:0,last:0};
+ try{localStorage.removeItem(NBASE)}catch(e){}saveN();await nSync();
+ if(nState==='error')throw new Error(nErr);
+}
+async function nLogout(wipe){
+ try{const c=await sbClient();await c.auth.signOut({scope:'local'})}catch(e){}
+ nube=null;nKey=null;saveN();try{localStorage.removeItem(NBASE)}catch(e){}setN('apagado');
+ if(wipe){for(const n of NLISTS){S[n]=[];lsSave(n)}try{localStorage.removeItem(LS+'chat')}catch(e){}chatLog=[];showEx=true;renderAll();openOnb(0)}
+}
+async function nBoot(){
+ renderNube();if(!nube)return;
+ try{nKey=await crypto.subtle.importKey('raw',nunb64(nube.key),{name:'AES-GCM'},true,['encrypt','decrypt']);nSync()}catch(e){setN('error','No se pudo abrir la llave de este dispositivo. Vuelve a entrar.')}
+ addEventListener('online',()=>nSync());
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')nSync()});
+ setInterval(()=>{if(document.visibilityState==='visible'&&!editing)nSync()},60000);
+}
+const agoTxt=t=>{if(!t)return'';const s=Math.round((Date.now()-t)/1000);return s<45?'hace un momento':s<3600?'hace '+Math.round(s/60)+' min':s<86400?'hace '+Math.round(s/3600)+' h':'el '+new Date(t).toLocaleDateString('es-ES')};
+function renderNube(){
+ const box=$('cNube');if(!box)return;
+ const dot=nState==='ok'?'ok':nState==='error'?'err':nState==='apagado'?'off':'go';
+ $('nubeDot').className='ndot '+dot;$('nubeDot').title=nube?'Sincronizado':'Sin cuenta';
+ box.innerHTML=nube?`<div class="cab"><span class="nico ${dot}">${svgI('sync')}</span><div><h2>Tus dispositivos</h2><p class="sub">Con tu cuenta <b>${esc(nube.correo)}</b></p></div></div>
+  <p style="margin:0 0 12px">${nState==='sincronizando'?'Sincronizando…':nState==='error'?`<span class="warn">${esc(nErr)}</span>`:`Todo al día${nube.last?' · '+agoTxt(nube.last):''}. Lo que cambies aquí aparece en tu móvil y en tus otros dispositivos.`}</p>
+  <div class="row"><button class="btn" type="button" id="nNow">${svgI('sync')}Sincronizar ahora</button><span class="sp"></span><button class="btn red" type="button" id="nOut">Cerrar sesión</button></div>`
+ :`<div class="cab"><span class="nico off">${svgI('sync')}</span><div><h2>Tus dispositivos</h2><p class="sub">Ten lo mismo en el móvil y en el ordenador</p></div></div>
+  <p style="margin:0 0 12px">${nErr?`<span class="warn">${esc(nErr)}</span> `:''}${db?'Aquí en claude.ai ya se guarda todo en tu cuenta de Claude. ':''}Inicia sesión con tu correo y Rumbo guarda tu rutina, hábitos, predicación y plan en tu cuenta, cifrados: solo tú puedes leerlos.</p>
+  <div class="row"><button class="btn main" type="button" data-login="entrar">Iniciar sesión</button><button class="btn" type="button" data-login="crear">Crear cuenta</button></div>`;
+ const a=$('nNow');if(a)a.onclick=()=>nSync();const o=$('nOut');if(o)o.onclick=logoutSheet;
+}
+function loginSheet(modo){
+ let crear=modo==='crear';
+ const draw=()=>{openDlg(sheetHead(crear?'Crear tu cuenta':'Iniciar sesión')+`<p class="meta" style="margin-top:0">${crear?'Con una cuenta tienes lo mismo en el móvil, la tableta y el ordenador.':'Entra con tu cuenta y verás aquí todo lo que tienes en tus otros dispositivos.'} Si ya tienes cuenta de Atril, puedes usar el mismo correo y contraseña.</p>
+  <form id="lgF" autocomplete="on"><label class="f">Correo<input type="email" id="lgE" autocomplete="email" inputmode="email" value="${esc(nube&&nube.correo||'')}" required></label>
+  <label class="f" style="margin-top:10px">Contraseña<input type="password" id="lgP" autocomplete="${crear?'new-password':'current-password'}" minlength="8" required></label>
+  ${crear?'<p class="meta" style="margin:8px 0 0">Al menos 8 caracteres. Apúntala bien: tus datos se cifran con ella y si la olvidas no se pueden recuperar los de la nube (los de tus dispositivos siguen ahí).</p>':''}
+  <p class="warn" id="lgM" style="margin:10px 0 0" aria-live="polite"></p>
+  <div class="row sh-f"><button class="lnk" type="button" id="lgSw">${crear?'Ya tengo cuenta':'Crear una cuenta nueva'}</button><span class="sp"></span><button class="btn main" type="submit" id="lgGo">${crear?'Crear cuenta':'Entrar'}</button></div></form>`);
+  $('lgSw').onclick=()=>{crear=!crear;draw()};
+  $('lgF').onsubmit=async e=>{e.preventDefault();const b=$('lgGo');b.disabled=true;b.textContent=crear?'Creando…':'Entrando…';$('lgM').textContent='';
+   try{await nLogin($('lgE').value,$('lgP').value,crear);closeDlg();toast(crear?'Cuenta creada: ya está todo guardado en la nube':'¡Dentro! Ya tienes aquí todo lo de tu cuenta')}
+   catch(err){$('lgM').textContent=err.message||'Algo falló.';b.disabled=false;b.textContent=crear?'Crear cuenta':'Entrar'}};
+ };draw();
+}
+function logoutSheet(){openDlg(sheetHead('Cerrar sesión')+`<p style="margin-top:0">Tus datos siguen guardados en tu cuenta. ¿Qué hago con los de este dispositivo?</p>
+ <div class="menu"><button type="button" id="lo1">${svgI('check')}<span>Dejarlos aquí<small>Sigues viéndolos, pero ya no se sincronizan</small></span></button><button type="button" class="red" id="lo2">${svgI('trash')}<span>Borrarlos de este dispositivo<small>Por ejemplo, si el dispositivo no es tuyo</small></span></button></div>`);
+ $('lo1').onclick=()=>{closeDlg();nLogout(false);toast('Sesión cerrada')};$('lo2').onclick=()=>{closeDlg();nLogout(true);toast('Sesión cerrada y datos borrados de este dispositivo')}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-login]');if(!b)return;loginSheet(b.dataset.login)});
+$('nubeDot').parentElement.onclick=()=>{if(nube){show('perfil');setTimeout(()=>$('cNube').scrollIntoView({behavior:'smooth',block:'center'}),350)}else loginSheet('entrar')};
+
 /* ================= SUEÑO ================= */
 function sleepRange(age){age=+age||0;return age&&age<14?'9–11 h':age&&age<18?'8–10 h':age>=65?'7–8 h':'7–9 h'}
 function sleepSheet(){
@@ -1722,7 +1858,7 @@ function applySleep(sl,wg){
 
 /* ================= CHAT con Rumbo ================= */
 let chatLog=[];try{chatLog=JSON.parse(localStorage.getItem(LS+'chat')||'[]');if(!Array.isArray(chatLog))chatLog=[]}catch(e){chatLog=[]}
-function addMsg(w,t,x){chatLog.push({w,t:String(t||''),x:x||null,at:Date.now()});chatLog=chatLog.slice(-40);try{localStorage.setItem(LS+'chat',JSON.stringify(chatLog))}catch(e){}renderMsgs()}
+function addMsg(w,t,x){chatLog.push({w,t:String(t||''),x:x||null,at:Date.now()});chatLog=chatLog.slice(-40);try{localStorage.setItem(LS+'chat',JSON.stringify(chatLog))}catch(e){}renderMsgs();nTouch()}
 function renderMsgs(typing){
  const p=profile(),box=$('msgs');if(!box)return;
  const hello=`Hola${p&&p.name?', '+p.name:''}. Soy Rumbo. Cuéntame lo que tengas y lo organizo: una cita, una salida de predicación, una semana de exámenes… También puedes preguntarme cualquier cosa sobre tu rutina.`;
@@ -1957,7 +2093,7 @@ function renderMood(){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('#moodBox [data-m]');if(!b)return;const d=moodDoc(),t=ymd(new Date()),v=+b.dataset.m;put('meta',{...d,log:{...d.log,[t]:{v}}},v>=4?'¡Me alegro! Ánimo anotado':'Ánimo anotado')});
 function renderCoach(){
- const p=profile();document.body.classList.toggle('noexam',!p||!p.done);
+ const p=profile();document.body.classList.toggle('noexam',!p||!p.done);renderNube();
  $('coachTitle').textContent=p&&p.name?'Tu plan, '+p.name:'Tu plan';renderProgram();
  {const q={...DEF,...(p||{})},slp=rutina().find(isSleep);$('cSleep').innerHTML=`<div class="cab"><div><h2>Tu sueño</h2><p class="sub">Necesitas ${sleepRange(q.age)}${+q.age?' con '+q.age+' años':''}</p></div></div>${slp?`<div class="slbig"><div><span>${svgI('moon')}A dormir</span><b>${esc(slp.start)}</b></div><div><span>${svgI('sun')}En pie</span><b>${esc(slp.end)}</b><small>${fmtDur(dur(slp))} de sueño</small></div></div>`:''}<button class="btn wide" type="button" data-sleep style="margin-top:12px">Calcular y cambiar</button>`}
  if(!p||!p.done){$('focos').innerHTML='<p>Todavía no has hecho el examen. </p><button class="btn main" type="button" id="coachGo">Hacer el examen</button>';$('coachGo').onclick=()=>openOnb(0);$('areas').innerHTML='';$('wheel').innerHTML='';}
@@ -2142,7 +2278,7 @@ function wireMic(btn,ta){
 function renderAll(){renderHoy();renderRumbo();renderCierre();renderSemana();renderHabitos();renderPredi();renderMood();renderCoach()}
 for(const n of Object.keys(S)){const v=lsLoad(n);if(v)S[n]=v.map(CLEAN[n])}
 if(S.rutina.length)showEx=false;
-applyUI();route();renderAll();
+applyUI();route();renderAll();nBoot();
 $('bannerGo').onclick=()=>openOnb(0);
 if(!(profile()&&profile().done))openOnb(0);
 setInterval(()=>{if(!editing&&!$('dlg').open)renderHoy()},60000);

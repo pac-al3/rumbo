@@ -679,6 +679,26 @@ dialog .in .f+.f,dialog .in .f+.g2,dialog .in .g2+.f{margin-top:4px}
 .busy{display:flex;flex-direction:column;gap:4px}.busy span{font-size:14px;border-left:3px solid var(--c);padding:3px 8px;background:color-mix(in srgb,var(--c) 9%,var(--card));border-radius:6px}.busy b{font-variant-numeric:tabular-nums;font-weight:600;margin-right:4px}
 .chip.free{border-color:color-mix(in srgb,var(--verde) 45%,var(--line2));color:var(--verde);font-weight:600}
 .clash{display:block;margin-top:6px;color:var(--rojo);font-size:14px}
+
+/* ---- Predicación: calendario y tu semana ---- */
+.pgrid{display:grid;gap:16px;align-items:start}
+@media(min-width:1180px){.pgrid{grid-template-columns:minmax(0,1fr) 340px}}
+.wk{display:grid;gap:6px}
+.wrow{display:grid;grid-template-columns:6.4em minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 6px 6px 4px;border-radius:14px;border:1px solid var(--line)}
+.wrow.hoy{background:var(--selec);border-color:transparent}
+.wday{border:0;background:none;font:inherit;font-weight:600;color:var(--ink);text-align:left;padding:6px 8px;cursor:pointer}
+.wl{display:flex;flex-direction:column;gap:4px;min-width:0}
+.wchip{border:0;text-align:left;font:inherit;font-size:14px;color:var(--ink);background:color-mix(in srgb,#2c5aa0 13%,var(--card));border-left:3px solid #2c5aa0;border-radius:8px;padding:5px 8px;cursor:pointer}
+.wchip b{font-variant-numeric:tabular-nums;font-weight:600}.wchip small{color:var(--soft);display:block;font-size:12px}
+.wfree{border:1px dashed var(--line2);background:none;color:var(--soft);font:inherit;font-size:14px;border-radius:8px;padding:6px 8px;text-align:left;cursor:pointer}
+.wfree:hover,.wchip:hover{border-color:var(--acc)}
+.wadd{width:38px;height:38px;border-radius:50%;border:0;background:var(--grad);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 10px var(--glow)}.wadd svg{width:18px;height:18px}
+.qopts{display:grid;gap:8px}
+.qopt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1.5px solid var(--line2);background:var(--card);color:var(--ink);border-radius:16px;padding:12px 16px;font:inherit;cursor:pointer}
+.qopt b{font-size:16.5px}.qopt small{color:var(--soft);font-size:14px}
+.qopt:not(.alt){border-color:transparent;background:var(--grad);color:#fff;box-shadow:0 6px 16px var(--glow)}.qopt:not(.alt) small{color:rgba(255,255,255,.88)}
+.qopt:active{transform:scale(.98)}
+.msg p{white-space:pre-line}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -729,7 +749,7 @@ dialog .in .f+.f,dialog .in .f+.g2,dialog .in .g2+.f{margin-top:4px}
 <section class="page" id="v-semana" aria-label="Semana"><div class="pagina">
  <div class="phead"><span class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><h1>Tu semana</h1><p class="sub" id="weekSub"></p></div><button class="more" type="button" data-menu="semana" aria-label="Más opciones de la semana"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>
  <section class="carta" style="margin-bottom:16px"><div id="week"></div><div class="legend" id="legend" hidden></div></section>
- <div class="rejilla">
+ <div class="rejilla" hidden>
   <section class="carta"><div class="cab"><div><h2>Horas por tipo</h2></div></div><div class="wbars" id="wbars"></div></section>
   <section class="carta"><div class="cab"><div><h2>Revisión de la semana</h2></div></div><div class="review" id="review"></div></section>
  </div>
@@ -744,11 +764,11 @@ dialog .in .f+.f,dialog .in .f+.g2,dialog .in .g2+.f{margin-top:4px}
 <!-- PREDICACION -->
 <section class="page" id="v-predicacion" aria-label="Predicación"><div class="pagina">
  <div class="phead"><span class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span><div><h1>Predicación</h1><p class="sub" id="pYear"></p></div><button class="more" type="button" data-menu="predicacion" aria-label="Más opciones de predicación"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>
- <section class="carta" id="pCal" style="margin-bottom:16px"></section>
- <div class="rejilla">
+ <div class="pgrid">
+  <section class="carta" id="pCal"></section>
   <section class="carta" id="pPlan"></section>
-  <section class="carta"><div class="cab"><div><h2>Registros del mes</h2></div></div><ul class="elist" id="pTable"></ul></section>
  </div>
+ <section class="carta" style="margin-top:16px"><div class="cab"><div><h2>Registros del mes</h2></div></div><ul class="elist" id="pTable"></ul></section>
 </div></section>
 
 <!-- ENTRENADOR -->
@@ -760,11 +780,11 @@ dialog .in .f+.f,dialog .in .f+.g2,dialog .in .g2+.f{margin-top:4px}
  <div class="rejilla">
   <div class="col">
    <section class="carta" id="wheelCard"><div class="cab"><div><h2>Tu rueda de la vida</h2><p class="sub">De 0 a 10 en cada área</p></div></div><div class="fig"><svg id="wheel" role="img" aria-label="Rueda de la vida con la puntuación de cada área"></svg></div></section>
-   <section class="carta"><div class="cab"><div><h2>Tu ánimo estas dos semanas</h2></div></div><div id="moodChart"></div></section>
+   <section class="carta" hidden><div class="cab"><div><h2>Tu ánimo estas dos semanas</h2></div></div><div id="moodChart"></div></section>
   </div>
   <div class="col">
    <section class="carta" id="focosCard"><div class="cab"><div><h2>Tus 3 focos ahora</h2></div></div><div id="focos"></div></section>
-   <section class="carta" id="areasCard"><div class="cab"><div><h2>Todas las áreas</h2></div></div><div id="areas"></div></section>
+   <section class="carta" id="areasCard" hidden><div class="cab"><div><h2>Todas las áreas</h2></div></div><div id="areas"></div></section>
    <section class="carta" id="cNube"></section>
    <section class="carta"><div class="cab"><div><h2>Google Calendar</h2></div></div><div id="calBox"></div><p class="meta" id="store" style="margin:12px 0 0"></p></section>
   </div>
@@ -776,7 +796,7 @@ dialog .in .f+.f,dialog .in .f+.g2,dialog .in .g2+.f{margin-top:4px}
 
 <!-- CHAT -->
 <dialog id="chat" aria-label="Habla con Rumbo"><div class="in chatin">
- <div class="sh-h chath"><span class="av" id="chatAv"></span><div style="flex:1"><h3>Rumbo</h3><small class="meta">Tu entrenador personal</small></div><button class="ib" type="button" id="chatX" aria-label="Cerrar">✕</button></div>
+ <div class="sh-h chath"><span class="av" id="chatAv"></span><div style="flex:1"><h3>Rumbo</h3><small class="meta">Tu asistente · funciona sin internet</small></div><button class="ib" type="button" id="chatX" aria-label="Cerrar">✕</button></div>
  <div class="msgs" id="msgs" aria-live="polite"></div>
  <div class="chips ideas" id="ideas"></div>
  <form class="ask" id="ask"><button type="button" class="attb" id="att" aria-label="Subir cuadrante (PDF o foto)" title="Subir cuadrante (PDF o foto)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></button><textarea id="q" rows="1" placeholder="Escribe a Rumbo…"></textarea><button type="button" class="btn sm mic" id="mic1" hidden aria-pressed="false">Dictar</button><button type="submit" class="send" id="go" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
@@ -803,7 +823,7 @@ const DAYS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'
 const MONTHS=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const CATS={descanso:['Descanso','#5b3a99',3],espiritual:['Vida espiritual','#2e6b78',7],predicacion:['Predicación','#2c5aa0',9],trabajo:['Trabajo','#7d7a73',8],estudio:['Estudios','#a8770f',5],ejercicio:['Ejercicio','#b3261e',11],comida:['Comida','#d0702a',6],ocio:['Ocio','#b0467a',4],personal:['Personal y hogar','#2c7a4b',10]};
 const ROLES={pub:['Publicador',0],aux15:['Precursor auxiliar',15],aux30:['Precursor auxiliar',30],reg:['Precursor regular',50]};
-const IDEAS=['El jueves tengo dentista de 10 a 11','Añade una salida de PPAM el martes de 10 a 12','Esta semana tengo exámenes: más estudio y menos ocio','Quiero levantarme a las 7','Hoy he predicado 2 horas y media'];const IDEAS_OLD=['Añade predicación el sábado de 10 a 12','Quiero leer la Biblia 10 minutos al despertar','Prepara la reunión del jueves el miércoles por la noche','Haz mi rutina más ligera los viernes'];
+const IDEAS=['¿Qué tengo hoy?','¿Cuántas horas llevo?','Los martes predico de 10 a 12','¿Cuándo tengo libre el jueves?','Hoy he predicado 2 horas','¿Qué sabes hacer?'];const IDEAS_OLD=['Añade predicación el sábado de 10 a 12','Quiero leer la Biblia 10 minutos al despertar','Prepara la reunión del jueves el miércoles por la noche','Haz mi rutina más ligera los viernes'];
 const $=s=>document.getElementById(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -923,7 +943,9 @@ function openChat(){const c=$('chat');$('chatAv').innerHTML=AVATAR;renderMsgs();
 $('fab').onclick=openChat;$('chatX').onclick=()=>$('chat').close();
 
 
-const AVATAR='<svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="17" fill="url(#rg)"/><circle cx="17" cy="17" r="10.5" fill="none" stroke="#fff" stroke-width="2.2" opacity=".9"/><path d="M17 8.5l3 8.5h-6z" fill="#f3c969"/><path d="M17 25.5l-3-8.5h6z" fill="#fff"/></svg>';
+const AVATAR='<svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="17" fill="url(#rg)"/><path d="M7.5 29c0-10 3.6-17.5 9.5-17.5S26.5 19 26.5 29z" fill="#3b2a4a"/><path d="M9 34c1-5.4 4.3-8.4 8-8.4s7 3 8 8.4z" fill="#fff" opacity=".92"/><circle cx="17" cy="16.6" r="6.3" fill="#f6d3b8"/><path d="M10.5 16c.4-4.9 3.1-7.6 6.5-7.6s6.2 2.6 6.6 7.6c-2.4-.3-5.8-1.8-7.6-4.1-1.2 2.1-3.2 3.6-5.5 4.1z" fill="#3b2a4a"/><circle cx="14.6" cy="17" r=".8" fill="#3b2a4a"/><circle cx="19.4" cy="17" r=".8" fill="#3b2a4a"/><path d="M15 19.6c1.2 1 2.8 1 4 0" stroke="#b5654f" stroke-width="1.1" fill="none" stroke-linecap="round"/></svg>';
+const asisN=()=>UI&&UI.asis||'Rumbo';
+function renderAsis(){const h=document.querySelector('#chat .chath h3');if(h)h.textContent=asisN();const f=$('fab');if(f){const sp=f.querySelector('span');if(sp)sp.textContent='Habla con '+asisN()}if($('msgs')&&$('chat').open)renderMsgs()}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go)});
 /* celebración al marcar algo como hecho */
 document.addEventListener('click',e=>{
@@ -1450,16 +1472,35 @@ function forecast(){
  const week=outings().filter(o=>!o.date).reduce((s,o)=>s+perWeek(o),0);
  return{logged:pm.min,plan,total:pm.min+plan,goal,margen:mg,target,dim,daysLeft,week,t0};
 }
+function salRow(o){const dt=o.date&&parseYmd(o.date);return `<button type="button" class="sal" data-o="${esc(o.id)}"><span class="sd">${dt?`${dt.getDate()}<small>${MONTHS[dt.getMonth()].slice(0,3)}</small>`:o.days.map(d=>DAYS[d].slice(0,3)).join('<br>')}</span><span class="sx"><b>${esc(o.start)} – ${esc(o.end)}</b><small>${esc(SHORT(o.title))} · ${dt?'solo ese día':wkLabel(o)}</small></span>${svgI('edit')}</button>`}
+const losDia=d=>{const n=DAYS[d].toLowerCase();return 'los '+n+(n.endsWith('s')?'':'s')};
 function renderPlanPredi(){
- const f=forecast(),t=ymd(new Date()),tgtH=f.target,rem=Math.max(0,tgtH*60-f.total),wl=Math.max(1,f.daysLeft/7);
- const fx=outings().filter(o=>!o.date).sort((a,b)=>a.days[0]-b.days[0]||toM(a.start)-toM(b.start));
- const once=outings().filter(o=>o.date&&o.date>=t).sort((a,b)=>a.date.localeCompare(b.date)||toM(a.start)-toM(b.start));
- const msg=f.goal?(rem<=0?`<b class="ok">Con tus salidas llegas a tus ${f.goal} h</b> · previsión ${fmtH(f.total)} h`:(()=>{const n=Math.ceil(rem/wl/120);return `<b class="warn">Te faltan ${fmtH(rem)} h</b> para ${tgtH} h: añade ${n} ${n===1?'salida':'salidas'} de 2 h a la semana`})())
-  :(fx.length?`Unas <b>${fmtH(f.week)} h</b> de predicación a la semana`:'Añade los días que sales a predicar');
- const row=o=>{const dt=o.date&&parseYmd(o.date);return `<button type="button" class="sal" data-o="${esc(o.id)}"><span class="sd">${dt?`${dt.getDate()}<small>${MONTHS[dt.getMonth()].slice(0,3)}</small>`:o.days.map(d=>DAYS[d].slice(0,3)).join('<br>')}</span><span class="sx"><b>${esc(o.start)} – ${esc(o.end)}</b><small>${esc(SHORT(o.title))} · ${dt?'solo ese día':wkLabel(o)}</small></span>${svgI('edit')}</button>`};
- const list=[...fx,...once.slice(0,6)];
- $('pPlan').innerHTML=`<div class="cab"><div><h2>Tus salidas fijas</h2><p class="sub">${fx.length?`Unas <b>${fmtH(f.week)} h</b> a la semana. Toca una para cambiarla.`:'Las que se repiten cada semana'}</p></div></div>
- <div class="sals">${list.length?list.map(row).join(''):'<p class="meta" style="margin:0">Aún no tienes salidas. Toca un día del calendario o «Añadir salida».</p>'}</div>`;
+ const f=forecast(),t=ymd(new Date()),fx=outings().filter(o=>!o.date);
+ const once=outings().filter(o=>o.date&&o.date>=t).sort((a,b)=>a.date.localeCompare(b.date)||toM(a.start)-toM(b.start)).slice(0,5);
+ const rows=DAYS.map((dn,d)=>{const its=fx.filter(o=>o.days.includes(d)).sort((a,b)=>toM(a.start)-toM(b.start));
+  return `<div class="wrow${d===todayIdx()?' hoy':''}"><button type="button" class="wday" data-wa="${d}">${dn}</button><div class="wl">${its.length?its.map(o=>`<button type="button" class="wchip" data-o="${esc(o.id)}"><b>${esc(o.start)}–${esc(o.end)}</b> ${esc(SHORT(o.title))}${o.wk&&o.wk.length?` <small>${wkLabel(o)}</small>`:''}</button>`).join(''):`<button type="button" class="wfree" data-wa="${d}">Toca para añadir</button>`}</div><button type="button" class="wadd" data-wa="${d}" aria-label="Añadir el ${dn.toLowerCase()}">${svgI('plus')}</button></div>`}).join('');
+ $('pPlan').innerHTML=`<div class="cab"><div><h2>Tu semana de predicación</h2><p class="sub">${fx.length?`Unas <b>${fmtH(f.week)} h</b> cada semana. Se pone sola en el calendario.`:'Pon qué haces cada día y se pone solo en el calendario.'}</p></div></div>
+ <div class="wk">${rows}</div>
+ ${once.length?`<h3 class="dh" style="margin:16px 0 8px">Salidas de un solo día</h3><div class="sals">${once.map(salRow).join('')}</div>`:''}`;
+}
+function weekDaySheet(d){
+ const pl=losDia(d),date=ymd(addD(monday(),d)),os=outings().filter(o=>!o.date&&o.days.includes(d)).sort((a,b)=>toM(a.start)-toM(b.start));
+ const busy=onDay(date).filter(i=>!isOuting(i)&&!i.date),fr=freeOn(date);
+ openDlg(sheetHead(pl.replace(/^./,c=>c.toUpperCase()))+`
+ ${os.length?`<div class="f">Ya tienes<div class="sals">${os.map(salRow).join('')}</div></div>`:''}
+ <div class="f">¿Qué haces ${pl}?<div class="qopts" id="wQ">
+  <button type="button" class="qopt" data-qo="10:00-12:00"><b>Predicar por la mañana</b><small>10:00 – 12:00</small></button>
+  <button type="button" class="qopt" data-qo="17:00-19:00"><b>Predicar por la tarde</b><small>17:00 – 19:00</small></button>
+  <button type="button" class="qopt alt" data-qo="x"><b>Otra hora u otro tipo</b><small>PPAM, PPOC, revisitas, cursos…</small></button></div></div>
+ ${fr.length?`<div class="f">Tienes libre ${pl}<div class="chips tsm" id="wF">${fr.map(([a,b])=>`<button type="button" class="chip free" data-fr="${toT(a)}-${toT(b)}">${toT(a)} – ${toT(b)}</button>`).join('')}</div><small class="meta" style="font-weight:400">Toca un hueco para predicar a esa hora.</small></div>`:''}
+ ${busy.length?`<details class="omas"><summary>Lo que tienes ${pl} (${busy.length})</summary><div class="busy" style="margin-top:8px">${busy.map(i=>`<span style="--c:${CATS[i.cat]?CATS[i.cat][1]:'#888'}"><b>${esc(i.start)}–${esc(i.end)}</b> ${esc(i.title)}</span>`).join('')}</div></details>`:''}`);
+ const box=$('dlgIn');
+ box.querySelectorAll('.sals [data-o]').forEach(b=>b.onclick=()=>{const o=outings().find(x=>x.id===b.dataset.o);if(o){closeDlg();setTimeout(()=>outingSheet(o),60)}});
+ $('wQ').onclick=e=>{const b=e.target.closest('[data-qo]');if(!b)return;closeDlg();
+  if(b.dataset.qo==='x'){setTimeout(()=>outingSheet(null,{day:d}),60);return}
+  const[st,en]=b.dataset.qo.split('-'),c=clashes([date],st,en);
+  saveItem({id:uid(),title:'Predicar',start:st,end:en,days:[d],cat:'predicacion'},c.length?`Añadido ${pl}. Ojo: choca con ${c[0].title}`:`Predicar ${pl} de ${st} a ${en}`)};
+ const wf=$('wF');if(wf)wf.onclick=e=>{const b=e.target.closest('[data-fr]');if(!b)return;const[a,c]=b.dataset.fr.split('-'),en=toT(Math.min(toM(c)<toM(a)?toM(c)+1440:toM(c),toM(a)+120));closeDlg();setTimeout(()=>outingSheet(null,{day:d,start:a,end:en}),60)};
 }
 document.addEventListener('click',e=>{
  if(!e.target.closest('#pPlan'))return;
@@ -1467,6 +1508,7 @@ document.addEventListener('click',e=>{
  const m=e.target.closest('[data-m]');if(m){setGoal(prediGoal(),+m.dataset.m);return}
  const o=e.target.closest('[data-o]');if(o){const it=rutina().find(i=>i.id===o.dataset.o);if(it)outingSheet(it);return}
  const fa=e.target.closest('[data-fa]');if(fa){outingSheet(null,{day:+fa.dataset.fa});return}
+ const wa=e.target.closest('[data-wa]');if(wa){weekDaySheet(+wa.dataset.wa);return}
  if(e.target.closest('#oAdd'))outingSheet(null);
  if(e.target.closest('#oSync'))syncDialog('predicacion');
 });
@@ -1724,8 +1766,8 @@ function reviewRoster(j,name,also){
 const ALLV=['hoy','semana','habitos','predicacion','perfil'];
 const ACCS=[['azul','Azul','linear-gradient(135deg,#3765e0,#8a4fd0)'],['violeta','Violeta','linear-gradient(135deg,#6a4cdb,#c04fb0)'],['verde','Verde','linear-gradient(135deg,#138a6b,#2f7fd0)'],['coral','Coral','linear-gradient(135deg,#f2704a,#a24fd0)'],['noche','Noche','linear-gradient(135deg,#1e3a8a,#4f46e5)']];
 const TONOS={cercano:'cercano y cálido, como un buen amigo',directo:'directo y breve, sin rodeos',motivador:'motivador y con energía, celebrando cada avance'};
-const UIDEF={acc:'azul',theme:'auto',size:'n',hide:{},cards:{coach:true,mood:true,quick:true,hab:true,pre:true,cierre:true},tono:'cercano'};
-let UI=(()=>{try{const u=JSON.parse(localStorage.getItem(LS+'ui')||'{}');return{...UIDEF,...u,hide:{...(u.hide||{})},cards:{...UIDEF.cards,...(u.cards||{})}}}catch(e){return{...UIDEF,cards:{...UIDEF.cards},hide:{}}}})();
+const UIDEF={acc:'azul',theme:'auto',size:'n',hide:{},cards:{coach:false,mood:false,quick:true,hab:true,pre:true,cierre:false},tono:'cercano',asis:'Rumbo',v2:1};
+let UI=(()=>{try{const u=JSON.parse(localStorage.getItem(LS+'ui')||'{}');if(!u.v2){u.v2=1;u.cards={...(u.cards||{}),coach:false,mood:false,cierre:false}}return{...UIDEF,...u,hide:{...(u.hide||{})},cards:{...UIDEF.cards,...(u.cards||{})}}}catch(e){return{...UIDEF,cards:{...UIDEF.cards},hide:{}}}})();
 function applyUI(){
  const r=document.documentElement;r.dataset.acc=UI.acc;r.dataset.size=UI.size;if(UI.theme==='auto')delete r.dataset.theme;else r.dataset.theme=UI.theme;
  const b=document.body;for(const k of Object.keys(UIDEF.cards))b.classList.toggle('no-'+k,!UI.cards[k]);
@@ -1741,11 +1783,13 @@ function uiSheet(){
  <div class="f">Color<div class="swatches">${ACCS.map(([v,l,g])=>`<button type="button" class="sw" data-k="acc" data-v="${v}" aria-pressed="${UI.acc===v}" aria-label="${l}"><i style="background:${g}"></i><span>${l}</span></button>`).join('')}</div></div>
  <div class="g2"><div class="f">Apariencia<div class="chips">${sw('theme','auto','Automática')}${sw('theme','light','Clara')}${sw('theme','dark','Oscura')}</div></div>
  <div class="f">Tamaño del texto<div class="chips">${sw('size','n','Normal')}${sw('size','l','Grande')}</div></div></div>
- <div class="f">Cómo te habla Rumbo<div class="chips">${sw('tono','cercano','Cercano')}${sw('tono','directo','Directo')}${sw('tono','motivador','Motivador')}</div></div>
+ <label class="f">Nombre de tu asistente<input id="uiAsis" maxlength="20" value="${esc(UI.asis||'Rumbo')}"></label>
+ <div class="f">Cómo te habla<div class="chips">${sw('tono','cercano','Cercano')}${sw('tono','directo','Directo')}${sw('tono','motivador','Motivador')}</div></div>
  <div class="f">Secciones<div class="tgls">${tg('hide','habitos','Hábitos','Pestaña de hábitos que crecen',!UI.hide.habitos)}${tg('hide','predicacion','Predicación','Calendario, horas y cuadrantes',!UI.hide.predicacion)}</div></div>
  <div class="f">En la pantalla Hoy<div class="tgls">${tg('cards','quick','Añadir rápido','Escribe algo y Rumbo lo apunta',UI.cards.quick)}${tg('cards','mood','¿Cómo te sientes?','El ánimo del día',UI.cards.mood)}${tg('cards','coach','Consejos de Rumbo','Objetivos de la semana y consejos',UI.cards.coach)}${tg('cards','hab','Hábitos de hoy','',UI.cards.hab)}${tg('cards','pre','Predicación del mes','',UI.cards.pre)}${tg('cards','cierre','Cierre del día','Tres cosas buenas antes de dormir',UI.cards.cierre)}</div></div>
  <div class="row sh-f"><button class="btn red" type="button" id="uiReset">Restablecer</button><span class="sp"></span><button class="btn main" type="button" data-close>Listo</button></div>`);
  const box=$('dlgIn');
+ $('uiAsis').oninput=()=>{UI.asis=$('uiAsis').value.trim().slice(0,20)||'Rumbo';saveUI();renderAsis()};
  box.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;UI[b.dataset.k]=b.dataset.v;for(const x of box.querySelectorAll(`[data-k="${b.dataset.k}"]`))x.setAttribute('aria-pressed',x===b);saveUI()};
  box.onchange=e=>{const c=e.target.closest('[data-g]');if(!c)return;if(c.dataset.g==='hide'){UI.hide[c.dataset.t]=!c.checked}else UI.cards[c.dataset.t]=c.checked;saveUI()};
  $('uiReset').onclick=()=>{UI={...UIDEF,cards:{...UIDEF.cards},hide:{}};saveUI();uiSheet();toast('Rumbo vuelve a su aspecto inicial')};
@@ -2030,7 +2074,7 @@ const UA=navigator.userAgent,isIOS=/iPad|iPhone|iPod/.test(UA)||(navigator.platf
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;renderInstall()});
 addEventListener('appinstalled',()=>{instEv=null;renderInstall();toast('¡Rumbo instalado! Ya lo tienes como una app más')});
 /* ---- versiones y actualizaciones (igual que Atril): sale «Actualizar» cuando hay una versión nueva ---- */
-const VERSION='1.2.0';
+const VERSION='1.3.0';
 let swReg=null,swWait=null,updAvisado=false;
 const vnum=v=>String(v).split('.').map(Number).reduce((a,n)=>a*1000+(n||0),0);
 async function novedades(){try{const r=await fetch('novedades.json?t='+Date.now(),{cache:'no-store'});return r.ok?await r.json():null}catch(e){return null}}
@@ -2129,7 +2173,7 @@ let chatLog=[];try{chatLog=JSON.parse(localStorage.getItem(LS+'chat')||'[]');if(
 function addMsg(w,t,x){chatLog.push({w,t:String(t||''),x:x||null,at:Date.now()});chatLog=chatLog.slice(-40);try{localStorage.setItem(LS+'chat',JSON.stringify(chatLog))}catch(e){}renderMsgs();nTouch()}
 function renderMsgs(typing){
  const p=profile(),box=$('msgs');if(!box)return;
- const hello=`Hola${p&&p.name?', '+p.name:''}. Soy Rumbo. Cuéntame lo que tengas y lo organizo: una cita, una salida de predicación, una semana de exámenes… También puedes preguntarme cualquier cosa sobre tu rutina.`;
+ const hello=`¡Hola${p&&p.name?', '+p.name:''}! Soy ${asisN()}, tu asistente. Dime qué tienes y lo apunto, o pregúntame qué te toca, cuándo tienes libre o cuántas horas llevas de predicación. Funciono en tu dispositivo, sin internet.`;
  box.innerHTML=[{w:'rumbo',t:hello},...chatLog].map(m=>m.w==='yo'?`<div class="msg yo"><p>${esc(m.t)}</p></div>`:`<div class="msg rb${m.x&&m.x.err?' err':''}"><span class="av">${AVATAR}</span><div><p>${esc(m.t)}</p>${m.x&&m.x.ch&&m.x.ch.length?`<ul class="chg">${m.x.ch.map(c=>`<li class="${c[0]}">${esc(c[1])}</li>`).join('')}</ul>`:''}${m.x&&m.x.qs&&m.x.qs.length?`<div class="chips qchips">${m.x.qs.map(q=>`<button type="button" class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>`:''}</div></div>`).join('')
   +(typing?`<div class="msg rb"><span class="av">${AVATAR}</span><div><p class="typing"><i></i><i></i><i></i></p></div></div>`:'');
  $('ideas').hidden=chatLog.length>0;
@@ -2151,7 +2195,7 @@ function applyChat(res,cur){
  if(Array.isArray(res.items)){
   const items=res.items.map(cleanItem),prev=new Map(cur.map(i=>[i.id,i]));
   for(const it of items){const o=prev.get(it.id);if(o&&o.gcal)it.gcal=o.gcal;if(o&&o.done)it.done=o.done;
-   if(!o)ch.push(['add',`${it.title} · ${whenLabel(it)} · ${it.start}–${it.end}`]);else if(sig(o)!==sig(it)||o.date!==it.date)ch.push(['mod',`${it.title} · ${whenLabel(it)} · ${it.start}–${it.end}`])}
+   if(!o)ch.push(['add',`${it.title} · ${whenLabel(it)} · ${it.start}–${it.end}`]);else if(sig(o)!==sig(it)||o.date!==it.date)ch.push(['mod',`${it.title} · ${whenLabel(it)} · ${it.start}–${it.end}`]);else if(JSON.stringify(o.skip||[])!==JSON.stringify(it.skip||[]))ch.push(['del',`${it.title} · solo el ${(it.skip||[]).slice(-1).map(x=>parseYmd(x).getDate()).join('')}`])}
   for(const o of cur)if(!items.some(i=>i.id===o.id))ch.push(['del',o.title]);
   if(ch.length)setAll('rutina',items,'Rutina actualizada');
  }
@@ -2165,22 +2209,141 @@ let chatBusy=false;
 async function sendChat(text){
  text=String(text||'').trim();if(!text||chatBusy)return;chatBusy=true;$('go').disabled=true;
  addMsg('yo',text);renderMsgs(true);$('q').value='';fitQ();
- const cur=(showEx?EX:S.rutina).map(x=>({...x}));
- try{
-  let res=null;
-  if(sample)res=await askJSON(chatPrompt(text,cur));
-  if(!res){const add=localParse(text);res=add.length?{items:[...cur,...add],reply:add.length===1?'Hecho, lo he añadido a tu agenda.':'Hecho, he añadido estas cosas a tu agenda.'}:{reply:'Aquí solo entiendo cosas con día y hora, como «el jueves dentista de 10 a 11». Abre Rumbo en claude.ai y podré ayudarte con todo.'}}
-  const ch=applyChat(res,cur);
-  addMsg('rumbo',res.reply||(ch.length?'Hecho.':'Entendido.'),{ch,qs:Array.isArray(res.questions)?res.questions.slice(0,3):[]});
- }catch(err){addMsg('rumbo',err.message||'Algo ha fallado. Inténtalo de nuevo.',{err:true})}
+ await new Promise(r=>setTimeout(r,380));
+ const cur=(showEx?EX:S.rutina).map(x=>({...x}));let res;
+ try{res=asistente(text,cur)}catch(err){console.error(err);res={reply:'Uy, me he liado con eso. ¿Me lo dices de otra forma?'}}
+ let ch=[];try{ch=applyChat(res,cur);if(res.after)res.after()}catch(err){res.reply='No he podido guardarlo: '+(err.message||'inténtalo de nuevo')}
+ addMsg('rumbo',res.reply||'Hecho.',{ch,qs:(res.qs||[]).slice(0,4)});
  chatBusy=false;$('go').disabled=false;
+}
+
+/* ================= LA ASISTENTE: entiende frases sencillas, todo en el dispositivo ================= */
+const nrm=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[¿?¡!]/g,' ').replace(/\s+/g,' ').trim();
+const WDN=['lunes','martes','miercoles','jueves','viernes','sabado','domingo'];
+const NUMW={un:1,una:1,uno:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,quince:15,veinte:20,treinta:30,cuarenta:40,cincuenta:50};
+const numW=t=>t.replace(/\b(un|una|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta)\b/g,m=>NUMW[m]);
+let pend=null;
+function aDays(n){ // {dates:[ymd], wd:[..], weekly:bool, said:bool}
+ const t0=new Date();t0.setHours(0,0,0,0);const m=n.replace(/(por|de|esta) la manana/g,' ');
+ if(/\bpasado manana\b/.test(m))return{dates:[ymd(addD(t0,2))],said:true};
+ if(/\banteayer\b/.test(m))return{dates:[ymd(addD(t0,-2))],said:true};
+ if(/\bayer\b/.test(m))return{dates:[ymd(addD(t0,-1))],said:true};
+ if(/\bmanana\b/.test(m))return{dates:[ymd(addD(t0,1))],said:true};
+ if(/\bhoy\b|\besta (tarde|noche)\b/.test(m))return{dates:[ymd(t0)],said:true};
+ if(/\bentre semana\b|\bde lunes a viernes\b|\blaborables\b/.test(m))return{wd:[0,1,2,3,4],weekly:true,said:true};
+ if(/\bfin(es)? de semana\b/.test(m))return{wd:[5,6],weekly:true,said:true};
+ if(/\btodos los dias\b|\bcada dia\b/.test(m))return{wd:[0,1,2,3,4,5,6],weekly:true,said:true};
+ if(/\besta semana\b/.test(m))return{dates:[...Array(7)].map((_,i)=>ymd(addD(monday(),i))).filter(x=>x>=ymd(t0)),week:true,said:true};
+ const dm=/\b(?:el )?dia (\d{1,2})\b|\bel (\d{1,2})(?! (?:hora|h\b|min))\b(?! ?(?:a|y|:))/.exec(m);
+ const wd=WDN.map((d,i)=>new RegExp('\\b'+d+'s?\\b').test(m)?i:-1).filter(i=>i>=0);
+ if(wd.length){const weekly=/\b(los|cada|todos los|siempre)\b/.test(m)&&!/\b(este|esta|proximo|que viene)\b/.test(m);
+  if(weekly)return{wd,weekly:true,said:true};
+  return{dates:wd.map(w=>{let d=addD(monday(),w);if(d<t0)d=addD(d,7);return ymd(d)}),wd,byName:true,said:true}}
+ if(dm){const day=+(dm[1]||dm[2]);if(day>=1&&day<=31){let d=new Date(t0.getFullYear(),t0.getMonth(),day);return{dates:[ymd(d)],said:true}}}
+ return{dates:[ymd(t0)],said:false};
+}
+function aDur(n){n=numW(n);let m;
+ if((m=/(\d+)\s*(?:h|horas?)\s*(?:y\s*)?(\d+)\s*(?:min|minutos?)?\b/.exec(n)))return +m[1]*60+ +m[2];
+ if((m=/(\d+)\s*(?:h|horas?)\s*y\s*media/.exec(n)))return +m[1]*60+30;
+ if(/\bhora y media\b/.test(n))return 90;
+ if((m=/(\d+(?:[.,]\d+)?)\s*(?:h|horas?)\b/.exec(n)))return Math.round(parseFloat(m[1].replace(',','.'))*60);
+ if((m=/(\d+)\s*(?:min|minutos?)\b/.exec(n)))return +m[1];
+ if(/\bmedia hora\b/.test(n))return 30;
+ if(/\buna hora\b|\b1 hora\b/.test(n))return 60;
+ return 0;
+}
+function aTime(n,isPre,noPm){n=numW(n);const T='(\\d{1,2})(?:[:.h](\\d{2}))?',pm=/tarde|noche/.test(n),am=/manana|madrugada/.test(n.replace(/\bmanana (por|a)\b/,''));
+ const fix=h=>h===24?0:(pm&&h<12)?h+12:(!am&&!noPm&&h>=1&&h<=7)?h+12:h;let m;
+ if((m=new RegExp('(?:de(?:sde)?|entre)\\s+(?:las?\\s+)?'+T+'\\s+(?:a|hasta|y)\\s+(?:las?\\s+)?'+T).exec(n))||(m=new RegExp('\\b'+T+'\\s*(?:-|a)\\s*'+T+'\\b').exec(n))){
+  let a=fix(+m[1])*60+(+m[2]||0),b=fix(+m[3])*60+(+m[4]||0);if(b<=a&&b+720>a&&+m[3]<12)b+=720;return[a,b]}
+ if((m=new RegExp('a\\s+las?\\s+'+T).exec(n))){const a=fix(+m[1])*60+(+m[2]||0);return[a,a+(aDur(n)||(isPre?120:60))]}
+ if(isPre&&/por la manana|de manana/.test(n))return[600,600+(aDur(n)||120)];
+ if(isPre&&/por la tarde|de tarde/.test(n))return[1020,1020+(aDur(n)||120)];
+ return null;
+}
+const preTitle=n=>/ppam|carrit|exhibid/.test(n)?'PPAM (carritos)':/ppoc/.test(n)?'PPOC':/revisit/.test(n)?'Revisitas':/curso/.test(n)?'Curso bíblico':/carta|telefon/.test(n)?'Predicación por teléfono o cartas':'Predicar';
+const dLab=date=>{const t=ymd(new Date());return date===t?'hoy':date===ymd(addD(new Date(),1))?'mañana':date===ymd(addD(new Date(),-1))?'ayer':`el ${DAYS[(parseYmd(date).getDay()+6)%7].toLowerCase()} ${parseYmd(date).getDate()}`};
+const itemsTxt=its=>its.map(i=>`• ${i.start}–${i.end} ${i.title}`).join('\n');
+function hoursTxt(){const f=forecast(),g=f.goal,tg=f.target;
+ if(!g)return `Llevas ${fmtH(f.logged)} h de predicación este mes, y con lo que tienes planificado harás unas ${fmtH(f.total)} h. Si me dices tu meta («mi meta es 30 horas»), te digo cuánto te falta.`;
+ const falta=Math.max(0,tg*60-f.logged);if(!falta)return `¡Ya has llegado a tus ${tg} h este mes! Llevas ${fmtH(f.logged)} h. Estoy muy contenta por ti.`;
+ const left=tg*60-f.total,n=Math.ceil(left/Math.max(1,f.daysLeft/7)/120);
+ return `Llevas ${fmtH(f.logged)} h y te faltan ${fmtH(falta)} h para llegar a ${tg} h. `+(left<=0?`Con lo que tienes planificado llegas (unas ${fmtH(f.total)} h). ¡Vas bien!`:`Con lo planificado llegarías a ${fmtH(f.total)} h: te propongo añadir ${n} ${n===1?'salida':'salidas'} de 2 h a la semana.`)}
+function asistente(text,cur){
+ const n=nrm(text),R=(reply,x)=>({reply,...(x||{})});
+ const yes=/^(si|sí|vale|ok|venga|claro|hazlo|ponlo|perfecto|de acuerdo|adelante)\b/.test(n),no=/^(no|mejor no|deja|dejalo|cancela)\b/.test(n);
+ if(pend&&(yes||no)){const p=pend;pend=null;if(no)return R('Vale, no cambio nada.');return p()}
+ pend=null;
+ const isPre=/predic|prediq|ppam|ppoc|revisit|curso biblic|carrit|servicio del campo|salida|carta/.test(n);
+ if(/^(gracias|muchas gracias|genial|guay|estupendo|perfecto|vale|ok|bien)\b/.test(n)&&n.length<30)return R('¡De nada! Aquí estoy para lo que necesites.');
+ if(/^(hola|buenas|buenos dias|buenas tardes|buenas noches|hey|que tal)\b/.test(n)&&n.length<30){const tl=dayList(todayIdx()),nx=tl.find(i=>toM(i.start)>nowM()),p=profile();
+  return R(`¡Hola${p&&p.name?', '+p.name:''}! ${nx?`Lo siguiente que tienes es ${nx.title.toLowerCase()} a las ${nx.start}.`:'Por hoy ya no te queda nada en la agenda.'} ¿En qué te ayudo?`,{qs:['¿Qué tengo hoy?','¿Cuántas horas llevo?','¿Cuándo tengo libre?']})}
+ if(/(que (sabes|puedes) hacer|ayuda|como (te uso|funcionas)|que haces)/.test(n))return R(`Puedo ayudarte con esto:
+• Apuntar cosas: «el jueves dentista de 10 a 11», «los martes predico de 10 a 12».
+• Decirte qué tienes: «¿qué tengo mañana?», «¿qué me toca ahora?».
+• Buscar huecos: «¿cuándo tengo libre el viernes?».
+• Predicación: «hoy he predicado 2 horas», «¿cuántas horas llevo?», «mi meta es 30 horas».
+• Quitar cosas: «quita la predicación del sábado».
+• Sueño: «me quiero dormir a las 23».`,{qs:['¿Qué tengo hoy?','¿Cuántas horas llevo?']});
+ // registrar tiempo de predicación
+ {const past=/(he predicado|predique|he hecho|hice|he salido|sali a predicar|he estado predicando|estuve predicando)/.test(n),tm0=aTime(n,true);
+ if((past&&(isPre||/predic/.test(n))&&(aDur(n)||tm0))||(/(registra|anota|apunta(me)?)/.test(n)&&aDur(n)&&!tm0&&/(hora|min|predic)/.test(n))){
+  const min=aDur(n)||(tm0?tm0[1]-tm0[0]:0);if(!min)return R('¿Cuánto tiempo? Por ejemplo: «hoy he predicado 2 horas».');
+  const dd=aDays(n),date=dd.dates?dd.dates[0]:ymd(new Date());
+  return R(`¡Muy bien! He registrado ${fmtDur(min)} de predicación ${dLab(date)}.`,{log:[{date,min,note:isPre?preTitle(n)==='Predicar'?'':preTitle(n):''}],after:()=>{const r=hoursTxt();setTimeout(()=>addMsg('rumbo',r),400)}})}}
+ // meta de horas
+ {const m=/(?:meta|objetivo|quiero (?:hacer|llegar a)|me propongo)\D{0,20}(\d{1,3})\s*(?:h|horas)?/.exec(numW(n));if(m&&/(meta|objetivo|hora)/.test(n))return R(`Hecho: tu meta es ${m[1]} h al mes. `,{goal:{goal:+m[1]},after:()=>{const r=hoursTxt();setTimeout(()=>addMsg('rumbo',r),400)}})}
+ // cuántas horas llevo
+ if(/(cuant\w* horas|cuanto (me )?falta|voy bien|como voy|llevo|mis horas|informe)/.test(n))return R(hoursTxt(),{qs:['¿Cuándo tengo libre esta semana?','Los sábados predico de 10 a 12']});
+ // huecos libres
+ if(/(libre|hueco|tiempo para|cuando puedo)/.test(n)){const dd=aDays(n);const dates=dd.dates&&dd.said?dd.dates:dd.wd?dd.wd.map(w=>ymd(addD(monday(),w))):[...Array(7)].map((_,i)=>ymd(addD(monday(),i))).filter(x=>x>=ymd(new Date()));
+  const lines=dates.map(dt=>{const g=freeOn(dt,30);return `${dLab(dt).replace(/^./,c=>c.toUpperCase())}: ${g.length?g.map(([a,b])=>toT(a)+'–'+toT(b)).join(', '):'sin huecos'}`});
+  return R((dates.length>1?'Tus huecos libres (30 min o más):\n':'Tienes libre:\n')+lines.join('\n'),{qs:dates.length===1?[`${dLab(dates[0]).replace(/^el /,'El ')} predico por la tarde`]:[]})}
+ // qué tengo / ahora
+ if(/(que (me )?toca ahora|ahora que|lo siguiente|que sigue)/.test(n)){const tl=dayList(todayIdx()),c=currentOf(tl),nx=tl.find(i=>toM(i.start)>nowM());return R(c?`Ahora toca ${c.title.toLowerCase()} hasta las ${c.end}.${nx?` Después, ${nx.title.toLowerCase()} a las ${nx.start}.`:''}`:nx?`Ahora tienes tiempo libre. Lo siguiente es ${nx.title.toLowerCase()} a las ${nx.start}.`:'No te queda nada más hoy. ¡A descansar!')}
+ if(/(que tengo|que hay|mi dia|agenda|que me toca|que hago|planes)/.test(n)){const dd=aDays(n),dates=dd.dates||dd.wd.map(w=>ymd(addD(monday(),w)));
+  return R(dates.slice(0,3).map(dt=>{const its=onDay(dt);return `${dLab(dt).replace(/^./,c=>c.toUpperCase())}${its.length?':\n'+itemsTxt(its):': no tienes nada apuntado.'}`}).join('\n\n'),{qs:['¿Cuándo tengo libre?','¿Qué tengo mañana?']})}
+ // sueño
+ if(/(dormir|acostar|me duermo|me acuesto)/.test(n)){const tm=aTime(n.replace(/manana/g,''),false);if(tm){const p={...DEF,...(profile()||{})},need=recSleep(p).need;let sl=tm[0];if(sl>=720&&sl<1080&&!/tarde/.test(n))sl-=0;const wg=toT(sl+need);
+  pend=()=>R(`Listo: te duermes a las ${toT(sl)} y te levantas a las ${wg}.`,{sleep:{sleep:toT(sl),wake:wg}});
+  return R(`Para dormir ${fmtDur(need)}, si te duermes a las ${toT(sl)} tendrías que levantarte a las ${wg}. ¿Lo pongo así en tu rutina?`,{qs:['Sí, ponlo','No']})}}
+ if(/(me levanto|levantarme|despertarme|me despierto)/.test(n)){const tm=aTime(n.replace(/manana/g,''),false,true);if(tm){const p={...DEF,...(profile()||{})},need=recSleep(p).need,wg=toT(tm[0]),sl=toT(tm[0]-need);
+  pend=()=>R(`Listo: te acuestas para dormirte a las ${sl} y te levantas a las ${wg}.`,{sleep:{sleep:sl,wake:wg}});
+  return R(`Si te levantas a las ${wg}, para dormir ${fmtDur(need)} deberías dormirte a las ${sl}. ¿Lo pongo así?`,{qs:['Sí, ponlo','No']})}}
+ // quitar
+ if(/^(quita|quitame|borra|elimina|cancela|anula)|\b(quita|borra|elimina|cancela)\b/.test(n)){const dd=aDays(n);
+  const words=n.replace(/\b(quita(me)?|borra|elimina|cancela|anula|el|la|los|las|de|del|mi|este|esta|solo|hoy|manana|ayer|semana|dia|lunes|martes|miercoles|jueves|viernes|sabado|domingo|todos|cada|que|tengo|por favor)\b/g,' ').split(' ').filter(w=>w.length>2);
+  let cand=cur.filter(i=>(isPre&&isOuting(i))||words.some(w=>nrm(i.title).includes(w.replace(/s$/,''))));
+  if(dd.said)cand=cand.filter(i=>dd.weekly?dd.wd.some(w=>i.days.includes(w)):dd.dates.some(dt=>onDate(i,dt)));
+  if(!cand.length)return R('No encuentro eso en tu agenda. Dime el nombre y el día, por ejemplo: «quita el gimnasio del lunes».');
+  if(cand.length>1&&!dd.said)return R('Tengo varias cosas así. ¿Cuál quito?\n'+cand.slice(0,5).map(i=>`• ${i.title} · ${whenLabel(i)} ${i.start}`).join('\n'),{qs:cand.slice(0,3).map(i=>`Quita ${i.title.toLowerCase()} del ${DAYS[i.days[0]].toLowerCase()}`)});
+  const it=cand[0];
+  if(!it.date&&dd.byName&&!/\b(solo|este|esta)\b/.test(n)){const w=dd.wd[0];return R(`${it.title} lo tienes ${daysLabel(it.days)} a las ${it.start}. ¿Lo quito solo este ${DAYS[w].toLowerCase()} o todos?`,{qs:[`Quita solo este ${DAYS[w].toLowerCase()} ${nrm(it.title)}`,`Quita ${nrm(it.title)} de ${losDia(w)}`]})}
+  if(!it.date&&dd.weekly&&it.days.some(x=>!dd.wd.includes(x)))return R(`Hecho: ya no tienes ${it.title.toLowerCase()} ${dd.wd.map(losDia).join(' ni ')}.`,{items:cur.map(x=>x.id===it.id?{...x,days:x.days.filter(y=>!dd.wd.includes(y))}:x)});
+  if(!it.date&&dd.dates&&dd.said&&!dd.week&&!dd.weekly){const dt=dd.dates[0];pend=()=>R(`Hecho: quitado ${it.title.toLowerCase()} ${dLab(dt)}. Las demás semanas sigue igual.`,{items:cur.map(x=>x.id===it.id?{...x,skip:[...(x.skip||[]),dt]}:x)});
+   return R(`${it.title} se repite ${daysLabel(it.days)}. ¿Lo quito solo ${dLab(dt)}?`,{qs:['Sí, ponlo','No']})}
+  return R(`Hecho: he quitado ${it.title.toLowerCase()} (${whenLabel(it)}, ${it.start}).`,{items:cur.filter(x=>x.id!==it.id)})}
+ // hábitos hechos
+ {const h=S.habitos.find(h=>{const k=nrm(h.name);return n.includes(k)||k.split(' ').filter(w=>w.length>3).every(w=>n.includes(w))});
+  if(h&&/(he|ya|hecho|marca|hice)/.test(n)){const t=ymd(new Date());return R(`¡Bien hecho! He marcado «${h.name}» como hecho hoy.`,{after:()=>put('habitos',{...h,log:{...h.log,[t]:true}})})}}
+ // añadir
+ const tm=aTime(n,isPre),dd=aDays(n);
+ if(isPre&&(tm||dd.said)){
+  if(!tm){const base=n;pend=null;return R(`¿A qué hora predicas ${dd.weekly?losDia(dd.wd[0]):dLab(dd.dates[0])}?`,{qs:[base+' por la mañana',base+' por la tarde']})}
+  const title=preTitle(n),st=toT(tm[0]),en=toT(tm[1]);
+  const add=dd.weekly?[{id:uid(),title,start:st,end:en,days:dd.wd,cat:'predicacion'}]:dd.dates.map(dt=>({id:uid(),title,start:st,end:en,days:[(parseYmd(dt).getDay()+6)%7],date:dt,cat:'predicacion'}));
+  const c=clashes(dd.weekly?weekDates(dd.wd):dd.dates,st,en);
+  return R(`Apuntado: ${SHORT(title).toLowerCase()} ${dd.weekly?(dd.wd.length===1?losDia(dd.wd[0]):daysLabel(dd.wd)):dd.dates.map(dLab).join(', ')} de ${st} a ${en}.${c.length?` Ojo, coincide con ${c[0].title.toLowerCase()} (${c[0].start}–${c[0].end}).`:''}`+(dd.weekly?' Lo verás en tu semana de predicación y en el calendario.':''),{items:[...cur,...add],qs:['¿Cuántas horas llevo?']})}
+ if(tm){const add=localParse(text);if(add.length){const it=add[0];return R(`Apuntado: ${add.map(i=>`${i.title} ${i.date?dLab(i.date):daysLabel(i.days)} de ${i.start} a ${i.end}`).join('; ')}.`,{items:[...cur,...add]})}}
+ if(isPre)return R('¿Qué día y a qué hora? Por ejemplo: «el sábado predico de 10 a 12» o «los martes por la tarde».',{qs:['Los sábados predico por la mañana','¿Cuántas horas llevo?']});
+ return R('Perdona, no te he entendido. Prueba con algo como «el jueves dentista de 10 a 11», «¿qué tengo mañana?» o «¿cuántas horas llevo?».',{qs:['¿Qué sabes hacer?','¿Qué tengo hoy?']});
 }
 const fitQ=()=>{const q=$('q');q.style.height='auto';q.style.height=Math.min(140,q.scrollHeight)+'px'};
 $('ask').addEventListener('submit',e=>{e.preventDefault();sendChat($('q').value)});
 $('att').onclick=async()=>{const f=await pickImg();if(!f)return;$('chat').close();importSheet(f)};
 $('q').addEventListener('input',fitQ);
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&matchMedia('(hover:hover)').matches){e.preventDefault();sendChat($('q').value)}});
-$('msgs').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){$('q').value=b.dataset.q+' ';$('q').focus();fitQ()}});
+$('msgs').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)sendChat(b.dataset.q)});
 
 /* ================= PDF ================= */
 let pdfLib=null,dl=null;
@@ -2456,7 +2619,7 @@ async function askJSON(prompt){
  catch(err){if(err&&err.code==='not_granted'){sample=null;throw new Error('No se dio permiso para usar Claude')}if(err&&err.code==='rate_limited')throw new Error('Demasiadas peticiones; espera un momento');const r=await sample(prompt,{modelTier:'default'});const m=/\{[\s\S]*\}/.exec(r.text||'');if(!m)throw new Error('Respuesta no válida');return JSON.parse(m[0])}
 }
 $('ideas').innerHTML=IDEAS.map(t=>`<button class="chip" type="button">${esc(t)}</button>`).join('');
-$('ideas').onclick=e=>{const b=e.target.closest('.chip');if(b){const q=$('q');q.value=b.textContent;q.focus();fitQ()}};
+$('ideas').onclick=e=>{const b=e.target.closest('.chip');if(b)sendChat(b.textContent)};
 
 function localParse(text){
  const out=[],T='(\\d{1,2})(?:[:.h](\\d{2}))?',strip=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
@@ -2547,7 +2710,7 @@ function renderAll(){renderHoy();renderRumbo();renderCierre();renderSemana();ren
 for(const n of Object.keys(S)){const v=lsLoad(n);if(v)S[n]=v.map(CLEAN[n])}
 S.rutina=S.rutina.map(i=>i.title==='Salida del grupo'?{...i,title:'Predicar'}:i);
 if(S.rutina.length)showEx=false;
-applyUI();route();renderAll();nBoot();
+applyUI();route();renderAll();nBoot();renderAsis();
 $('bannerGo').onclick=()=>openOnb(0);
 if(!(profile()&&profile().done))openOnb(0);
 setInterval(()=>{if(!editing&&!$('dlg').open)renderHoy()},60000);

@@ -1,5 +1,12 @@
 {
   "versiones": {
+    "1.3.0": [
+      "Predicación: pon qué haces cada día, de lunes a domingo, y se añade solo al calendario.",
+      "Con un toque: «Predicar por la mañana» o «por la tarde».",
+      "Rumbo ahora es tu asistente: te dice qué tienes, cuándo tienes libre y cuántas horas llevas, y apunta lo que le digas. Funciona sin internet.",
+      "Puedes ponerle otro nombre a tu asistente en Personalizar.",
+      "Hoy, Semana y Mi plan con menos cosas."
+    ],
     "1.2.0": [
       "El calendario de predicación está arriba, con las horas que llevas y las que te faltan.",
       "Al tocar un día ves lo que tienes en tu horario y tus huecos libres.",

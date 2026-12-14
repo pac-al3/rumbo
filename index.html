@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#4a5ad8">
+<link rel="icon" type="image/png" sizes="32x32" href="iconos/icono-32.png">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rumbo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Rumbo</title>
-<meta name="claude:search" content="Rumbo, entrenador personal de rutina y hábitos para un testigo de Jehová, de estilo sobrio con tarjetas blancas sobre fondo crema, acento azul y cabecera con degradado azul violeta. Al entrar hace un examen de partida tarjeta a tarjeta (sueño, comida, ejercicio, ánimo, familia, pareja, amigos, estudios semipresenciales, vida espiritual, precursorado, PPAM y PPOC), dibuja una rueda de la vida y crea un horario semanal con hábitos que empiezan pequeños. Programa de 12 semanas con 2 o 3 objetivos concretos por semana, consejo diario y cierre del día con tres cosas buenas. Secciones que se deslizan de lado: Hoy, Semana, Hábitos, Predicación y Mi plan, con pocas opciones a la vista y el resto en un menú de tres puntos. Sincroniza con Google Calendar. Parecido a una agenda o planificador de hábitos. Incluye un planificador de predicación con meta mensual y margen de seguridad (previsión de horas y cuántas salidas faltan), un calendario semanal por horas con navegación entre semanas, una calculadora de sueño según la edad, exportación a PDF e impresión, un calendario mensual de predicación, un panel Personalizar con cinco colores, modo oscuro, texto grande, secciones que se pueden ocultar y tono de Rumbo, una barra de añadir rápido en Hoy, hábitos sugeridos de un toque, lectura del cuadrante de PPOC/PPAM en PDF (sin IA) o foto (con IA) para añadir los días en que eres responsable, inicio de sesión con correo para tener lo mismo en todos los dispositivos (cifrado), y un chat en el que Rumbo añade y cambia actividades.">
+<meta name="claude:search" content="Rumbo, entrenador personal de rutina y hábitos para un testigo de Jehová, de estilo sobrio con tarjetas blancas sobre fondo crema, acento azul y cabecera con degradado azul violeta. Al entrar hace un examen de partida tarjeta a tarjeta (sueño, comida, ejercicio, ánimo, familia, pareja, amigos, estudios semipresenciales, vida espiritual, precursorado, PPAM y PPOC), dibuja una rueda de la vida y crea un horario semanal con hábitos que empiezan pequeños. Programa de 12 semanas con 2 o 3 objetivos concretos por semana, consejo diario y cierre del día con tres cosas buenas. Secciones que se deslizan de lado: Hoy, Semana, Hábitos, Predicación y Mi plan, con pocas opciones a la vista y el resto en un menú de tres puntos. Sincroniza con Google Calendar. Parecido a una agenda o planificador de hábitos. Incluye un planificador de predicación con meta mensual y margen de seguridad (previsión de horas y cuántas salidas faltan), un calendario semanal por horas con navegación entre semanas, una calculadora de sueño según la edad, exportación a PDF e impresión, un calendario mensual de predicación, un panel Personalizar con cinco colores, modo oscuro, texto grande, secciones que se pueden ocultar y tono de Rumbo, una barra de añadir rápido en Hoy, hábitos sugeridos de un toque, lectura del cuadrante de PPOC/PPAM en PDF (sin IA) o foto (con IA) para añadir los días en que eres responsable, inicio de sesión con correo para tener lo mismo en todos los dispositivos (cifrado), instalable como app en móvil y PC (funciona sin conexión), y un chat en el que Rumbo añade y cambia actividades.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -592,6 +600,12 @@ button.hpill:hover{background:rgba(255,255,255,.28)}.hpill svg{width:17px;height
 .nico.ok{background:color-mix(in srgb,var(--verde) 15%,var(--card));color:var(--verde)}.nico.go{background:var(--selec);color:var(--acc)}.nico.go svg{animation:sp 1.2s linear infinite}.nico.err{background:color-mix(in srgb,var(--rojo) 12%,var(--card));color:var(--rojo)}
 .onblogin{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:14px;border:1px solid var(--line2);background:var(--card);border-radius:16px;padding:12px 14px;cursor:pointer;color:var(--ink)}
 .onblogin:hover{border-color:var(--acc)}.onblogin svg{flex:none;width:24px;height:24px;color:var(--acc)}.onblogin span{display:flex;flex-direction:column}.onblogin small{color:var(--soft);font-size:14px}
+.instchip{display:none;align-items:center;gap:6px;border:0;background:var(--grad);color:#fff;border-radius:99px;min-height:36px;padding:4px 14px 4px 11px;font-weight:600;font-size:14px;cursor:pointer;box-shadow:0 4px 12px var(--glow);margin-left:8px}
+.instchip svg{width:17px;height:17px}.can-inst .instchip{display:inline-flex}
+.isteps{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}
+.isteps li{display:flex;gap:12px;align-items:flex-start}.isteps li>.n{font-style:normal;font-weight:700;flex:none;width:28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:14px}
+.urlbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--tint);border-radius:12px;padding:10px 12px;word-break:break-all}.urlbox b{flex:1}
+@media(max-width:860px){.instchip{margin-left:auto}.instchip+.hbtn{margin-left:6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -606,6 +620,7 @@ button.hpill:hover{background:rgba(255,255,255,.28)}.hpill svg{width:17px;height
   <a href="#predicacion" data-v="predicacion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>Predicación</a>
   <a href="#perfil" data-v="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Mi plan</a>
  </nav>
+ <button class="instchip" type="button" data-inst title="Instalar Rumbo como app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Instalar</span></button>
  <button class="hbtn acct" type="button" aria-label="Tu cuenta y tus dispositivos" title="Tu cuenta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><i class="ndot off" id="nubeDot"></i></button>
  <button class="hbtn" type="button" id="uiBtn" aria-label="Personalizar" title="Personalizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
 </header>
@@ -685,6 +700,7 @@ button.hpill:hover{background:rgba(255,255,255,.28)}.hpill svg{width:17px;height
    <section class="carta" id="focosCard"><div class="cab"><div><h2>Tus 3 focos ahora</h2></div></div><div id="focos"></div></section>
    <section class="carta" id="areasCard"><div class="cab"><div><h2>Todas las áreas</h2></div></div><div id="areas"></div></section>
    <section class="carta" id="cNube"></section>
+   <section class="carta" id="cInst"></section>
    <section class="carta" id="cSleep"></section>
    <section class="carta"><div class="cab"><div><h2>Google Calendar</h2></div></div><div id="calBox"></div><p class="meta" id="store" style="margin:12px 0 0"></p></section>
   </div>
@@ -823,6 +839,7 @@ const MENUS={
   {l:'Copiar el informe del mes',d:'Para enviárselo a tu superintendente de grupo',ic:'copy',f:copyReport}]),
  perfil:()=>sheetMenu('Rumbo',[
   {l:'Personalizar Rumbo',d:'Color, tamaño, secciones y tono',ic:'star',f:uiSheet},
+  !isStandalone()&&{l:'Instalar Rumbo',d:'Como una app en el móvil o en el ordenador',ic:'down',f:installSheet},
   {l:'Cómo funciona Rumbo',d:'Una guía de 4 pasos',ic:'eye',f:tour},
   {l:'Calcular mi sueño',d:'A qué hora dormir y levantarte',ic:'moon',f:sleepSheet},
   {l:'Cambiar mis respuestas',d:'Vuelve al examen sin perder nada',ic:'edit',f:()=>openOnb(1)},
@@ -1822,6 +1839,36 @@ function logoutSheet(){openDlg(sheetHead('Cerrar sesión')+`<p style="margin-top
 document.addEventListener('click',e=>{const b=e.target.closest('[data-login]');if(!b)return;loginSheet(b.dataset.login)});
 $('nubeDot').parentElement.onclick=()=>{if(nube){show('perfil');setTimeout(()=>$('cNube').scrollIntoView({behavior:'smooth',block:'center'}),350)}else loginSheet('entrar')};
 
+/* ================= INSTALAR como app (móvil y PC) ================= */
+const WEBURL='https://pac-al3.github.io/rumbo/';
+let instEv=null;
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const inClaude=()=>{try{return !!db||location.protocol==='blob:'||/claude/.test(location.hostname)||window.top!==window}catch(e){return true}};
+const UA=navigator.userAgent,isIOS=/iPad|iPhone|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),isAndroid=/Android/.test(UA),isMacSafari=/Macintosh/.test(UA)&&/Safari/.test(UA)&&!/Chrome|Chromium|Edg/.test(UA)&&!isIOS;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;renderInstall()});
+addEventListener('appinstalled',()=>{instEv=null;renderInstall();toast('¡Rumbo instalado! Ya lo tienes como una app más')});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!inClaude()){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+function renderInstall(){
+ const b=$('cInst');if(!b)return;const done=isStandalone();
+ document.body.classList.toggle('can-inst',!!instEv&&!done);
+ b.hidden=done;if(done)return;
+ b.innerHTML=`<div class="cab"><span class="nico go">${svgI('down')}</span><div><h2>Instala Rumbo</h2><p class="sub">Como una app más, en el móvil o en el ordenador</p></div></div>
+ <p style="margin:0 0 12px">Tendrás su icono en la pantalla de inicio o en el escritorio, se abre en su propia ventana y funciona aunque no tengas internet.</p>
+ <div class="row"><button class="btn main" type="button" data-inst>${svgI('down')}${instEv?'Instalar ahora':'Cómo instalarlo'}</button></div>`;
+}
+function installSheet(){
+ if(instEv){instEv.prompt();instEv.userChoice.then(r=>{if(r&&r.outcome==='accepted')toast('Instalando Rumbo…');instEv=null;renderInstall()}).catch(()=>{});return}
+ const step=(n,t)=>`<li><i class="n">${n}</i><span>${t}</span></li>`;let body;
+ if(inClaude())body=`<p style="margin-top:0">Dentro de claude.ai no se puede instalar. Abre Rumbo en su página web, entra con tu cuenta y desde allí lo instalas:</p><p class="urlbox"><b>${WEBURL}</b><button class="btn sm" type="button" id="iCopy">${svgI('copy')}Copiar</button></p><p class="meta">Pégala en el navegador del móvil (Safari en iPhone, Chrome en Android) o del ordenador (Chrome o Edge) y sigue los pasos que te salen.</p>`;
+ else if(isIOS)body=`<p style="margin-top:0">En iPhone y iPad se instala desde <b>Safari</b>:</p><ol class="isteps">${step(1,'Toca el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba), abajo o arriba de la pantalla.')}${step(2,'Baja y toca <b>«Añadir a pantalla de inicio»</b>.')}${step(3,'Toca <b>Añadir</b>. Rumbo aparece con su icono junto a tus apps.')}</ol><p class="meta">Si usas Chrome en el iPhone, el botón Compartir está arriba a la derecha.</p>`;
+ else if(isAndroid)body=`<p style="margin-top:0">En Android, con <b>Chrome</b>:</p><ol class="isteps">${step(1,'Toca el menú <b>⋮</b>, arriba a la derecha.')}${step(2,'Toca <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>.')}${step(3,'Confirma con <b>Instalar</b>. Rumbo aparece con su icono junto a tus apps.')}</ol>`;
+ else if(isMacSafari)body=`<p style="margin-top:0">En el Mac, con <b>Safari</b>:</p><ol class="isteps">${step(1,'Abre el menú <b>Archivo</b>.')}${step(2,'Elige <b>«Añadir al Dock»</b>.')}${step(3,'Rumbo queda en el Dock y se abre en su propia ventana.')}</ol>`;
+ else body=`<p style="margin-top:0">En el ordenador, con <b>Chrome</b> o <b>Edge</b>:</p><ol class="isteps">${step(1,'Mira a la derecha de la barra de direcciones: hay un icono de <b>instalar</b> (una pantalla con una flecha).')}${step(2,'Púlsalo y elige <b>Instalar</b>.')}${step(3,'Rumbo se abre en su propia ventana y lo tienes en el escritorio y en el menú de inicio.')}</ol><p class="meta">Si no ves el icono: menú <b>⋮</b> › <b>Enviar, guardar y compartir</b> › <b>Instalar página como aplicación</b> (en Edge: <b>Aplicaciones › Instalar este sitio como una aplicación</b>). En Firefox no se puede instalar: usa Chrome o Edge.</p>`;
+ openDlg(sheetHead('Instalar Rumbo')+body+`<div class="row sh-f"><span class="sp"></span><button class="btn main" type="button" data-close>Entendido</button></div>`);
+ const c=$('iCopy');if(c)c.onclick=()=>copyText(WEBURL,'Dirección copiada');
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-inst]'))installSheet()});
+
 /* ================= SUEÑO ================= */
 function sleepRange(age){age=+age||0;return age&&age<14?'9–11 h':age&&age<18?'8–10 h':age>=65?'7–8 h':'7–9 h'}
 function sleepSheet(){
@@ -2095,7 +2142,7 @@ function renderMood(){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('#moodBox [data-m]');if(!b)return;const d=moodDoc(),t=ymd(new Date()),v=+b.dataset.m;put('meta',{...d,log:{...d.log,[t]:{v}}},v>=4?'¡Me alegro! Ánimo anotado':'Ánimo anotado')});
 function renderCoach(){
- const p=profile();document.body.classList.toggle('noexam',!p||!p.done);renderNube();
+ const p=profile();document.body.classList.toggle('noexam',!p||!p.done);renderNube();renderInstall();
  $('coachTitle').textContent=p&&p.name?'Tu plan, '+p.name:'Tu plan';renderProgram();
  {const q={...DEF,...(p||{})},slp=rutina().find(isSleep);$('cSleep').innerHTML=`<div class="cab"><div><h2>Tu sueño</h2><p class="sub">Necesitas ${sleepRange(q.age)}${+q.age?' con '+q.age+' años':''}</p></div></div>${slp?`<div class="slbig"><div><span>${svgI('moon')}A dormir</span><b>${esc(slp.start)}</b></div><div><span>${svgI('sun')}En pie</span><b>${esc(slp.end)}</b><small>${fmtDur(dur(slp))} de sueño</small></div></div>`:''}<button class="btn wide" type="button" data-sleep style="margin-top:12px">Calcular y cambiar</button>`}
  if(!p||!p.done){$('focos').innerHTML='<p>Todavía no has hecho el examen. </p><button class="btn main" type="button" id="coachGo">Hacer el examen</button>';$('coachGo').onclick=()=>openOnb(0);$('areas').innerHTML='';$('wheel').innerHTML='';}

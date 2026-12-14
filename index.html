@@ -662,6 +662,10 @@ dialog .in .f+.f,dialog .in .f+.g2,dialog .in .g2+.f{margin-top:4px}
 .dset{padding:2px 0 10px}.dset .chips .chip{min-height:34px;padding:5px 11px;font-size:13.5px}.dset .g2{margin-top:8px}
 .dset select{min-height:44px}
 @media(max-width:560px){.drow{grid-template-columns:2.6em minmax(0,1fr);}.drow>small{display:none}.ttile small{font-size:12px}}
+.updbar{position:fixed;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top,0px));z-index:60;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 8px 8px 10px;box-shadow:0 12px 32px rgba(20,20,60,.18);width:min(520px,calc(100% - 24px))}
+.updbar[hidden]{display:none}.updbar>span:nth-child(2){flex:1;display:flex;flex-direction:column;line-height:1.25}.updbar small{color:var(--soft);font-size:13px}.updbar .nico{width:36px;height:36px}
+.updbar .nico::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 10l5 5 5-5M5 20h14'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 10l5 5 5-5M5 20h14'/%3E%3C/svg%3E") center/contain no-repeat}
+.nver{text-align:center}.nver .nico{margin:0 auto 8px;width:52px;height:52px}.nver h2{margin:0}.nver p{margin:6px 0 0}.nver ul{text-align:left;margin:14px 0 0;padding-left:20px;display:grid;gap:6px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -783,6 +787,7 @@ dialog .in .f+.f,dialog .in .f+.g2,dialog .in .g2+.f{margin-top:4px}
 </div>
 
 <dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
+<div class="updbar" id="updBar" hidden role="status"><span class="nico go"></span><span><b>Hay una versión nueva</b><small>Se instala en un momento y no se pierde nada.</small></span><button class="btn main sm" type="button">Actualizar</button></div>
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="undo" type="button">Deshacer</button></div>
 
 <script>
@@ -899,6 +904,7 @@ const MENUS={
   {l:'Personalizar Rumbo',d:'Color, tamaño, secciones y tono',ic:'star',f:uiSheet},
   !isStandalone()&&{l:'Instalar Rumbo',d:'Como una app en el móvil o en el ordenador',ic:'down',f:installSheet},
   {l:'Cómo funciona Rumbo',d:'Una guía de 4 pasos',ic:'eye',f:tour},
+  {l:swWait?'Actualizar Rumbo':'Buscar actualizaciones',d:swWait?'Hay una versión nueva':'Tienes la versión '+VERSION,ic:'down',f:()=>swWait?doUpdate():buscarVersion()},
   {l:'Calcular mi sueño',d:'A qué hora dormir y levantarte',ic:'moon',f:sleepSheet},
   {l:'Cambiar mis respuestas',d:'Vuelve al examen sin perder nada',ic:'edit',f:()=>openOnb(1)},
   {l:'Repetir el examen',d:'Desde el principio',ic:'redo',f:()=>openOnb(0)},
@@ -1985,7 +1991,43 @@ const inClaude=()=>{try{return !!db||location.protocol==='blob:'||/claude/.test(
 const UA=navigator.userAgent,isIOS=/iPad|iPhone|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),isAndroid=/Android/.test(UA),isMacSafari=/Macintosh/.test(UA)&&/Safari/.test(UA)&&!/Chrome|Chromium|Edg/.test(UA)&&!isIOS;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;renderInstall()});
 addEventListener('appinstalled',()=>{instEv=null;renderInstall();toast('¡Rumbo instalado! Ya lo tienes como una app más')});
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!inClaude()){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+/* ---- versiones y actualizaciones (igual que Atril): sale «Actualizar» cuando hay una versión nueva ---- */
+const VERSION='1.1.0';
+let swReg=null,swWait=null,updAvisado=false;
+const vnum=v=>String(v).split('.').map(Number).reduce((a,n)=>a*1000+(n||0),0);
+async function novedades(){try{const r=await fetch('novedades.json?t='+Date.now(),{cache:'no-store'});return r.ok?await r.json():null}catch(e){return null}}
+function doUpdate(){if(!swWait){location.reload();return}try{lsSave('rutina');lsSave('habitos');lsSave('predi');lsSave('meta')}catch(e){}$('updBar').hidden=true;toast('Actualizando Rumbo…');swWait.postMessage('actualizar')}
+function showUpdBar(){const b=$('updBar');if(b)b.hidden=!swWait}
+async function avisarVersion(){
+ showUpdBar();if(updAvisado||!swWait||document.querySelector('#dlg[open]'))return;updAvisado=true;
+ const nov=await novedades(),vs=nov?Object.entries(nov.versiones||{}).filter(([v])=>vnum(v)>vnum(VERSION)).sort((a,b)=>vnum(b[0])-vnum(a[0])):[];
+ const ult=vs.length?vs[0][0]:'',pts=vs.flatMap(([,l])=>l).slice(0,8);
+ openDlg(sheetHead('Novedades')+`<div class="nver"><span class="nico go">${svgI('star')}</span><h2>${ult?'Rumbo '+esc(ult)+' ya está aquí':'Hay una versión nueva de Rumbo'}</h2><p class="meta">Se instala en un momento y no se pierde nada.</p>
+ ${pts.length?`<ul>${pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>
+ <div class="row sh-f"><button class="btn" type="button" data-close>Luego</button><span class="sp"></span><button class="btn main big2" type="button" id="updGo">${svgI('down')}Actualizar ahora</button></div>`);
+ $('updGo').onclick=()=>{closeDlg();doUpdate()};
+}
+async function buscarVersion(){
+ if(!swReg){toast(inClaude()?'Aquí en Claude, Rumbo siempre está al día (versión '+VERSION+')':'Tienes la versión '+VERSION);return}
+ toast('Buscando una versión nueva…');try{await swReg.update()}catch(e){}
+ setTimeout(()=>{if(swReg.waiting&&navigator.serviceWorker.controller){swWait=swReg.waiting;updAvisado=false;avisarVersion()}else if(!swReg.installing)toast('Ya tienes la última versión ('+VERSION+')')},1500);
+}
+async function registrarSW(){
+ if(!('serviceWorker' in navigator)||!(location.protocol==='https:'||location.hostname==='localhost')||inClaude())return;
+ try{
+  const reg=swReg=await navigator.serviceWorker.register('sw.js');
+  const vigilar=w=>{if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){swWait=w;avisarVersion()}})};
+  if(reg.waiting&&navigator.serviceWorker.controller){swWait=reg.waiting;setTimeout(avisarVersion,800)}
+  reg.addEventListener('updatefound',()=>vigilar(reg.installing));
+  let recargando=false;const habia=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(recargando||!habia)return;recargando=true;try{sessionStorage.setItem(LS+'actualizada','1')}catch(e){}location.reload()});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})});
+  setInterval(()=>reg.update().catch(()=>{}),30*60*1000);
+ }catch(e){}
+}
+registrarSW();
+try{if(sessionStorage.getItem(LS+'actualizada')){sessionStorage.removeItem(LS+'actualizada');setTimeout(()=>toast('Rumbo actualizado a la versión '+VERSION),700)}}catch(e){}
+document.addEventListener('click',e=>{if(e.target.closest('#updBar button'))doUpdate()});
 function renderInstall(){
  const b=$('cInst'),done=isStandalone();
  document.body.classList.toggle('can-inst',!!instEv&&!done);if(!b)return;

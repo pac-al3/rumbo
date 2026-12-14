@@ -29,3 +29,9 @@ Inicias sesión con tu correo y contraseña (**Mi plan › Tus dispositivos**, e
 **Preparar la nube (una sola vez):** en el proyecto de Rumbo en Supabase › SQL Editor, pega el contenido de `nube/rumbo.sql` y pulsa Run. Crea la tabla `rumbo_datos`, donde cada persona solo puede ver su propia fila.
 
 `vendor/supabase.mjs` es la librería de Supabase.
+
+## Actualizaciones
+
+Igual que Atril: cuando se publica una versión nueva, Rumbo avisa arriba con **«Actualizar»** (y enseña las novedades). Al pulsarlo se instala en un momento sin perder nada. También está en Mi plan → ⋯ → «Buscar actualizaciones».
+
+Para publicar una versión: sube `VERSION` en `index.html` y en `sw.js` (el mismo número) y añade lo nuevo en `novedades.json`.

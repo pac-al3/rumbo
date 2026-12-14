@@ -1695,7 +1695,7 @@ function fixedHtml(){
 
 /* ================= EN LA NUBE: cuenta y sincronización entre dispositivos (Supabase, cifrado en el dispositivo) ================= */
 /* Proyecto de Supabase propio de Rumbo: pon aquí su Project URL y su clave pública (publishable). Vacío = sin nube. */
-const NUBE_URL='',NUBE_CLAVE='',NTAB='rumbo_datos';
+const NUBE_URL='https://lliywslgvyesdovsozdv.supabase.co',NUBE_CLAVE='sb_publishable_vrrVx-Zc2KnP-bDtxYg3cA_DsPD8So_',NTAB='rumbo_datos';
 const NK=LS+'nube',NBASE=LS+'nube.base';
 let nube=(()=>{try{return JSON.parse(localStorage.getItem(NK)||'null')}catch(e){return null}})(),sbc=null,nKey=null,nState=nube?'conectando':'apagado',nErr='',nTimer=null,nBusy=false,nAgain=false;
 const saveN=()=>{try{nube?localStorage.setItem(NK,JSON.stringify(nube)):localStorage.removeItem(NK)}catch(e){}};

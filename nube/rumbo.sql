@@ -1,5 +1,5 @@
 -- Rumbo · datos de cada persona para tener lo mismo en todos sus dispositivos
--- Se pega UNA vez en Supabase › SQL Editor › Run (el mismo proyecto que Atril).
+-- Se pega UNA vez en Supabase › SQL Editor › Run, en el proyecto propio de Rumbo.
 -- Los datos van CIFRADOS desde el dispositivo con la contraseña de cada uno: aquí solo se guarda texto ilegible.
 -- Cada persona solo puede ver y cambiar su propia fila (Row Level Security).
 

@@ -20,12 +20,12 @@ Es una sola página: `index.html`. Ábrela en el navegador o publícala con GitH
 
 ## Cuenta y varios dispositivos
 
-Igual que Atril: inicias sesión con tu correo y contraseña (**Mi plan › Tus dispositivos**, el icono de la persona arriba, o al empezar en un dispositivo nuevo) y tienes lo mismo en todos tus dispositivos.
+Inicias sesión con tu correo y contraseña (**Mi plan › Tus dispositivos**, el icono de la persona arriba, o al empezar en un dispositivo nuevo) y tienes lo mismo en todos tus dispositivos.
 
-- Usa el mismo proyecto de Supabase que Atril. Si ya tienes cuenta de Atril, sirve el mismo correo y contraseña.
+- Usa un **proyecto de Supabase propio de Rumbo**, separado de Atril. Su dirección y su clave pública van en `NUBE_URL` y `NUBE_CLAVE`, dentro de `index.html`.
 - Los datos se **cifran en el dispositivo con tu contraseña** antes de subir: en el servidor solo hay texto ilegible. Si olvidas la contraseña, lo de la nube no se puede recuperar (lo de tus dispositivos sigue ahí).
 - Si cambias algo en dos dispositivos a la vez, se juntan los cambios de los dos.
 
-**Preparar la nube (una sola vez):** en Supabase › SQL Editor, pega el contenido de `nube/rumbo.sql` y pulsa Run. Crea la tabla `rumbo_datos`, donde cada persona solo puede ver su propia fila.
+**Preparar la nube (una sola vez):** en el proyecto de Rumbo en Supabase › SQL Editor, pega el contenido de `nube/rumbo.sql` y pulsa Run. Crea la tabla `rumbo_datos`, donde cada persona solo puede ver su propia fila.
 
-`vendor/supabase.mjs` es la librería de Supabase (la misma que usa Atril).
+`vendor/supabase.mjs` es la librería de Supabase.

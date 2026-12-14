@@ -1694,7 +1694,8 @@ function fixedHtml(){
 }
 
 /* ================= EN LA NUBE: cuenta y sincronización entre dispositivos (Supabase, cifrado en el dispositivo) ================= */
-const NUBE_URL='https://lgzifyeeexnqrwlcrjzz.supabase.co',NUBE_CLAVE='sb_publishable_lRrlMHzr6NNlTxTvg7BfVw_71Yu17jW',NTAB='rumbo_datos';
+/* Proyecto de Supabase propio de Rumbo: pon aquí su Project URL y su clave pública (publishable). Vacío = sin nube. */
+const NUBE_URL='',NUBE_CLAVE='',NTAB='rumbo_datos';
 const NK=LS+'nube',NBASE=LS+'nube.base';
 let nube=(()=>{try{return JSON.parse(localStorage.getItem(NK)||'null')}catch(e){return null}})(),sbc=null,nKey=null,nState=nube?'conectando':'apagado',nErr='',nTimer=null,nBusy=false,nAgain=false;
 const saveN=()=>{try{nube?localStorage.setItem(NK,JSON.stringify(nube)):localStorage.removeItem(NK)}catch(e){}};
@@ -1702,7 +1703,7 @@ const nb64=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCod
 const nunb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const nEncT=new TextEncoder(),nDecT=new TextDecoder();
 async function sbClient(){
- if(sbc)return sbc;let mod;
+ if(sbc)return sbc;if(!NUBE_URL||!NUBE_CLAVE)throw new Error('sin-config');let mod;
  try{mod=await import(new URL('vendor/supabase.mjs',location.href).href)}catch(e){mod=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm')}
  sbc=mod.createClient(NUBE_URL,NUBE_CLAVE,{auth:{persistSession:true,storageKey:LS+'nube.sesion',autoRefreshToken:true}});return sbc;
 }
@@ -1732,6 +1733,7 @@ async function nApply(m){
  }finally{nApplying=false}
 }
 const nErrText=e=>{const m=String(e&&(e.message||e.code)||e||'');
+ if(/sin-config/.test(m))return'La cuenta de Rumbo aún no está activada. Muy pronto podrás iniciar sesión.';
  if(/invalid login|invalid_credentials|Invalid login/i.test(m))return'El correo o la contraseña no son correctos.';
  if(/rumbo_datos|42P01|PGRST20[0-9]|schema cache|does not exist/i.test(m))return'La nube de Rumbo aún no está preparada (falta el paso del SQL en Supabase).';
  if(/rate|too many/i.test(m))return'Demasiados intentos. Espera un minuto.';
@@ -1802,7 +1804,7 @@ function renderNube(){
 }
 function loginSheet(modo){
  let crear=modo==='crear';
- const draw=()=>{openDlg(sheetHead(crear?'Crear tu cuenta':'Iniciar sesión')+`<p class="meta" style="margin-top:0">${crear?'Con una cuenta tienes lo mismo en el móvil, la tableta y el ordenador.':'Entra con tu cuenta y verás aquí todo lo que tienes en tus otros dispositivos.'} Si ya tienes cuenta de Atril, puedes usar el mismo correo y contraseña.</p>
+ const draw=()=>{openDlg(sheetHead(crear?'Crear tu cuenta':'Iniciar sesión')+`<p class="meta" style="margin-top:0">${crear?'Con una cuenta tienes lo mismo en el móvil, la tableta y el ordenador.':'Entra con tu cuenta y verás aquí todo lo que tienes en tus otros dispositivos.'}</p>
   <form id="lgF" autocomplete="on"><label class="f">Correo<input type="email" id="lgE" autocomplete="email" inputmode="email" value="${esc(nube&&nube.correo||'')}" required></label>
   <label class="f" style="margin-top:10px">Contraseña<input type="password" id="lgP" autocomplete="${crear?'new-password':'current-password'}" minlength="8" required></label>
   ${crear?'<p class="meta" style="margin:8px 0 0">Al menos 8 caracteres. Apúntala bien: tus datos se cifran con ella y si la olvidas no se pueden recuperar los de la nube (los de tus dispositivos siguen ahí).</p>':''}

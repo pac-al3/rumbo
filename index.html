@@ -666,6 +666,19 @@ dialog .in .f+.f,dialog .in .f+.g2,dialog .in .g2+.f{margin-top:4px}
 .updbar[hidden]{display:none}.updbar>span:nth-child(2){flex:1;display:flex;flex-direction:column;line-height:1.25}.updbar small{color:var(--soft);font-size:13px}.updbar .nico{width:36px;height:36px}
 .updbar .nico::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 10l5 5 5-5M5 20h14'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 10l5 5 5-5M5 20h14'/%3E%3C/svg%3E") center/contain no-repeat}
 .nver{text-align:center}.nver .nico{margin:0 auto 8px;width:52px;height:52px}.nver h2{margin:0}.nver p{margin:6px 0 0}.nver ul{text-align:left;margin:14px 0 0;padding-left:20px;display:grid;gap:6px}
+
+/* ---- Predicación: calendario arriba con las horas ---- */
+.pc-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:start;margin-bottom:14px}
+.pc-top .pc-nav{grid-column:1/-1;margin:0 0 4px}
+.pc-big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.pc-big b{font-size:36px;line-height:1;color:var(--acc);font-weight:700;letter-spacing:-.02em}.pc-big span{color:var(--soft);font-size:15px}
+.pc-hrs .fbar{margin:12px 0 20px}
+.pc-msg{margin:6px 0 0;font-size:15px}
+.pc-acts{display:flex;flex-direction:column;gap:8px;align-self:center}.pc-acts .btn{justify-content:center}.pc-acts svg{width:18px;height:18px}
+@media(min-width:761px){.pc-d i{white-space:normal}.pc-d{min-height:96px}}
+@media(max-width:760px){.pc-top{grid-template-columns:minmax(0,1fr)}.pc-acts{flex-direction:row}.pc-acts .btn{flex:1}.pc-big b{font-size:30px}}
+.busy{display:flex;flex-direction:column;gap:4px}.busy span{font-size:14px;border-left:3px solid var(--c);padding:3px 8px;background:color-mix(in srgb,var(--c) 9%,var(--card));border-radius:6px}.busy b{font-variant-numeric:tabular-nums;font-weight:600;margin-right:4px}
+.chip.free{border-color:color-mix(in srgb,var(--verde) 45%,var(--line2));color:var(--verde);font-weight:600}
+.clash{display:block;margin-top:6px;color:var(--rojo);font-size:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -731,18 +744,11 @@ dialog .in .f+.f,dialog .in .f+.g2,dialog .in .g2+.f{margin-top:4px}
 <!-- PREDICACION -->
 <section class="page" id="v-predicacion" aria-label="Predicación"><div class="pagina">
  <div class="phead"><span class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span><div><h1>Predicación</h1><p class="sub" id="pYear"></p></div><button class="more" type="button" data-menu="predicacion" aria-label="Más opciones de predicación"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>
+ <section class="carta" id="pCal" style="margin-bottom:16px"></section>
  <div class="rejilla">
-  <section class="carta pcard">
-   <div class="mnav"><b id="pMonth">Mes</b></div>
-   <div class="big" id="pBig">0 <small>h</small></div>
-   <div class="pmeter"><i id="pBar" style="width:0"></i><s id="pPace" style="left:0" title="Donde deberías ir hoy"></s></div>
-   <p id="pTxt" style="font-size:15px"></p>
-   <button class="btn main wide" id="pAdd" type="button">Registrar tiempo</button>
-  </section>
   <section class="carta" id="pPlan"></section>
+  <section class="carta"><div class="cab"><div><h2>Registros del mes</h2></div></div><ul class="elist" id="pTable"></ul></section>
  </div>
- <section class="carta" id="pCal" style="margin:16px 0"></section>
- <section class="carta"><div class="cab"><div><h2>Registros del mes</h2></div></div><ul class="elist" id="pTable"></ul></section>
 </div></section>
 
 <!-- ENTRENADOR -->
@@ -1127,11 +1133,11 @@ function prediAdvice(min,goal){
 }
 function renderPredi(){
  const d=pCur,pm=prediMonth(d),goal=prediGoal(),now=new Date(),isCur=mkey(d)===mkey(now),dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
- $('pMonth').textContent=MONTHS[d.getMonth()].replace(/^./,c=>c.toUpperCase())+' '+d.getFullYear();
- $('pBig').innerHTML=`${fmtH(pm.min)} <small>h${goal?' de '+goal:''}</small>`;
- $('pBar').style.width=goal?Math.min(100,pm.min/60/goal*100)+'%':'0';
- const pace=isCur?now.getDate()/dim:(d<now?1:0);$('pPace').style.left=goal?Math.min(99.5,pace*100)+'%':'-9px';
- $('pTxt').textContent=goal?(isCur?prediAdvice(pm.min,goal)+(pm.min/60>=goal*pace?' Vas al día.':' La raya marca dónde deberías ir hoy.'):(pm.min/60>=goal?'Meta cumplida este mes.':`Faltaron ${fmtH(goal*60-pm.min)} h para la meta.`)):'Pon tu meta en el examen para ver tu progreso.';
+
+
+
+
+
 
 
 
@@ -1143,7 +1149,7 @@ function renderPredi(){
 }
 
 
-$('pAdd').onclick=()=>prediSheet();
+
 function prediSheet(d0){
  let h=1,m=30;
  openDlg(sheetHead('Registrar tiempo')+`<label class="f">Fecha<input type="date" id="pDate" value="${typeof d0==='string'?d0:ymd(new Date())}"></label>
@@ -1432,7 +1438,9 @@ addEventListener('resize',()=>{clearTimeout(renderGrid._t);renderGrid._t=setTime
 document.addEventListener('click',e=>{if(e.target.closest('[data-sleep]'))sleepSheet()});
 
 /* ================= PREDICACIÓN: planificar ================= */
-const outings=()=>rutina().filter(i=>i.cat==='predicacion');
+const PRE_RE=/predica|ppam|ppoc|revisita|carrito|curso b[ií]blico|servicio del campo/i;
+const isOuting=i=>i.cat==='predicacion'||PRE_RE.test(i.title||'');
+const outings=()=>rutina().filter(isOuting);
 const margenOf=p=>p&&p.margen!==undefined&&p.margen!==''?+p.margen:(p&&+p.goal?Math.round(+p.goal*.1):0);
 function forecast(){
  const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),pm=prediMonth(now),dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),today=ymd(now),loggedToday=pm.entries.some(e=>e.date===today);
@@ -1450,9 +1458,8 @@ function renderPlanPredi(){
   :(fx.length?`Unas <b>${fmtH(f.week)} h</b> de predicación a la semana`:'Añade los días que sales a predicar');
  const row=o=>{const dt=o.date&&parseYmd(o.date);return `<button type="button" class="sal" data-o="${esc(o.id)}"><span class="sd">${dt?`${dt.getDate()}<small>${MONTHS[dt.getMonth()].slice(0,3)}</small>`:o.days.map(d=>DAYS[d].slice(0,3)).join('<br>')}</span><span class="sx"><b>${esc(o.start)} – ${esc(o.end)}</b><small>${esc(SHORT(o.title))} · ${dt?'solo ese día':wkLabel(o)}</small></span>${svgI('edit')}</button>`};
  const list=[...fx,...once.slice(0,6)];
- $('pPlan').innerHTML=`<div class="cab"><div><h2>Tus salidas</h2><p class="sub">${msg}</p></div></div>
- <div class="sals">${list.length?list.map(row).join(''):'<p class="meta" style="margin:0">Aún no tienes salidas. Pulsa el botón y elige el día y la hora.</p>'}</div>
- <button class="btn main wide big2" type="button" id="oAdd">${svgI('plus')}Añadir salida</button>`;
+ $('pPlan').innerHTML=`<div class="cab"><div><h2>Tus salidas fijas</h2><p class="sub">${fx.length?`Unas <b>${fmtH(f.week)} h</b> a la semana. Toca una para cambiarla.`:'Las que se repiten cada semana'}</p></div></div>
+ <div class="sals">${list.length?list.map(row).join(''):'<p class="meta" style="margin:0">Aún no tienes salidas. Toca un día del calendario o «Añadir salida».</p>'}</div>`;
 }
 document.addEventListener('click',e=>{
  if(!e.target.closest('#pPlan'))return;
@@ -1490,22 +1497,36 @@ function monthPlan(d){
  return{days,plan,logged:pm.min,total:pm.min+plan,first:(new Date(y,m,1).getDay()+6)%7,today};
 }
 function renderPCal(){
- const d=pCur,mp=monthPlan(d),goal=prediGoal(),tg=goal?goal+margenOf(profile()):0,sel=pcSel;
+ const d=pCur,mp=monthPlan(d),goal=prediGoal(),tg=goal?goal+margenOf(profile()):0,sel=pcSel,now=new Date(),isCur=mkey(d)===mkey(now),past=d<new Date(now.getFullYear(),now.getMonth(),1);
  const ttl=MONTHS[d.getMonth()].replace(/^./,c=>c.toUpperCase())+' '+d.getFullYear();
  let cells='';for(let k=0;k<mp.first;k++)cells+='<span class="pc-e"></span>';
- for(const x of mp.days){const past=x.date<mp.today;
-  cells+=`<button type="button" class="pc-d${x.date===mp.today?' today':''}${past?' past':''}${sel&&sel.has(x.date)?' sel':''}" data-pd="${x.date}" aria-label="${x.day}: ${x.os.length?x.os.map(o=>o.title+' '+o.start).join(', '):'sin salidas'}${x.lg?', registrado '+fmtH(x.lg)+' h':''}"><b>${x.day}</b>${x.os.map(o=>`<i class="${o.date?'once':''}"><span>${esc(SHORT(o.title))} </span>${fmtH(dur(o))}h</i>`).join('')}${x.lg?`<u>✓ ${fmtH(x.lg)}h</u>`:''}</button>`}
- const left=tg?tg*60-mp.total:0;
- $('pCal').innerHTML=`<div class="cab"><div><h2>Calendario</h2><p class="sub">${sel?'Toca los días que quieras y pulsa «Añadir salida».':'Toca un día para añadir o cambiar una salida.'}</p></div></div>
- <div class="pc-nav"><button class="ib" type="button" data-pm="-1" aria-label="Mes anterior">‹</button><b>${ttl}</b><button class="ib" type="button" data-pm="1" aria-label="Mes siguiente">›</button></div>
-
+ for(const x of mp.days){const ps=x.date<mp.today;
+  cells+=`<button type="button" class="pc-d${x.date===mp.today?' today':''}${ps?' past':''}${sel&&sel.has(x.date)?' sel':''}" data-pd="${x.date}" aria-label="${x.day}: ${x.os.length?x.os.map(o=>o.title+' '+o.start).join(', '):'sin salidas'}${x.lg?', registrado '+fmtH(x.lg)+' h':''}"><b>${x.day}</b>${x.os.map(o=>`<i class="${o.date?'once':''}">${esc(o.start)}<span> ${esc(SHORT(o.title))} · ${fmtH(dur(o))}h</span></i>`).join('')}${x.lg?`<u>✓ ${fmtH(x.lg)}h</u>`:''}</button>`}
+ const left=tg*60-mp.total,mx=Math.max(tg*60,mp.total,60),pc=m=>Math.min(100,m/mx*100);
+ const wl=Math.max(1,(new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-now.getDate()+1)/7);
+ let msg;
+ if(past)msg=goal?(mp.logged>=goal*60?`<b class="ok">¡Meta cumplida!</b> Hiciste ${fmtH(mp.logged)} h.`:`Hiciste ${fmtH(mp.logged)} h; faltaron ${fmtH(goal*60-mp.logged)} h para ${goal} h.`):`Hiciste ${fmtH(mp.logged)} h.`;
+ else if(!goal)msg=`Con tus salidas harás unas <b>${fmtH(mp.total)} h</b> este mes. <button class="lnk" type="button" id="pcGoal">Ponte una meta</button>`;
+ else{const falta=Math.max(0,tg*60-mp.logged);
+  msg=falta<=0?`<b class="ok">¡Ya has llegado a tus ${tg} h!</b>`:`Te faltan <b>${fmtH(falta)} h</b> para llegar a <b>${tg} h</b>${tg!==goal?` (${goal} h + ${tg-goal} de margen)`:''}. `;
+  if(falta>0)msg+=left<=0?`<b class="ok">Con lo que tienes planificado llegas</b> (${fmtH(mp.total)} h).`:(()=>{const n=Math.ceil(left/(isCur?wl:4.3)/120);return `Con lo planificado llegarías a ${fmtH(mp.total)} h: <b class="warn">añade ${n} ${n===1?'salida':'salidas'} de 2 h a la semana</b>.`})()}
+ $('pCal').innerHTML=`<div class="pc-top">
+  <div class="pc-nav"><button class="ib" type="button" data-pm="-1" aria-label="Mes anterior">‹</button><b>${ttl}</b><button class="ib" type="button" data-pm="1" aria-label="Mes siguiente">›</button></div>
+  <div class="pc-hrs"><div class="pc-big"><b>${fmtH(mp.logged)} h</b><span>${goal?'de '+goal+' h':'hechas'}${!past&&mp.plan?` · ${fmtH(mp.plan)} h planificadas`:''}</span></div>
+   ${goal?`<div class="fbar"><i class="lg" style="width:${pc(mp.logged)}%"></i>${past?'':`<i class="pl" style="width:${pc(mp.plan)}%"></i>`}<s style="left:${pc(goal*60)}%" data-t="${goal} h"></s>${tg!==goal?`<s class="tg" style="left:${pc(tg*60)}%" data-t="${tg} h"></s>`:''}</div>`:''}
+   <p class="pc-msg">${msg}</p></div>
+  <div class="pc-acts"><button class="btn main" type="button" id="pcAdd">${svgI('plus')}Añadir salida</button><button class="btn" type="button" id="pcLog">${svgI('check')}Registrar tiempo</button></div>
+ </div>
+ <p class="meta" style="margin:0 0 8px">${sel?'Toca los días que quieras y pulsa «Añadir salida».':'Toca un día para añadir una salida o cambiarla.'}</p>
  <div class="pc-grid">${DAYS.map(x=>`<small>${x.slice(0,2)}</small>`).join('')}${cells}</div>
- <div class="pc-foot"${sel?'':' hidden'}>${sel?`<span class="meta"><b>${sel.size}</b> ${sel.size===1?'día elegido':'días elegidos'}</span><span class="sp"></span><button class="btn" type="button" id="pcCancel">Cancelar</button><button class="btn main" type="button" id="pcGo" ${sel.size?'':'disabled'}>Añadir salida</button>`
-  :''}</div>`;
+ <div class="pc-foot"${sel?'':' hidden'}>${sel?`<span class="meta"><b>${sel.size}</b> ${sel.size===1?'día elegido':'días elegidos'}</span><span class="sp"></span><button class="btn" type="button" id="pcCancel">Cancelar</button><button class="btn main" type="button" id="pcGo" ${sel.size?'':'disabled'}>Añadir salida</button>`:''}</div>`;
 }
 $('pCal').onclick=e=>{
  const nv=e.target.closest('[data-pm]');if(nv){pCur=new Date(pCur.getFullYear(),pCur.getMonth()+ +nv.dataset.pm,1);renderPredi();return}
  if(e.target.closest('#pcMulti')){pcSel=new Set();renderPCal();return}
+ if(e.target.closest('#pcAdd')){outingSheet(null);return}
+ if(e.target.closest('#pcLog')){prediSheet();return}
+ if(e.target.closest('#pcGoal')){goalSheet();return}
  if(e.target.closest('#pcImg')){importSheet(null);return}
  if(e.target.closest('#pcCancel')){pcSel=null;renderPCal();return}
  if(e.target.closest('#pcGo')){const ds=[...pcSel].sort();if(ds.length)pDaySheet(ds);return}
@@ -1526,6 +1547,22 @@ function wireTime(cb){
 const typeBlock=t=>`<div class="f">Tipo<div class="chips tsm" id="tY">${[...new Set([...TIPOS,t])].map(x=>`<button type="button" class="chip" data-t="${esc(x)}" aria-pressed="${x===t}">${esc(SHORT(x))}</button>`).join('')}</div></div>`;
 function wireType(set){$('tY').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;set(b.dataset.t);for(const x of $('tY').children)x.setAttribute('aria-pressed',x===b)}}
 const spanM=()=>((toM($('tE').value)-toM($('tS').value))%1440+1440)%1440;
+
+/* ---- Predicación conoce tu horario: lo que tienes cada día, huecos libres y choques ---- */
+function wakeBed(){const c=diaDoc(),sl=rutina().find(isSleep);return{wg:c?c.wg:sl?sl.end:'08:00',sl:c?c.sl:sl?sl.start:'22:30'}}
+const onDay=date=>rutina().filter(i=>onDate(i,date)&&!isSleep(i)).sort((a,b)=>toM(a.start)-toM(b.start));
+function freeOn(date,min=60){const{wg,sl}=wakeBed(),w=toM(wg),L=((toM(sl)-w)%1440+1440)%1440||1440,rel=m=>((m-w)%1440+1440)%1440,iv=[];
+ for(const i of onDay(date)){const a=rel(toM(i.start)),e=a+dur(i);if(a<L)iv.push([a,Math.min(L,e)]);if(e>1440)iv.push([0,Math.min(L,e-1440)])}
+ iv.sort((x,y)=>x[0]-y[0]);const g=[];let cur=0;for(const[a,e]of iv){if(a-cur>=min)g.push([w+cur,w+a]);cur=Math.max(cur,e)}if(L-cur>=min)g.push([w+cur,w+L]);return g}
+function clashes(dates,st,en,skipId){const a=toM(st),d=((toM(en)-a)%1440+1440)%1440,out=[];
+ for(const date of dates)for(const i of onDay(date)){if(i.id===skipId||out.includes(i))continue;const b=toM(i.start),e=b+dur(i);if(a<e&&b<a+d)out.push(i)}return out}
+const clashTxt=c=>c.length?`<span class="clash">⚠ Choca con ${c.slice(0,3).map(i=>`<b>${esc(i.title)}</b> (${esc(i.start)}–${esc(i.end)})`).join(', ')}</span>`:'';
+const weekDates=days=>days.map(d=>ymd(addD(monday(),d)));
+function busyHtml(date){const its=onDay(date).filter(i=>!isOuting(i)),fr=freeOn(date);
+ return `${its.length?`<div class="f">Ese día tienes<div class="busy">${its.map(i=>`<span style="--c:${CATS[i.cat]?CATS[i.cat][1]:'#888'}"><b>${esc(i.start)}–${esc(i.end)}</b> ${esc(i.title)}</span>`).join('')}</div></div>`:''}
+ ${fr.length?`<div class="f">Tienes libre<div class="chips tsm" id="tF">${fr.map(([a,b])=>`<button type="button" class="chip free" data-fr="${toT(a)}-${toT(b)}">${toT(a)} – ${toT(b)}</button>`).join('')}</div><small class="meta" style="font-weight:400">Toca un hueco y lo pongo a esa hora.</small></div>`:''}`}
+function wireFree(cb){const f=$('tF');if(!f)return;f.onclick=e=>{const b=e.target.closest('[data-fr]');if(!b)return;const[a,c]=b.dataset.fr.split('-'),en=toT(Math.min(toM(c)<toM(a)?toM(c)+1440:toM(c),toM(a)+120));
+ $('tS').value=a;$('tE').value=en;$('tC').hidden=false;$('tTx').textContent=a+' – '+en;for(const x of $('tT').children)x.setAttribute('aria-pressed',x.dataset.tt==='x');cb&&cb()}}
 function pDaySheet(dates){
  const one=dates.length===1,date=dates[0],dt=parseYmd(date),wd=(dt.getDay()+6)%7,today=ymd(new Date());
  const os=one?outings().filter(o=>onDate(o,date)).sort((a,b)=>toM(a.start)-toM(b.start)):[];
@@ -1536,14 +1573,15 @@ function pDaySheet(dates){
  openDlg(sheetHead(head)+`
  ${os.length?`<div class="f">Ya tienes<ul class="elist olist">${os.map(o=>`<li><button type="button" data-po="${esc(o.id)}"><span class="dt" style="--c:${CATS.predicacion[1]}">${esc(o.start)}</span><span>${esc(SHORT(o.title))}<small class="meta" style="display:block">${o.date?'Solo este día':'Cada '+DAYS[wd].toLowerCase()} · hasta ${esc(o.end)}</small></span><em>${fmtDur(dur(o))}</em></button></li>`).join('')}</ul></div>`:''}
  ${lg.length?`<p class="meta" style="margin:0 0 10px">✓ Registrado este día: <b>${fmtDur(lg.reduce((a,x)=>a+(+x.min||0),0))}</b></p>`:''}
+ ${one?busyHtml(date):''}
  ${os.length?'<h3 style="margin:6px 0 0;font-size:16px">Añadir otra</h3>':''}
  ${timeBlock('10:00','12:00')}
  ${typeBlock(tipo)}
  <label class="qrep"><input type="checkbox" id="qR"><span>Repetir ${wds.length===1?'todos los '+DAYS[wds[0]].toLowerCase()+(DAYS[wds[0]].endsWith('s')?'':'s'):'cada semana ('+wds.map(x=>DAYS[x].slice(0,3).toLowerCase()).join(', ')+')'}</span></label>
  <p class="osum" id="qSum"></p>
  <div class="row sh-f">${one&&date<=today?'<button class="btn" type="button" id="qLog">Registrar tiempo</button>':''}<span class="sp"></span><button class="btn main big2" type="button" id="qOk">Añadir</button></div>`);
- const sum=()=>{const d=spanM();$('qSum').innerHTML=d?(dates.length>1&&!$('qR').checked?`<b>${fmtDur(d)}</b> cada día · ${fmtDur(d*dates.length)} en total`:$('qR').checked?`<b>${fmtDur(d*wds.length)}</b> a la semana`:`<b>${fmtDur(d)}</b> de predicación`):''};
- sum();wireTime(sum);wireType(t=>tipo=t);$('qR').onchange=sum;
+ const sum=()=>{const d=spanM();$('qSum').innerHTML=d?(dates.length>1&&!$('qR').checked?`<b>${fmtDur(d)}</b> cada día · ${fmtDur(d*dates.length)} en total`:$('qR').checked?`<b>${fmtDur(d*wds.length)}</b> a la semana`:`<b>${fmtDur(d)}</b> de predicación`)+clashTxt(clashes($('qR').checked?weekDates(wds):dates,$('tS').value,$('tE').value)):''};
+ sum();wireTime(sum);wireFree(sum);wireType(t=>tipo=t);$('qR').onchange=sum;
  const lb=$('qLog');if(lb)lb.onclick=()=>{closeDlg();prediSheet(date)};
  $('dlgIn').querySelector('.olist')?.addEventListener('click',e=>{const b=e.target.closest('[data-po]');if(!b)return;const o=outings().find(x=>x.id===b.dataset.po);if(!o)return;closeDlg();
   sheetMenu(`${SHORT(o.title)} · ${o.start}–${o.end}`,[{l:'Cambiar',d:o.date?'Hora o tipo de esta salida':'Cambia la salida de todas las semanas',ic:'edit',f:()=>outingSheet(o)},
@@ -1755,11 +1793,11 @@ function outingSheet(o,pre){
  const sum=()=>{const d=spanM();$('oDateW').hidden=!once;$('oMas').hidden=once;
   $('oKt').textContent=`Si no eliges ninguna, es cada semana. 1ª y 3ª = el primer y el tercer ${days.length?DAYS[days[0]].toLowerCase():'martes'} de cada mes.`;
   if(!d){$('oSum').textContent='';return}
-  if(once){const v=$('oDate').value;$('oSum').innerHTML=`<b>${fmtDur(d)}</b>${v?' el '+DAYS[(parseYmd(v).getDay()+6)%7].toLowerCase()+' '+parseYmd(v).getDate()+' de '+MONTHS[parseYmd(v).getMonth()]:''}`;return}
+  if(once){const v=$('oDate').value;$('oSum').innerHTML=`<b>${fmtDur(d)}</b>${v?' el '+DAYS[(parseYmd(v).getDay()+6)%7].toLowerCase()+' '+parseYmd(v).getDate()+' de '+MONTHS[parseYmd(v).getMonth()]:''}`+(v?clashTxt(clashes([v],$('tS').value,$('tE').value,o.id)):'');return}
   if(!days.length){$('oSum').textContent='Toca uno o más días';return}
   const pw=perWeek({days,wk,start:$('tS').value,end:$('tE').value});
   const dl=days.length===1?'los '+DAYS[days[0]].toLowerCase()+(DAYS[days[0]].endsWith('s')?'':'s'):daysLabel([...days].sort());
-  $('oSum').innerHTML=`<b>${fmtDur(d)}</b> ${dl}${wk.length?' · '+wkLabel({wk}):''} · unas <b>${fmtH(pw*52/12)} h al mes</b>`};
+  $('oSum').innerHTML=`<b>${fmtDur(d)}</b> ${dl}${wk.length?' · '+wkLabel({wk}):''} · unas <b>${fmtH(pw*52/12)} h al mes</b>`+clashTxt(clashes(weekDates(days),$('tS').value,$('tE').value,o.id))};
  sum();wireTime(sum);wireType(t=>tipo=t);$('oDate').oninput=sum;
  $('oD').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;
   if(b.dataset.d==='x'){once=true;days=[]}else{const n=+b.dataset.d;if(once){once=false;days=[]}days=days.includes(n)?days.filter(x=>x!==n):[...days,n]}
@@ -1992,7 +2030,7 @@ const UA=navigator.userAgent,isIOS=/iPad|iPhone|iPod/.test(UA)||(navigator.platf
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;renderInstall()});
 addEventListener('appinstalled',()=>{instEv=null;renderInstall();toast('¡Rumbo instalado! Ya lo tienes como una app más')});
 /* ---- versiones y actualizaciones (igual que Atril): sale «Actualizar» cuando hay una versión nueva ---- */
-const VERSION='1.1.0';
+const VERSION='1.2.0';
 let swReg=null,swWait=null,updAvisado=false;
 const vnum=v=>String(v).split('.').map(Number).reduce((a,n)=>a*1000+(n||0),0);
 async function novedades(){try{const r=await fetch('novedades.json?t='+Date.now(),{cache:'no-store'});return r.ok?await r.json():null}catch(e){return null}}

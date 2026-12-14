@@ -1,5 +1,11 @@
 {
   "versiones": {
+    "1.2.0": [
+      "El calendario de predicación está arriba, con las horas que llevas y las que te faltan.",
+      "Al tocar un día ves lo que tienes en tu horario y tus huecos libres.",
+      "Si una salida choca con otra cosa de tu horario, Rumbo te avisa.",
+      "Lo que apuntes como predicación, PPAM o revisitas en tu horario también cuenta en Predicación."
+    ],
     "1.1.0": [
       "Añadir una salida es más fácil: eliges el día y la hora con botones grandes.",
       "Ahora pone «Predicar» en lugar de «Salida del grupo».",

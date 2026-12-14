@@ -1,7 +1,7 @@
 // Guarda Rumbo en el dispositivo para que abra al momento y funcione sin conexión.
 // Igual que Atril: cuando se publica una versión nueva (cambia VERSION), la app avisa con «Actualizar»
 // y, al pulsarlo, se instala sin perder nada. Sube VERSION aquí y en index.html en cada versión.
-const VERSION = "1.1.0";
+const VERSION = "1.2.0";
 const CACHE = "rumbo-" + VERSION;
 const ARCHIVOS = ["./", "index.html", "manifest.webmanifest", "vendor/supabase.mjs",
   "iconos/icono.svg", "iconos/icono-32.png", "iconos/icono-180.png", "iconos/icono-192.png", "iconos/icono-512.png", "iconos/icono-maskable-512.png"];

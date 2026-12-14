@@ -590,10 +590,10 @@ button.hpill:hover{background:rgba(255,255,255,.28)}.hpill svg{width:17px;height
 .pempty .btn.main{background:#fff;color:var(--acc);box-shadow:none}.pempty svg{width:120px;height:120px;flex:none;color:#fff}
 @media(max-width:860px){
  .nav{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:saturate(1.4) blur(16px)}
- .cabecera{justify-content:space-between}.hbtn{margin-left:auto}
+ .cabecera{justify-content:space-between}
  .pempty svg{display:none}
 }
-.hbtn.acct{position:relative}.hbtn.acct+.hbtn{margin-left:6px}
+.hbtn.acct{position:relative}
 .ndot{position:absolute;right:1px;bottom:1px;width:11px;height:11px;border-radius:50%;border:2px solid var(--card);background:var(--tenue)}
 .ndot.ok{background:var(--verde)}.ndot.go{background:#f3c969}.ndot.err{background:var(--rojo)}.ndot.off{display:none}
 .nico{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--tint);color:var(--soft)}.nico svg{width:20px;height:20px}
@@ -605,7 +605,63 @@ button.hpill:hover{background:rgba(255,255,255,.28)}.hpill svg{width:17px;height
 .isteps{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}
 .isteps li{display:flex;gap:12px;align-items:flex-start}.isteps li>.n{font-style:normal;font-weight:700;flex:none;width:28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:14px}
 .urlbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--tint);border-radius:12px;padding:10px 12px;word-break:break-all}.urlbox b{flex:1}
-@media(max-width:860px){.instchip{margin-left:auto}.instchip+.hbtn{margin-left:6px}}
+
+/* ---- barra lateral (PC) ---- */
+.hacc{display:flex;align-items:center;gap:6px;margin-left:8px}.hacc .hbtn{margin:0}.hl{display:none}
+@media(max-width:860px){.hacc{margin-left:auto}}
+@media(min-width:861px){
+ body{flex-direction:row}
+ .cabecera{flex-direction:column;align-items:stretch;justify-content:flex-start;width:236px;height:100%;gap:26px;padding:24px 14px 18px;border-bottom:0;border-right:1px solid var(--line);overflow-y:auto}
+ .marca{padding:0 8px}
+ .nav{flex-direction:column;margin:0;flex:1;gap:4px}
+ .nav a{border-radius:14px;padding:10px 14px;min-height:48px;font-size:16px;gap:12px}
+ .nav svg{width:21px;height:21px}
+ .hacc{flex-direction:column;align-items:stretch;gap:2px;margin:0}
+ .hacc .hbtn{width:auto;height:46px;border-radius:14px;border:0;background:none;color:var(--soft);display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:0 14px;font:inherit;font-weight:500;transform:none!important}
+ .hacc .hbtn:hover{background:var(--hover);color:var(--ink)}
+ .hacc .hbtn svg{width:21px;height:21px;flex:none}
+ .hl{display:inline}
+ .hacc .ndot{position:static;margin-left:auto;border-color:var(--card)}
+ .instchip{margin:0 0 8px;justify-content:center;min-height:44px}
+ .pages{min-width:0}
+ .pagina{padding-top:30px}
+}
+/* ---- Hoy: cambiar de día con flechas ---- */
+#days.days{display:flex;align-items:center;gap:2px;margin:0 0 0 auto;flex-wrap:wrap;justify-content:flex-end}#days+.more{margin-left:4px}#days .ib{font-size:20px}
+#days .lnk{margin-left:4px}
+/* ---- Predicación sencilla ---- */
+.sals{display:grid;gap:8px;margin:4px 0 14px}
+.sal{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:10px 12px;cursor:pointer;color:var(--ink);font:inherit}
+.sal:hover{border-color:var(--acc)}
+.sal .sd{flex:none;min-width:3.6em;padding:7px 9px;border-radius:12px;background:var(--selec);color:var(--acc);font-weight:700;text-align:center;line-height:1.15}
+.sal .sd small{display:block;font-weight:500;font-size:12px}
+.sal .sx{flex:1;display:flex;flex-direction:column;min-width:0}.sal .sx small{color:var(--soft);font-size:13px}
+.sal>svg{width:18px;height:18px;color:var(--soft);flex:none}
+.btn.big2{min-height:52px;font-size:16px}.btn.big2 svg{width:20px;height:20px;flex:none}
+.dtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.dtile,.ttile{border:1.5px solid var(--line2);background:var(--card);color:var(--ink);border-radius:16px;min-height:56px;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px}
+.dtile b,.ttile b{font-size:16px;font-weight:600}.ttile small{color:var(--soft);font-size:13px}
+.dtile[aria-pressed=true],.ttile[aria-pressed=true]{border-color:transparent;background:var(--grad);color:#fff;box-shadow:0 6px 16px var(--glow)}
+.ttile[aria-pressed=true] small{color:rgba(255,255,255,.85)}
+.ttiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tsm .chip{min-height:34px;padding:5px 12px;font-size:13.5px}
+.omas{border-top:1px solid var(--line);padding-top:8px}.omas summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:14px;padding:4px 0}
+.omas .f{margin-top:8px}
+dialog .in .f+.f,dialog .in .f+.g2,dialog .in .g2+.f{margin-top:4px}
+/* ---- Organiza tu día ---- */
+.diaintro{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}.diaintro>div{flex:1;min-width:14em}.diaintro h2{margin:0}
+.dplan{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px;margin:4px 0 16px}
+.dplan>div{background:var(--tint);border-radius:14px;padding:10px 12px}.dplan h3{margin:0 0 4px;font-size:14px;color:var(--soft);font-weight:600}
+.dplan h3 svg{width:15px;height:15px;vertical-align:-2px}.dplan p{margin:2px 0;font-size:14.5px}.dplan p b{font-variant-numeric:tabular-nums;margin-right:6px}
+.dh{margin:0 0 8px;font-size:15px}
+.dgrid{display:grid;gap:4px}
+.drow{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;align-items:center;gap:10px;padding:7px 10px;border-radius:12px}
+.drow.hoy{background:var(--selec)}.drow>b{font-weight:600}.drow>small{color:var(--soft);font-variant-numeric:tabular-nums}
+.dgaps{display:flex;flex-wrap:wrap;gap:5px}.dgaps span{background:color-mix(in srgb,var(--verde) 13%,var(--card));color:var(--ink);border-radius:99px;padding:2px 10px;font-size:13.5px;font-variant-numeric:tabular-nums}
+.dgaps em{color:var(--soft);font-size:13.5px}
+.dset{padding:2px 0 10px}.dset .chips .chip{min-height:34px;padding:5px 11px;font-size:13.5px}.dset .g2{margin-top:8px}
+.dset select{min-height:44px}
+@media(max-width:560px){.drow{grid-template-columns:2.6em minmax(0,1fr);}.drow>small{display:none}.ttile small{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -620,9 +676,11 @@ button.hpill:hover{background:rgba(255,255,255,.28)}.hpill svg{width:17px;height
   <a href="#predicacion" data-v="predicacion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>Predicación</a>
   <a href="#perfil" data-v="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Mi plan</a>
  </nav>
+ <div class="hacc">
  <button class="instchip" type="button" data-inst title="Instalar Rumbo como app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Instalar</span></button>
- <button class="hbtn acct" type="button" aria-label="Tu cuenta y tus dispositivos" title="Tu cuenta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><i class="ndot off" id="nubeDot"></i></button>
- <button class="hbtn" type="button" id="uiBtn" aria-label="Personalizar" title="Personalizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
+ <button class="hbtn acct" type="button" aria-label="Tu cuenta y tus dispositivos" title="Tu cuenta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="hl">Tu cuenta</span><i class="ndot off" id="nubeDot"></i></button>
+ <button class="hbtn" type="button" id="uiBtn" aria-label="Personalizar" title="Personalizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="hl">Personalizar</span></button>
+ </div>
 </header>
 
 <main class="pages" id="pages">
@@ -633,14 +691,12 @@ button.hpill:hover{background:rgba(255,255,255,.28)}.hpill svg{width:17px;height
    <div class="moodw" id="moodBox"></div><p class="tipline" id="moodTip"></p></div>
   <div class="hero-dial" data-sleep title="Calcular mi sueño"><svg id="dial" role="img" aria-label="Reloj de 24 horas con las actividades de hoy"></svg></div>
  </div>
- <form class="quick" id="quick" autocomplete="off"><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><input id="quickQ" maxlength="200" placeholder="Añade algo: «el jueves dentista de 10 a 11»" aria-label="Añadir rápido"><button type="submit" class="btn main sm">Añadir</button>
-  <div class="qideas" id="quickIdeas"><button type="button" data-q="Mañana a las 18 salgo a predicar 2 horas">Salida de predicación</button><button type="button" data-q="El viernes a las 20 cena con amigos">Plan con amigos</button><button type="button" data-q="Esta semana tengo exámenes, dame más tiempo de estudio">Semana de exámenes</button></div></form>
+ <form class="quick" id="quick" autocomplete="off"><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><input id="quickQ" maxlength="200" placeholder="Añade algo: «el jueves dentista de 10 a 11»" aria-label="Añadir rápido"><button type="submit" class="btn main sm">Añadir</button></form>
  <div class="banda" id="setupBanner" hidden><span>Haz tu examen de partida: te conoceré y te prepararé un plan a tu medida.</span><button class="btn main sm" type="button" id="bannerGo">Empezar</button></div>
  <section class="carta rumbo" id="cCoach" hidden></section>
  <div class="rejilla">
   <section class="carta" id="cDay">
-   <div class="cab"><span class="ring" id="dayRing"></span><div><h2 id="dayTitle">Hoy</h2><p class="sub" id="daySub"></p></div><button class="more" type="button" data-menu="hoy" aria-label="Más opciones del día"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>
-   <div class="days" id="days" role="group" aria-label="Día de la semana"></div>
+   <div class="cab"><span class="ring" id="dayRing"></span><div><h2 id="dayTitle">Hoy</h2><p class="sub" id="daySub"></p></div><div class="days" id="days" role="group" aria-label="Cambiar de día"></div><button class="more" type="button" data-menu="hoy" aria-label="Más opciones del día"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>
    <div class="exnote" id="useExBox" hidden><span>Es una rutina de ejemplo. Haz el examen para tener la tuya.</span><button class="btn sm" id="useEx" type="button">Quedármela</button></div>
    <ul class="list" id="list"></ul>
   </section>
@@ -671,19 +727,18 @@ button.hpill:hover{background:rgba(255,255,255,.28)}.hpill svg{width:17px;height
 <!-- PREDICACION -->
 <section class="page" id="v-predicacion" aria-label="Predicación"><div class="pagina">
  <div class="phead"><span class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span><div><h1>Predicación</h1><p class="sub" id="pYear"></p></div><button class="more" type="button" data-menu="predicacion" aria-label="Más opciones de predicación"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>
- <section class="carta" id="pCal" style="margin-bottom:16px"></section>
- <section class="carta" id="pPlan" style="margin-bottom:16px"></section>
  <div class="rejilla">
   <section class="carta pcard">
-   <div class="mnav"><button class="ib" id="pPrev" type="button" aria-label="Mes anterior">‹</button><b id="pMonth">Mes</b><button class="ib" id="pNext" type="button" aria-label="Mes siguiente">›</button></div>
+   <div class="mnav"><b id="pMonth">Mes</b></div>
    <div class="big" id="pBig">0 <small>h</small></div>
    <div class="pmeter"><i id="pBar" style="width:0"></i><s id="pPace" style="left:0" title="Donde deberías ir hoy"></s></div>
    <p id="pTxt" style="font-size:15px"></p>
-   <div class="weeks" id="pWeeks"></div>
    <button class="btn main wide" id="pAdd" type="button">Registrar tiempo</button>
   </section>
-  <section class="carta"><div class="cab"><div><h2>Registros del mes</h2></div></div><ul class="elist" id="pTable"></ul></section>
+  <section class="carta" id="pPlan"></section>
  </div>
+ <section class="carta" id="pCal" style="margin:16px 0"></section>
+ <section class="carta"><div class="cab"><div><h2>Registros del mes</h2></div></div><ul class="elist" id="pTable"></ul></section>
 </div></section>
 
 <!-- ENTRENADOR -->
@@ -691,6 +746,7 @@ button.hpill:hover{background:rgba(255,255,255,.28)}.hpill svg{width:17px;height
  <div class="phead"><span class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><div><h1 id="coachTitle">Tu plan</h1><p class="sub">Tu programa de 12 semanas y cómo está cada área de tu vida.</p></div><button class="more" type="button" data-menu="perfil" aria-label="Más opciones de tu plan"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>
  <section class="carta pempty" id="planEmpty"><div><h2>Conóceme en 5 minutos</h2><p>Hazme el examen de partida y te preparo un plan a tu medida:</p><ul><li>Tu rueda de la vida y tus 3 focos</li><li>Una rutina con tus horarios, estudios y predicación</li><li>Un programa de 12 semanas con hábitos que empiezan pequeños</li></ul><button class="btn main" type="button" onclick="openOnb(0)">Empezar el examen</button></div><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="10"/><path d="M60 8a52 52 0 0 1 49 35" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M75 45l-9 22-22 9 9-22z" fill="#fff"/></svg></section>
  <section class="carta prog" id="prog" hidden></section>
+ <section class="carta" id="cDia" style="margin-bottom:16px"></section>
  <div class="rejilla">
   <div class="col">
    <section class="carta" id="wheelCard"><div class="cab"><div><h2>Tu rueda de la vida</h2><p class="sub">De 0 a 10 en cada área</p></div></div><div class="fig"><svg id="wheel" role="img" aria-label="Rueda de la vida con la puntuación de cada área"></svg></div></section>
@@ -700,8 +756,6 @@ button.hpill:hover{background:rgba(255,255,255,.28)}.hpill svg{width:17px;height
    <section class="carta" id="focosCard"><div class="cab"><div><h2>Tus 3 focos ahora</h2></div></div><div id="focos"></div></section>
    <section class="carta" id="areasCard"><div class="cab"><div><h2>Todas las áreas</h2></div></div><div id="areas"></div></section>
    <section class="carta" id="cNube"></section>
-   <section class="carta" id="cInst"></section>
-   <section class="carta" id="cSleep"></section>
    <section class="carta"><div class="cab"><div><h2>Google Calendar</h2></div></div><div id="calBox"></div><p class="meta" id="store" style="margin:12px 0 0"></p></section>
   </div>
  </div>
@@ -766,8 +820,8 @@ const EX=[
  {id:'e2',title:'Desayuno',start:'07:15',end:'07:40',days:[0,1,2,3,4,5,6],cat:'comida'},
  {id:'e3',title:'Trabajo',start:'08:30',end:'14:30',days:[0,1,2,3,4],cat:'trabajo'},
  {id:'e4',title:'Comida',start:'14:45',end:'15:30',days:[0,1,2,3,4,5,6],cat:'comida'},
- {id:'e5',title:'Predicación',start:'17:00',end:'18:30',days:[1,3],cat:'predicacion'},
- {id:'e6',title:'Predicación',start:'10:00',end:'12:00',days:[5],cat:'predicacion'},
+ {id:'e5',title:'Predicar',start:'17:00',end:'18:30',days:[1,3],cat:'predicacion'},
+ {id:'e6',title:'Predicar',start:'10:00',end:'12:00',days:[5],cat:'predicacion'},
  {id:'e7',title:'Caminar',start:'18:45',end:'19:15',days:[0,2,4],cat:'ejercicio'},
  {id:'e8',title:'Reunión de entre semana',start:'19:30',end:'21:15',days:[3],cat:'espiritual'},
  {id:'e9',title:'Reunión del fin de semana',start:'11:00',end:'12:45',days:[6],cat:'espiritual'},
@@ -832,12 +886,16 @@ const MENUS={
   {l:'Pedir un cambio a Rumbo',ic:'chat',f:openChat}]),
  habitos:()=>sheetMenu('Hábitos',[{l:'Nuevo hábito',d:'Con escalones de pequeño a grande',ic:'plus',f:()=>habDialog(null)}]),
  predicacion:()=>sheetMenu('Predicación',[
-  {l:'Registrar tiempo',ic:'plus',f:prediSheet},
+  {l:'Añadir salida',d:'Elige el día y la hora',ic:'plus',f:()=>outingSheet(null)},
+  {l:'Registrar tiempo',d:'Las horas que has predicado',ic:'check',f:prediSheet},
+  {l:'Añadir varios días a la vez',d:'Los eliges en el calendario',ic:'cal',f:()=>{pcSel=new Set();renderPCal();$('pCal').scrollIntoView({behavior:'smooth',block:'start'})}},
   {l:'Subir cuadrante (PDF o foto)',d:'Añade los días en que eres responsable',ic:'img',f:()=>importSheet(null)},
-  {l:'Añadir una salida',d:'A tu plan de cada semana o un día concreto',ic:'cal',f:()=>outingSheet(null)},
+  {l:'Meta de horas',d:prediGoal()?prediGoal()+' h al mes':'Sin meta',ic:'star',f:goalSheet},
+  mcp&&{l:'Enviar a Google Calendar',ic:'sync',f:()=>syncDialog('predicacion')},
   {l:'Guardar en PDF',ic:'pdf',f:()=>exportPDF(false)},
   {l:'Copiar el informe del mes',d:'Para enviárselo a tu superintendente de grupo',ic:'copy',f:copyReport}]),
  perfil:()=>sheetMenu('Rumbo',[
+  {l:'Organiza tu día',d:'Sueño, rutina y tus huecos libres',ic:'sun',f:diaSheet},
   {l:'Personalizar Rumbo',d:'Color, tamaño, secciones y tono',ic:'star',f:uiSheet},
   !isStandalone()&&{l:'Instalar Rumbo',d:'Como una app en el móvil o en el ordenador',ic:'down',f:installSheet},
   {l:'Cómo funciona Rumbo',d:'Una guía de 4 pasos',ic:'eye',f:tour},
@@ -909,7 +967,7 @@ function renderHoy(){
  $('brandSub').textContent=DAYS[td]+', '+nd.getDate()+' de '+MONTHS[nd.getMonth()];
  {const tl=dayList(td),c=currentOf(tl),nx=tl.find(i=>toM(i.start)>nowM());heroActs(c,nx);$('heroTitle').textContent=c?'Ahora: '+c.title:(nx?'Luego: '+nx.title:'Día completado');$('helloSub').textContent=c?'Hasta las '+c.end+(nx?' · después, '+nx.title.toLowerCase()+' a las '+nx.start:''):(nx?'A las '+nx.start+' · hasta entonces, tiempo libre':'Descansa; mañana seguimos.')}
  $('setupBanner').hidden=!!(p&&p.done);
- $('days').innerHTML=DAYS.map((d,i)=>`<button class="day${i===td?' today':''}" type="button" aria-pressed="${i===sel}" data-d="${i}" aria-label="${d}"><small>${d.slice(0,2)}</small><b>${addD(mon,i).getDate()}</b></button>`).join('');
+ $('days').innerHTML=`<button class="ib" type="button" data-d="${(sel+6)%7}" aria-label="Día anterior">‹</button><button class="ib" type="button" data-d="${(sel+1)%7}" aria-label="Día siguiente">›</button>${sel!==td?`<button class="lnk" type="button" data-d="${td}">Hoy</button>`:''}`;
  const list=dayList(sel),isToday=sel===td,cur=isToday?currentOf(list):null,ov=overlaps(list),evs=calFor(sel);
  $('dayTitle').textContent=isToday?'Hoy, '+DAYS[sel].toLowerCase():DAYS[sel]+' '+addD(mon,sel).getDate();
  const busy=list.filter(i=>i.cat!=='descanso').reduce((s,i)=>s+dur(i),0),doneN=list.filter(i=>i.done===today).length;
@@ -948,7 +1006,7 @@ function draw(){
  dialSvg.innerHTML=o;
 }
 new ResizeObserver(draw).observe(dialSvg);
-$('days').onclick=e=>{const b=e.target.closest('.day');if(b){sel=+b.dataset.d;renderHoy()}};
+$('days').onclick=e=>{const b=e.target.closest('[data-d]');if(b){sel=+b.dataset.d;renderHoy()}};
 $('list').onclick=e=>{
  const b=e.target.closest('[data-a]');if(!b)return;const li=b.closest('.it');if(!li||!li.dataset.id)return;const id=li.dataset.id;
  const it=rutina().find(i=>i.id===id);if(!it)return;
@@ -1068,17 +1126,17 @@ function renderPredi(){
  $('pBar').style.width=goal?Math.min(100,pm.min/60/goal*100)+'%':'0';
  const pace=isCur?now.getDate()/dim:(d<now?1:0);$('pPace').style.left=goal?Math.min(99.5,pace*100)+'%':'-9px';
  $('pTxt').textContent=goal?(isCur?prediAdvice(pm.min,goal)+(pm.min/60>=goal*pace?' Vas al día.':' La raya marca dónde deberías ir hoy.'):(pm.min/60>=goal?'Meta cumplida este mes.':`Faltaron ${fmtH(goal*60-pm.min)} h para la meta.`)):'Pon tu meta en el examen para ver tu progreso.';
- const wk=[0,0,0,0,0];for(const e of pm.entries){const day=+String(e.date).slice(8,10);wk[Math.min(4,Math.floor((day-1)/7))]+=+e.min||0}
- const mx=Math.max(60,...wk);
- $('pWeeks').innerHTML=wk.map((m,i)=>`<div><b>${fmtH(m)}</b><i style="height:${m/mx*100}%"></i>Sem ${i+1}</div>`).join('');
+
+
+
  const rows=[...pm.entries].sort((a,b)=>a.date<b.date?1:-1);
  $('pTable').innerHTML=rows.length?rows.map(e=>{const dt=parseYmd(e.date);return `<li><button type="button" data-e="${esc(e.id)}"><span class="dt">${dt.getDate()}<small>${MONTHS[dt.getMonth()].slice(0,3)}</small></span><span>${esc(e.note||DAYS[(dt.getDay()+6)%7])}${+e.studies?`<small class="meta" style="display:block">${+e.studies} ${+e.studies===1?'curso bíblico':'cursos bíblicos'}</small>`:''}</span><em>${fmtDur(+e.min)}</em></button></li>`}).join(''):'<li class="meta" style="padding:8px 0">Sin registros este mes.</li>';
  const sy=d.getMonth()>=8?d.getFullYear():d.getFullYear()-1;let tot=0;for(let m=0;m<12;m++)tot+=prediMonth(new Date(sy,8+m,1)).min;
  renderPCal();renderPlanPredi();
  const p=profile();$('pYear').textContent=`Año de servicio ${sy}–${sy+1}: ${fmtH(tot)} h${p&&p.rol==='reg'?' de 600 h':''}`;
 }
-$('pPrev').onclick=()=>{pCur=new Date(pCur.getFullYear(),pCur.getMonth()-1,1);renderPredi()};
-$('pNext').onclick=()=>{pCur=new Date(pCur.getFullYear(),pCur.getMonth()+1,1);renderPredi()};
+
+
 $('pAdd').onclick=()=>prediSheet();
 function prediSheet(d0){
  let h=1,m=30;
@@ -1104,7 +1162,7 @@ let A={...DEF};
 const has=(k,v)=>(A[k]||[]).includes(v);
 const isStud=p=>p.situ.some(x=>x==='estudio'||x==='semi'||x==='online');
 const O=(v,l,d)=>({v,l,d});
-const SALT=['Salida del grupo','PPAM (carritos)','PPOC','Revisitas','Curso bíblico','Predicación por teléfono o cartas','Otra salida'];
+const SALT=['Predicar','PPAM (carritos)','PPOC','Revisitas','Curso bíblico','Predicación por teléfono o cartas','Otra salida'];
 const RMETA={aux15:15,aux30:30,auxc:30,reg:50};
 const minsSal=s=>{let d=toM(s.fin)-toM(s.ini);if(d<=0)d+=1440;return d};
 const sleepNow=p=>((toM(p.wn)-toM(p.sd||p.sn))%1440+1440)%1440;
@@ -1172,7 +1230,7 @@ const Q=[
  {id:'goal',sec:'Predicación',t:'¿Te pones alguna meta de horas al mes?',s:'Opcional. Déjalo en 0 si no quieres contar horas.',type:'form',if:p=>p.rmeta==='igual'&&p.rol!=='reg',f:[numF('goal','Horas al mes',0,120)]},
  {id:'nd',sec:'Predicación',t:'¿Cuántos días a la semana quieres salir?',type:'form',f:[{t:'pick',k:'nd',l:'Días',o:['1','2','3','4','5','6']},daysF('pd','¿Cuáles te vienen mejor?'),{t:'pick',k:'pturno',l:'¿Cuándo?',o:[['manana','Por la mañana'],['tarde','Por la tarde'],['ambos','Me da igual']]}]},
  {id:'ppam',sec:'Predicación',t:'¿Vas a los carritos (PPAM)?',type:'single',k:'ppam',o:[O('si','Sí'),O('quiero','Me gustaría'),O('no','No')]},
- {id:'sal',sec:'Predicación',t:'¿Tienes salidas fijas?',s:'Las que ya tienes asignadas o siempre haces: salida del grupo, turno de PPAM, PPOC, revisitas, cursos bíblicos…',type:'salidas',info:p=>{const g=goalFor(p),wk=g*12/52,fix=p.sal.reduce((s,x)=>s+minsSal(x),0)/60;return g?`Tus salidas fijas suman <b>${fmtH(fix*60)} h</b> por semana de las <b>${fmtH(wk*60)} h</b> que necesitas. ${wk>fix?`El resto (${fmtH((wk-fix)*60)} h) lo repartiré en tus días preferidos.`:'Con ellas ya llegas.'}`:''}},
+ {id:'sal',sec:'Predicación',t:'¿Tienes salidas fijas?',s:'Las que ya tienes asignadas o siempre haces: predicar, turno de PPAM, PPOC, revisitas, cursos bíblicos…',type:'salidas',info:p=>{const g=goalFor(p),wk=g*12/52,fix=p.sal.reduce((s,x)=>s+minsSal(x),0)/60;return g?`Tus salidas fijas suman <b>${fmtH(fix*60)} h</b> por semana de las <b>${fmtH(wk*60)} h</b> que necesitas. ${wk>fix?`El resto (${fmtH((wk-fix)*60)} h) lo repartiré en tus días preferidos.`:'Con ellas ya llegas.'}`:''}},
  {id:'metas',sec:'Metas',t:'¿Qué metas tienes a largo plazo?',type:'multi',k:'metas',cols:1,o:['Ser precursor regular','Leer la Biblia completa en un año','Prepararme mejor las reuniones','Conseguir un curso bíblico','Servir donde se necesita más ayuda','Escuela para Evangelizadores del Reino','Alcanzar más responsabilidades en la congregación','Terminar mis estudios','Ponerme en forma','Estar mejor emocionalmente','Mejorar mis relaciones','Ahorrar dinero'].map(x=>O(x,x)),f:[txtF('mo','Otra meta','Escribe otra meta')]},
  {id:'free',sec:'Metas',t:'¿Algo más que deba saber Rumbo?',s:'Opcional. Por ejemplo: «los martes cuido de mi abuela», «me cuesta concentrarme por la noche».',type:'form',f:[{t:'area',k:'free',l:'',ph:'Escribe o dicta aquí'}],mic:true},
  {id:'diag',sec:'Tu diagnóstico',type:'diag'}
@@ -1237,7 +1295,7 @@ $('onbQ').addEventListener('click',e=>{
   refreshInfo();return}
  const d=e.target.closest('[data-days] .chip');if(d){const k=d.parentElement.dataset.days,n=+d.dataset.d,a=A[k]||[];A[k]=(a.includes(n)?a.filter(x=>x!==n):[...a,n]).sort();d.setAttribute('aria-pressed',A[k].includes(n));refreshInfo();return}
  const pk=e.target.closest('[data-pick] .chip');if(pk){const k=pk.parentElement.dataset.pick;A[k]=pk.dataset.v;for(const b of pk.parentElement.children)b.setAttribute('aria-pressed',b===pk);refreshInfo();return}
- if(e.target.closest('#addSal')){A.sal=[...A.sal,{tipo:A.ppam==='si'&&!A.sal.some(s=>s.tipo.startsWith('PPAM'))?'PPAM (carritos)':'Salida del grupo',dia:5,ini:'10:00',fin:'12:00'}];$('salBox').innerHTML=salHtml();refreshInfo();return}
+ if(e.target.closest('#addSal')){A.sal=[...A.sal,{tipo:A.ppam==='si'&&!A.sal.some(s=>s.tipo.startsWith('PPAM'))?'PPAM (carritos)':'Predicar',dia:5,ini:'10:00',fin:'12:00'}];$('salBox').innerHTML=salHtml();refreshInfo();return}
  const sd=e.target.closest('[data-sdel]');if(sd){A.sal=A.sal.filter((_,i)=>i!==+sd.dataset.sdel);$('salBox').innerHTML=salHtml();refreshInfo()}
 });
 $('onbQ').addEventListener('input',e=>{
@@ -1379,25 +1437,16 @@ function forecast(){
  return{logged:pm.min,plan,total:pm.min+plan,goal,margen:mg,target,dim,daysLeft,week,t0};
 }
 function renderPlanPredi(){
- const f=forecast(),os=[...outings()].filter(o=>!o.date||o.date>=ymd(new Date())).sort((a,b)=>(a.date?7:a.days[0])-(b.date?7:b.days[0])||(a.date||'').localeCompare(b.date||'')||toM(a.start)-toM(b.start));
- const cnt={};for(const o of os.filter(o=>!o.date))cnt[o.title]=(cnt[o.title]||0)+o.days.length;
- const goals=[[0,'Sin horas'],[15,'15 h'],[30,'30 h'],[50,'50 h']],isStd=goals.some(g=>g[0]===f.goal);
- const tgtH=f.target,rem=Math.max(0,tgtH*60-f.total),wl=Math.max(1,f.daysLeft/7),extraWk=rem/wl;
- const mx=Math.max(tgtH*60,f.total,60),pc=m=>Math.min(100,m/mx*100);
- let msg='';
- if(f.goal){if(rem<=0)msg=`<b class="ok">¡Con este plan llegas!</b> Previsión: ${fmtH(f.total)} h, ${fmtH(f.total-f.goal*60)} h por encima de tu meta de ${f.goal} h.`;
-  else{const n2=Math.ceil(extraWk/120);msg=`<b class="warn">Te faltan ${fmtH(rem)} h</b> para tus ${tgtH} h (meta ${f.goal} + ${f.margen} de margen). Añade <b>${n2} ${n2===1?'salida':'salidas'} de 2 h a la semana</b>${n2>1?` o ${Math.ceil(extraWk/180)} de 3 h`:''} hasta fin de mes.`}}
- else msg=`Tienes ${fmtH(f.week)} h de predicación cada semana. Elige una meta si quieres contar horas.`;
- const need=f.goal?tgtH/(f.dim/7):0;
- $('pPlan').innerHTML=`<div class="cab"><div><h2>Planifica tu predicación</h2><p class="sub">Tus salidas aparecen en Hoy y en Semana, y puedes enviarlas a Google Calendar.</p></div></div>
- <div class="pgoal"><div class="f">Meta del mes<div class="chips" id="gChips">${goals.map(([v,l])=>`<button type="button" class="chip" data-g="${v}" aria-pressed="${f.goal===v}">${l}</button>`).join('')}<button type="button" class="chip" data-g="otra" aria-pressed="${!isStd}">${isStd?'Otra':f.goal+' h'}</button></div></div>
- ${f.goal?`<div class="f">Margen de seguridad<div class="chips" id="mChips">${[0,2,5,10].map(v=>`<button type="button" class="chip" data-m="${v}" aria-pressed="${f.margen===v}">${v?'+'+v+' h':'Sin margen'}</button>`).join('')}</div></div>`:''}</div>
- <div class="fc"><div class="fcnum"><span>Previsión del mes</span><b>${fmtH(f.total)} h</b>${f.goal?`<small>de ${tgtH} h</small>`:''}</div>
-  <div class="fbar"><i class="lg" style="width:${pc(f.logged)}%"></i><i class="pl" style="width:${pc(f.plan)}%"></i>${f.goal?`<s style="left:${pc(f.goal*60)}%" data-t="${f.goal} h"></s>${f.margen?`<s class="tg" style="left:${pc(tgtH*60)}%" data-t="${tgtH} h"></s>`:''}`:''}</div>
-  <div class="fleg"><span><i class="lg"></i>Hecho: ${fmtH(f.logged)} h</span><span><i class="pl"></i>Planificado: ${fmtH(f.plan)} h</span></div>
-  <p style="margin:10px 0 0">${msg}</p></div>
- ${fixedHtml()}
- ${f.goal?`<details class="calc"><summary>¿Cuántas salidas necesito para ${tgtH} h?</summary><p class="meta" style="margin:8px 0">Un mes tiene unas ${fmtH(f.dim/7*60)} semanas: necesitas unas <b>${fmtH(need*60)} h por semana</b>.</p><div class="ctab">${[[90,'1 h 30'],[120,'2 h'],[150,'2 h 30'],[180,'3 h'],[240,'4 h']].map(([m,l])=>`<div><b>${Math.ceil(need*60/m)}</b><span>salidas de ${l}</span></div>`).join('')}</div></details>`:''}`;
+ const f=forecast(),t=ymd(new Date()),tgtH=f.target,rem=Math.max(0,tgtH*60-f.total),wl=Math.max(1,f.daysLeft/7);
+ const fx=outings().filter(o=>!o.date).sort((a,b)=>a.days[0]-b.days[0]||toM(a.start)-toM(b.start));
+ const once=outings().filter(o=>o.date&&o.date>=t).sort((a,b)=>a.date.localeCompare(b.date)||toM(a.start)-toM(b.start));
+ const msg=f.goal?(rem<=0?`<b class="ok">Con tus salidas llegas a tus ${f.goal} h</b> · previsión ${fmtH(f.total)} h`:(()=>{const n=Math.ceil(rem/wl/120);return `<b class="warn">Te faltan ${fmtH(rem)} h</b> para ${tgtH} h: añade ${n} ${n===1?'salida':'salidas'} de 2 h a la semana`})())
+  :(fx.length?`Unas <b>${fmtH(f.week)} h</b> de predicación a la semana`:'Añade los días que sales a predicar');
+ const row=o=>{const dt=o.date&&parseYmd(o.date);return `<button type="button" class="sal" data-o="${esc(o.id)}"><span class="sd">${dt?`${dt.getDate()}<small>${MONTHS[dt.getMonth()].slice(0,3)}</small>`:o.days.map(d=>DAYS[d].slice(0,3)).join('<br>')}</span><span class="sx"><b>${esc(o.start)} – ${esc(o.end)}</b><small>${esc(SHORT(o.title))} · ${dt?'solo ese día':wkLabel(o)}</small></span>${svgI('edit')}</button>`};
+ const list=[...fx,...once.slice(0,6)];
+ $('pPlan').innerHTML=`<div class="cab"><div><h2>Tus salidas</h2><p class="sub">${msg}</p></div></div>
+ <div class="sals">${list.length?list.map(row).join(''):'<p class="meta" style="margin:0">Aún no tienes salidas. Pulsa el botón y elige el día y la hora.</p>'}</div>
+ <button class="btn main wide big2" type="button" id="oAdd">${svgI('plus')}Añadir salida</button>`;
 }
 document.addEventListener('click',e=>{
  if(!e.target.closest('#pPlan'))return;
@@ -1409,10 +1458,22 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#oSync'))syncDialog('predicacion');
 });
 function setGoal(goal,margen){const p=profile()||{id:'perfil',...DEF};const np={...p,goal};if(margen!==undefined)np.margen=margen;else if(goal!==+p.goal)delete np.margen;put('meta',np,goal?`Meta: ${goal} h al mes`:'Sin meta de horas')}
-function goalSheet(){openDlg(sheetHead('Tu meta de horas')+`<label class="f">Horas al mes<input id="gN" type="number" min="1" max="200" inputmode="numeric" value="${prediGoal()||40}"></label><div class="row sh-f"><span class="sp"></span><button class="btn main" type="button" id="gOk">Guardar</button></div>`);$('gOk').onclick=()=>{const v=Math.max(0,Math.min(200,+$('gN').value||0));closeDlg();setGoal(v,undefined)}}
+function goalSheetOld(){openDlg(sheetHead('Tu meta de horas')+`<label class="f">Horas al mes<input id="gN" type="number" min="1" max="200" inputmode="numeric" value="${prediGoal()||40}"></label><div class="row sh-f"><span class="sp"></span><button class="btn main" type="button" id="gOk">Guardar</button></div>`);$('gOk').onclick=()=>{const v=Math.max(0,Math.min(200,+$('gN').value||0));closeDlg();setGoal(v,undefined)}}
+function goalSheet(){
+ let g=prediGoal(),m=margenOf(profile());const G=[[0,'Sin meta'],[15,'15 h'],[30,'30 h'],[50,'50 h']];
+ openDlg(sheetHead('Tu meta de horas')+`<div class="f">Horas al mes<div class="chips" id="gC">${G.map(([v,l])=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${g===v}">${l}</button>`).join('')}</div></div>
+ <label class="f">U otra cantidad<input id="gN" type="number" min="0" max="200" inputmode="numeric" value="${g||''}" placeholder="Ej.: 40"></label>
+ <div class="f">Margen por si algún día no puedes salir<div class="chips" id="gM">${[0,2,5,10].map(v=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${m===v}">${v?'+'+v+' h':'Sin margen'}</button>`).join('')}</div></div>
+ <div class="row sh-f"><span class="sp"></span><button class="btn main" type="button" id="gOk">Guardar</button></div>`);
+ const pr=(id,v)=>{for(const x of $(id).children)x.setAttribute('aria-pressed',+x.dataset.v===v)};
+ $('gC').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;g=+b.dataset.v;$('gN').value=g||'';pr('gC',g)};
+ $('gN').oninput=()=>{g=Math.max(0,Math.min(200,+$('gN').value||0));pr('gC',g)};
+ $('gM').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;m=+b.dataset.v;pr('gM',m)};
+ $('gOk').onclick=()=>{closeDlg();setGoal(g,m)};
+}
 /* ================= PREDICACIÓN: calendario del mes ================= */
 let pcSel=null;
-const SHORT=t=>/PPAM/.test(t)?'PPAM':/PPOC/.test(t)?'PPOC':/grupo/i.test(t)?'Grupo':/revisit/i.test(t)?'Revisitas':/curso/i.test(t)?'Curso':/tel[eé]f|carta/i.test(t)?'Cartas':t.split(' ')[0];
+const SHORT=t=>/PPAM/.test(t)?'PPAM':/PPOC/.test(t)?'PPOC':/grupo/i.test(t)?'Predicar':/revisit/i.test(t)?'Revisitas':/curso/i.test(t)?'Curso':/tel[eé]f|carta/i.test(t)?'Cartas':t.split(' ')[0];
 const QH=[['10:00','12:00','10–12'],['10:00','13:00','10–13'],['17:00','19:00','17–19'],['18:00','20:00','18–20']];
 function monthPlan(d){
  const y=d.getFullYear(),m=d.getMonth(),dim=new Date(y,m+1,0).getDate(),today=ymd(new Date()),pm=prediMonth(d),logged={};
@@ -1429,12 +1490,12 @@ function renderPCal(){
  for(const x of mp.days){const past=x.date<mp.today;
   cells+=`<button type="button" class="pc-d${x.date===mp.today?' today':''}${past?' past':''}${sel&&sel.has(x.date)?' sel':''}" data-pd="${x.date}" aria-label="${x.day}: ${x.os.length?x.os.map(o=>o.title+' '+o.start).join(', '):'sin salidas'}${x.lg?', registrado '+fmtH(x.lg)+' h':''}"><b>${x.day}</b>${x.os.map(o=>`<i class="${o.date?'once':''}"><span>${esc(SHORT(o.title))} </span>${fmtH(dur(o))}h</i>`).join('')}${x.lg?`<u>✓ ${fmtH(x.lg)}h</u>`:''}</button>`}
  const left=tg?tg*60-mp.total:0;
- $('pCal').innerHTML=`<div class="cab"><div><h2>Calendario de predicación</h2><p class="sub">Toca un día para añadir una salida, elige varios a la vez, o sube la foto del cuadrante y Rumbo añade tus turnos.</p></div></div>
+ $('pCal').innerHTML=`<div class="cab"><div><h2>Calendario</h2><p class="sub">${sel?'Toca los días que quieras y pulsa «Añadir salida».':'Toca un día para añadir o cambiar una salida.'}</p></div></div>
  <div class="pc-nav"><button class="ib" type="button" data-pm="-1" aria-label="Mes anterior">‹</button><b>${ttl}</b><button class="ib" type="button" data-pm="1" aria-label="Mes siguiente">›</button></div>
- <div class="pc-sum"><span><b>${fmtH(mp.logged)} h</b> hechas</span><span><b>${fmtH(mp.plan)} h</b> planificadas</span><span class="${tg?(left<=0?'ok':'warn'):''}"><b>${fmtH(mp.total)} h</b> ${tg?(left<=0?'¡llegas a tus '+tg+' h!':'de '+tg+' h · faltan '+fmtH(left)):'al terminar el mes'}</span></div>
+
  <div class="pc-grid">${DAYS.map(x=>`<small>${x.slice(0,2)}</small>`).join('')}${cells}</div>
- <div class="pc-foot">${sel?`<span class="meta"><b>${sel.size}</b> ${sel.size===1?'día elegido':'días elegidos'}</span><span class="sp"></span><button class="btn" type="button" id="pcCancel">Cancelar</button><button class="btn main" type="button" id="pcGo" ${sel.size?'':'disabled'}>Añadir salida</button>`
-  :`<span class="pc-leg"><i></i>Cada semana <i class="once"></i>Solo ese día <u>✓</u>Registrado</span><span class="sp"></span><button class="btn" type="button" id="pcImg">${svgI('img')}Subir cuadrante</button><button class="btn" type="button" id="pcMulti">Elegir varios días</button>`}</div>`;
+ <div class="pc-foot"${sel?'':' hidden'}>${sel?`<span class="meta"><b>${sel.size}</b> ${sel.size===1?'día elegido':'días elegidos'}</span><span class="sp"></span><button class="btn" type="button" id="pcCancel">Cancelar</button><button class="btn main" type="button" id="pcGo" ${sel.size?'':'disabled'}>Añadir salida</button>`
+  :''}</div>`;
 }
 $('pCal').onclick=e=>{
  const nv=e.target.closest('[data-pm]');if(nv){pCur=new Date(pCur.getFullYear(),pCur.getMonth()+ +nv.dataset.pm,1);renderPredi();return}
@@ -1446,35 +1507,45 @@ $('pCal').onclick=e=>{
  if(pcSel){pcSel.has(date)?pcSel.delete(date):pcSel.add(date);renderPCal();return}
  pDaySheet([date]);
 };
+const TIPOS=['Predicar','PPAM (carritos)','PPOC','Revisitas','Curso bíblico'];
+const TT=[['10:00','12:00','Mañana'],['17:00','19:00','Tarde']];
+function timeBlock(st,en){const k=TT.findIndex(x=>x[0]===st&&x[1]===en),other=k<0;
+ return `<div class="f">¿A qué hora?<div class="ttiles" id="tT">${TT.map(([a,b,l],i)=>`<button type="button" class="ttile" data-tt="${i}" aria-pressed="${k===i}"><b>${l}</b><small>${a} – ${b}</small></button>`).join('')}<button type="button" class="ttile" data-tt="x" aria-pressed="${other}"><b>Otra hora</b><small id="tTx">${other?esc(st)+' – '+esc(en):'Tú eliges'}</small></button></div></div>
+ <div class="g2" id="tC" ${other?'':'hidden'}><label class="f">Desde<input type="time" id="tS" value="${esc(st)}"></label><label class="f">Hasta<input type="time" id="tE" value="${esc(en)}"></label></div>`}
+function wireTime(cb){
+ $('tT').onclick=e=>{const b=e.target.closest('[data-tt]');if(!b)return;for(const x of $('tT').children)x.setAttribute('aria-pressed',x===b);
+  if(b.dataset.tt==='x'){$('tC').hidden=false;$('tS').focus()}else{const[a,c]=TT[+b.dataset.tt];$('tS').value=a;$('tE').value=c;$('tC').hidden=true}cb&&cb()};
+ $('tS').oninput=$('tE').oninput=()=>{$('tTx').textContent=$('tS').value+' – '+$('tE').value;cb&&cb()};
+}
+const typeBlock=t=>`<div class="f">Tipo<div class="chips tsm" id="tY">${[...new Set([...TIPOS,t])].map(x=>`<button type="button" class="chip" data-t="${esc(x)}" aria-pressed="${x===t}">${esc(SHORT(x))}</button>`).join('')}</div></div>`;
+function wireType(set){$('tY').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;set(b.dataset.t);for(const x of $('tY').children)x.setAttribute('aria-pressed',x===b)}}
+const spanM=()=>((toM($('tE').value)-toM($('tS').value))%1440+1440)%1440;
 function pDaySheet(dates){
  const one=dates.length===1,date=dates[0],dt=parseYmd(date),wd=(dt.getDay()+6)%7,today=ymd(new Date());
  const os=one?outings().filter(o=>onDate(o,date)).sort((a,b)=>toM(a.start)-toM(b.start)):[];
  const lg=one?prediMonth(dt).entries.filter(x=>x.date===date):[];
  const wds=[...new Set(dates.map(x=>(parseYmd(x).getDay()+6)%7))].sort();
- const last=outings()[outings().length-1];let tipo=last?last.title:'Salida del grupo',s=last?last.start:'10:00',en=last?last.end:'12:00';
+ let tipo='Predicar';
  const head=one?`${DAYS[wd]} ${dt.getDate()} de ${MONTHS[dt.getMonth()]}`:`${dates.length} días: ${dates.map(x=>parseYmd(x).getDate()).join(', ')}`;
  openDlg(sheetHead(head)+`
- ${os.length?`<div class="f">Salidas de este día<ul class="elist olist">${os.map(o=>`<li><button type="button" data-po="${esc(o.id)}"><span class="dt" style="--c:${CATS.predicacion[1]}">${esc(o.start)}</span><span>${esc(o.title)}<small class="meta" style="display:block">${o.date?'Solo este día':'Cada '+DAYS[wd].toLowerCase()} · hasta ${esc(o.end)}</small></span><em>${fmtDur(dur(o))}</em></button></li>`).join('')}</ul></div>`:''}
+ ${os.length?`<div class="f">Ya tienes<ul class="elist olist">${os.map(o=>`<li><button type="button" data-po="${esc(o.id)}"><span class="dt" style="--c:${CATS.predicacion[1]}">${esc(o.start)}</span><span>${esc(SHORT(o.title))}<small class="meta" style="display:block">${o.date?'Solo este día':'Cada '+DAYS[wd].toLowerCase()} · hasta ${esc(o.end)}</small></span><em>${fmtDur(dur(o))}</em></button></li>`).join('')}</ul></div>`:''}
  ${lg.length?`<p class="meta" style="margin:0 0 10px">✓ Registrado este día: <b>${fmtDur(lg.reduce((a,x)=>a+(+x.min||0),0))}</b></p>`:''}
- <div class="f">${os.length?'Añadir otra salida':'Añadir una salida'}<div class="chips" id="qT">${[...new Set([...SALT.slice(0,5),tipo])].map(t=>`<button type="button" class="chip" data-t="${esc(t)}" aria-pressed="${t===tipo}">${esc(t)}</button>`).join('')}</div></div>
- <div class="f">Horario<div class="chips" id="qH">${QH.map(([a,b,l])=>`<button type="button" class="chip" data-h="${a}-${b}" aria-pressed="${a===s&&b===en}">${l}</button>`).join('')}</div></div>
- <div class="g2"><label class="f">Desde<input type="time" id="qS" value="${esc(s)}"></label><label class="f">Hasta<input type="time" id="qE" value="${esc(en)}"></label></div>
- <label class="qrep"><input type="checkbox" id="qR"><span>Repetir cada semana${wds.length?' ('+wds.map(x=>DAYS[x].slice(0,3).toLowerCase()).join(', ')+')':''}</span></label>
- <p class="meta" id="qSum" style="margin:6px 0 0"></p>
- <div class="row sh-f">${one&&date<=today?'<button class="btn" type="button" id="qLog">Registrar tiempo</button>':''}<span class="sp"></span><button class="btn main" type="button" id="qOk">Añadir</button></div>`);
- const sum=()=>{const d=((toM($('qE').value)-toM($('qS').value))%1440+1440)%1440;$('qSum').textContent=d?(dates.length>1&&!$('qR').checked?`${fmtDur(d)} cada día · ${fmtDur(d*dates.length)} en total`:$('qR').checked?`${fmtDur(d*wds.length)} a la semana`:fmtDur(d)):''};
- const syncH=()=>{for(const x of $('qH').children)x.setAttribute('aria-pressed',x.dataset.h===$('qS').value+'-'+$('qE').value);sum()};sum();
- $('qS').oninput=$('qE').oninput=syncH;$('qR').onchange=sum;
- $('qT').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tipo=b.dataset.t;for(const x of $('qT').children)x.setAttribute('aria-pressed',x===b)};
- $('qH').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;const[a,c]=b.dataset.h.split('-');$('qS').value=a;$('qE').value=c;syncH()};
+ ${os.length?'<h3 style="margin:6px 0 0;font-size:16px">Añadir otra</h3>':''}
+ ${timeBlock('10:00','12:00')}
+ ${typeBlock(tipo)}
+ <label class="qrep"><input type="checkbox" id="qR"><span>Repetir ${wds.length===1?'todos los '+DAYS[wds[0]].toLowerCase()+(DAYS[wds[0]].endsWith('s')?'':'s'):'cada semana ('+wds.map(x=>DAYS[x].slice(0,3).toLowerCase()).join(', ')+')'}</span></label>
+ <p class="osum" id="qSum"></p>
+ <div class="row sh-f">${one&&date<=today?'<button class="btn" type="button" id="qLog">Registrar tiempo</button>':''}<span class="sp"></span><button class="btn main big2" type="button" id="qOk">Añadir</button></div>`);
+ const sum=()=>{const d=spanM();$('qSum').innerHTML=d?(dates.length>1&&!$('qR').checked?`<b>${fmtDur(d)}</b> cada día · ${fmtDur(d*dates.length)} en total`:$('qR').checked?`<b>${fmtDur(d*wds.length)}</b> a la semana`:`<b>${fmtDur(d)}</b> de predicación`):''};
+ sum();wireTime(sum);wireType(t=>tipo=t);$('qR').onchange=sum;
  const lb=$('qLog');if(lb)lb.onclick=()=>{closeDlg();prediSheet(date)};
  $('dlgIn').querySelector('.olist')?.addEventListener('click',e=>{const b=e.target.closest('[data-po]');if(!b)return;const o=outings().find(x=>x.id===b.dataset.po);if(!o)return;closeDlg();
-  sheetMenu(`${o.title} · ${o.start}–${o.end}`,[{l:'Cambiar',d:o.date?'Hora o tipo de esta salida':'Cambia la salida de todas las semanas',ic:'edit',f:()=>outingSheet(o)},
+  sheetMenu(`${SHORT(o.title)} · ${o.start}–${o.end}`,[{l:'Cambiar',d:o.date?'Hora o tipo de esta salida':'Cambia la salida de todas las semanas',ic:'edit',f:()=>outingSheet(o)},
    ...(o.date?[]:[{l:'Quitar solo este día',d:'Las demás semanas se queda igual',ic:'x',f:()=>saveItem({id:o.id,skip:[...(o.skip||[]).filter(x=>x>=today),date]},'Quitada el '+dt.getDate()+' de '+MONTHS[dt.getMonth()])}]),
    {l:o.date?'Borrar':'Borrar todas las semanas',ic:'trash',red:true,f:()=>delItem(o)}])});
- $('qOk').onclick=()=>{const st=$('qS').value||'10:00',et=$('qE').value||'12:00',base={title:tipo,start:st,end:et,cat:'predicacion'};
+ $('qOk').onclick=()=>{const st=$('tS').value||'10:00',et=$('tE').value||'12:00',base={title:tipo,start:st,end:et,cat:'predicacion'};
   const vs=$('qR').checked?[{...base,id:uid(),days:wds}]:dates.map(x=>({...base,id:uid(),date:x,days:[(parseYmd(x).getDay()+6)%7]}));
-  closeDlg();pcSel=null;setAll('rutina',[...rutina().map(x=>({...x})),...vs],vs.length>1?`${vs.length} salidas añadidas`:'Salida añadida: '+tipo)};
+  closeDlg();pcSel=null;setAll('rutina',[...rutina().map(x=>({...x})),...vs],vs.length>1?`${vs.length} salidas añadidas`:'Salida añadida: '+SHORT(tipo))};
 }
 
 /* ================= CUADRANTE: PDF (sin IA) o foto (con IA), solo días como responsable ================= */
@@ -1588,7 +1659,7 @@ Usa seguro:false si dudas de la persona, de la fecha o de si es el responsable.`
  j.turnos=(Array.isArray(j.turnos)?j.turnos:[]).filter(t=>t&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)&&ok(t.start)&&(also||t.encargado)).map(t=>({date:t.date,start:toT(toM(t.start)),end:ok(t.end)?toT(toM(t.end)):toT(toM(t.start)+120),lugar:String(t.lugar||'').slice(0,40),tipo:String(t.tipo||'').slice(0,20),encargado:!!t.encargado,disp:false,seguro:t.seguro!==false,comp:(Array.isArray(t.companeros)?t.companeros:[]).map(String).slice(0,8)})).sort((a,b)=>a.date.localeCompare(b.date)||toM(a.start)-toM(b.start));
  j.via='ia';return j;
 }
-const rosterTitle=(t,j)=>{const tp=/ppam|carrit/i.test(t.tipo)?'PPAM':/grupo/i.test(t.tipo)?'Salida del grupo':/ppoc/i.test(t.tipo)||/ppoc/i.test(j.titulo||'')?'PPOC':'Predicación';return(tp+(t.lugar?' · '+t.lugar.replace(/^./,c=>c.toUpperCase()).replace(/\B\S+/g,w=>w.toLowerCase()):'')+(t.encargado?' · responsable':'')).slice(0,80)};
+const rosterTitle=(t,j)=>{const tp=/ppam|carrit/i.test(t.tipo)?'PPAM':/grupo/i.test(t.tipo)?'Predicar':/ppoc/i.test(t.tipo)||/ppoc/i.test(j.titulo||'')?'PPOC':'Predicación';return(tp+(t.lugar?' · '+t.lugar.replace(/^./,c=>c.toUpperCase()).replace(/\B\S+/g,w=>w.toLowerCase()):'')+(t.encargado?' · responsable':'')).slice(0,80)};
 function reviewRoster(j,name,also){
  const today=ymd(new Date()),ts=j.turnos,exists=t=>outings().some(o=>o.date===t.date&&o.start===t.start);
  const pick=new Set(ts.map((t,i)=>i).filter(i=>ts[i].date>=today&&ts[i].seguro&&!exists(ts[i])));
@@ -1656,7 +1727,7 @@ const HSUG=[
  {name:'Beber agua',cat:'comida',levels:['Un vaso al levantarme','4 vasos al día','8 vasos al día'],why:'Fácil y se nota.'},
  {name:'Preparar la reunión',cat:'espiritual',levels:['Leer los párrafos','Subrayar respuestas','Preparar un comentario'],why:'Disfrutas más y animas a otros.'},
  {name:'Ordenar 10 minutos',cat:'personal',levels:['5 minutos','10 minutos','15 minutos'],why:'Casa ordenada, mente tranquila.'}];
-function habSugHtml(){const have=new Set(S.habitos.map(h=>h.name.toLowerCase()));const list=HSUG.filter(h=>!have.has(h.name.toLowerCase()));if(!list.length)return'';
+function habSugHtml(){const have=new Set(S.habitos.map(h=>h.name.toLowerCase()));if(S.habitos.length>=3)return'';const list=HSUG.filter(h=>!have.has(h.name.toLowerCase())).slice(0,4);if(!list.length)return'';
  return `<section class="carta hsug"><div class="cab"><div><h2>Ideas para empezar</h2><p class="sub">Toca uno y empieza por el escalón más pequeño.</p></div></div><div class="hsg">${list.map(h=>`<button type="button" class="hsi" data-sug="${esc(h.name)}" style="--c:${CATS[h.cat][1]}"><i>${svgI('plus')}</i><span><b>${esc(h.name)}</b><small>Empieza: ${esc(h.levels[0])}</small></span></button>`).join('')}</div></section>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sug]');if(!b)return;const h=HSUG.find(x=>x.name===b.dataset.sug);if(!h)return;put('habitos',cleanHab({...h,id:uid(),level:0,log:{}}),'Nuevo hábito: '+h.name)});
 
@@ -1665,38 +1736,33 @@ const wkLabel=o=>o.wk&&o.wk.length?WKN.filter((_,i)=>o.wk.includes(i+1)).join(',
 const perWeek=o=>dur(o)*o.days.length*(o.wk&&o.wk.length?o.wk.length*12/52:1);
 function outingSheet(o,pre){
  const isNew=!o;pre=pre||{};
- o=o||{id:uid(),title:pre.title||'Salida del grupo',start:pre.start||'10:00',end:pre.end||'12:00',days:pre.days||[pre.day!=null?pre.day:5],cat:'predicacion',...(pre.date?{date:pre.date}:{}),...(pre.wk?{wk:pre.wk}:{})};
- let tipo=o.title,days=[...o.days],mode=o.date?'once':(o.wk&&o.wk.length?'some':'week'),wk=o.wk&&o.wk.length?[...o.wk]:[1,3];
- const T=[...new Set([...SALT,tipo])],chip=(a,v,l,on)=>`<button type="button" class="chip" ${a}="${esc(v)}" aria-pressed="${on}">${l}</button>`;
- openDlg(sheetHead(isNew?'Nueva salida':'Tu salida de predicación')+`
- <div class="f">¿Qué salida es?<div class="chips" id="oT">${T.map(t=>chip('data-t',t,esc(t),t===tipo)).join('')}</div></div>
- <div class="f">¿Se repite?<div class="seg" id="oW">${[['week','Cada semana'],['some','Algunas semanas'],['once','Solo un día']].map(([v,l])=>`<button type="button" data-w="${v}" aria-pressed="${mode===v}">${l}</button>`).join('')}</div></div>
- <div class="f" id="oDaysW">¿Qué día?<div class="chips" id="oD">${DAYS.map((d,i)=>chip('data-d',i,d.slice(0,3),days.includes(i))).join('')}</div></div>
- <div class="f" id="oWkW">¿Qué semanas del mes?<div class="chips" id="oK">${WKN.map((l,i)=>chip('data-k',i+1,l,wk.includes(i+1))).join('')}</div><small class="meta" style="font-weight:400">Por ejemplo, 1ª y 3ª = el primer y el tercer ${'martes'} de cada mes.</small></div>
- <label class="f" id="oDateW">Fecha<input type="date" id="oDate" value="${esc(o.date||pre.date||ymd(new Date()))}"></label>
- <div class="f">Horario<div class="chips" id="oH">${QH.map(([a,b,l])=>chip('data-h',a+'-'+b,l,a===o.start&&b===o.end)).join('')}</div></div>
- <div class="g2"><label class="f">Desde<input type="time" id="oS" value="${esc(o.start)}"></label><label class="f">Hasta<input type="time" id="oE" value="${esc(o.end)}"></label></div>
+ o=o||{id:uid(),title:pre.title||'Predicar',start:pre.start||'10:00',end:pre.end||'12:00',days:pre.days||(pre.day!=null?[pre.day]:[]),cat:'predicacion',...(pre.date?{date:pre.date}:{}),...(pre.wk?{wk:pre.wk}:{})};
+ let tipo=o.title,once=!!o.date,days=once?[]:[...o.days],wk=o.wk&&o.wk.length?[...o.wk]:[];
+ openDlg(sheetHead(isNew?'Añadir salida':'Tu salida')+`
+ <div class="f">¿Qué día?<div class="dtiles" id="oD">${DAYS.map((d,i)=>`<button type="button" class="dtile" data-d="${i}" aria-pressed="${!once&&days.includes(i)}"><b>${d.slice(0,3)}</b></button>`).join('')}<button type="button" class="dtile" data-d="x" aria-pressed="${once}"><b>Otra fecha</b></button></div></div>
+ <label class="f" id="oDateW" ${once?'':'hidden'}>Fecha<input type="date" id="oDate" value="${esc(o.date||pre.date||ymd(new Date()))}"></label>
+ ${timeBlock(o.start,o.end)}
+ ${typeBlock(tipo)}
+ <details class="omas" id="oMas" ${wk.length?'open':''}><summary>Más opciones</summary><div class="f">Solo algunas semanas del mes<div class="chips tsm" id="oK">${WKN.map((l,i)=>`<button type="button" class="chip" data-k="${i+1}" aria-pressed="${wk.includes(i+1)}">${l}</button>`).join('')}</div><small class="meta" style="font-weight:400" id="oKt"></small></div></details>
  <p class="osum" id="oSum"></p>
- <div class="row sh-f">${isNew?'':`<button class="btn red" type="button" id="oDel">Borrar</button><button class="btn" type="button" id="oDup">Duplicar</button>`}<span class="sp"></span>${isNew?'<button class="btn" type="button" id="oMore">Guardar y añadir otra</button>':''}<button class="btn main" type="button" id="oOk">Guardar</button></div>`);
- const vis=()=>{$('oDaysW').hidden=mode==='once';$('oWkW').hidden=mode!=='some';$('oDateW').hidden=mode!=='once';const dn=days.length?DAYS[days[0]].toLowerCase():'martes';$('oWkW').querySelector('small').textContent=`Por ejemplo, 1ª y 3ª = el primer y el tercer ${dn} de cada mes.`};
- const sum=()=>{const d=((toM($('oE').value)-toM($('oS').value))%1440+1440)%1440;if(!d){$('oSum').textContent='';return}
-  const v={days:mode==='once'?[0]:days,wk:mode==='some'?wk:[],start:$('oS').value,end:$('oE').value};const pw=perWeek(v);
-  $('oSum').innerHTML=mode==='once'?`<b>${fmtDur(d)}</b> ese día`:!days.length?'Elige al menos un día':`<b>${fmtDur(d)}</b> cada vez · unas <b>${fmtH(pw*52/12)} h al mes</b>`;
-  for(const x of $('oH').children)x.setAttribute('aria-pressed',x.dataset.h===$('oS').value+'-'+$('oE').value)};
- vis();sum();
- $('oS').oninput=$('oE').oninput=sum;
- $('oT').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tipo=b.dataset.t;for(const x of $('oT').children)x.setAttribute('aria-pressed',x===b)};
- $('oW').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;mode=b.dataset.w;for(const x of $('oW').children)x.setAttribute('aria-pressed',x===b);vis();sum()};
- $('oD').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const n=+b.dataset.d;days=days.includes(n)?days.filter(x=>x!==n):[...days,n];b.setAttribute('aria-pressed',days.includes(n));vis();sum()};
+ <div class="row sh-f">${isNew?'':'<button class="btn red" type="button" id="oDel">Borrar</button>'}<span class="sp"></span><button class="btn main big2" type="button" id="oOk">Guardar</button></div>`);
+ const sum=()=>{const d=spanM();$('oDateW').hidden=!once;$('oMas').hidden=once;
+  $('oKt').textContent=`Si no eliges ninguna, es cada semana. 1ª y 3ª = el primer y el tercer ${days.length?DAYS[days[0]].toLowerCase():'martes'} de cada mes.`;
+  if(!d){$('oSum').textContent='';return}
+  if(once){const v=$('oDate').value;$('oSum').innerHTML=`<b>${fmtDur(d)}</b>${v?' el '+DAYS[(parseYmd(v).getDay()+6)%7].toLowerCase()+' '+parseYmd(v).getDate()+' de '+MONTHS[parseYmd(v).getMonth()]:''}`;return}
+  if(!days.length){$('oSum').textContent='Toca uno o más días';return}
+  const pw=perWeek({days,wk,start:$('tS').value,end:$('tE').value});
+  const dl=days.length===1?'los '+DAYS[days[0]].toLowerCase()+(DAYS[days[0]].endsWith('s')?'':'s'):daysLabel([...days].sort());
+  $('oSum').innerHTML=`<b>${fmtDur(d)}</b> ${dl}${wk.length?' · '+wkLabel({wk}):''} · unas <b>${fmtH(pw*52/12)} h al mes</b>`};
+ sum();wireTime(sum);wireType(t=>tipo=t);$('oDate').oninput=sum;
+ $('oD').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;
+  if(b.dataset.d==='x'){once=true;days=[]}else{const n=+b.dataset.d;if(once){once=false;days=[]}days=days.includes(n)?days.filter(x=>x!==n):[...days,n]}
+  for(const x of $('oD').children)x.setAttribute('aria-pressed',x.dataset.d==='x'?once:(!once&&days.includes(+x.dataset.d)));sum()};
  $('oK').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const n=+b.dataset.k;wk=wk.includes(n)?wk.filter(x=>x!==n):[...wk,n].sort();b.setAttribute('aria-pressed',wk.includes(n));sum()};
- $('oH').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;const[a,c]=b.dataset.h.split('-');$('oS').value=a;$('oE').value=c;sum()};
- const build=id=>{const date=$('oDate').value,v={id,title:tipo,start:$('oS').value||'10:00',end:$('oE').value||'12:00',cat:'predicacion'};
-  if(mode==='once'){if(!date){$('oDate').focus();return null}v.date=date;v.days=[(parseYmd(date).getDay()+6)%7];v.wk=[]}
-  else{if(!days.length){toast('Elige al menos un día');return null}if(mode==='some'&&!wk.length){toast('Elige al menos una semana del mes');return null}v.days=[...days].sort();v.date='';v.wk=mode==='some'?[...wk]:[]}
-  return v};
- $('oOk').onclick=()=>{const v=build(o.id);if(!v)return;closeDlg();saveItem(v,'Salida guardada: '+tipo+' · '+(v.date?'el '+parseYmd(v.date).getDate():daysLabel(v.days).toLowerCase()))};
- const mo=$('oMore');if(mo)mo.onclick=()=>{const v=build(o.id);if(!v)return;saveItem(v,'Salida guardada: '+tipo);setTimeout(()=>outingSheet(null,{title:v.title,start:v.start,end:v.end,days:v.days,wk:v.wk&&v.wk.length?v.wk:null,date:v.date||''}),60)};
- const du=$('oDup');if(du)du.onclick=()=>{closeDlg();setTimeout(()=>outingSheet(null,{title:o.title,start:o.start,end:o.end,days:o.days,wk:o.wk&&o.wk.length?o.wk:null,date:o.date||''}),60)};
+ $('oOk').onclick=()=>{const v={id:o.id,title:tipo,start:$('tS').value||'10:00',end:$('tE').value||'12:00',cat:'predicacion'};
+  if(once){const date=$('oDate').value;if(!date){$('oDate').focus();return}v.date=date;v.days=[(parseYmd(date).getDay()+6)%7];v.wk=[]}
+  else{if(!days.length){toast('Toca el día de la salida');return}v.days=[...days].sort();v.date='';v.wk=[...wk]}
+  closeDlg();saveItem(v,'Salida guardada: '+SHORT(tipo)+' · '+(v.date?'el '+parseYmd(v.date).getDate():daysLabel(v.days).toLowerCase()))};
  const d=$('oDel');if(d)d.onclick=()=>{closeDlg();delItem(o)};
 }
 function fixedHtml(){
@@ -1708,6 +1774,78 @@ function fixedHtml(){
  <div class="fx">${rows}</div>
  ${once.length?`<div class="cab" style="margin:16px 0 6px"><div><h2 style="font-size:15px">Salidas sueltas</h2></div></div><ul class="elist olist">${once.slice(0,8).map(o=>`<li><button type="button" data-o="${esc(o.id)}"><span class="dt" style="--c:${CATS.predicacion[1]}">${parseYmd(o.date).getDate()}<small>${MONTHS[parseYmd(o.date).getMonth()].slice(0,3)}</small></span><span>${esc(o.title)}<small class="meta" style="display:block">${DAYS[(parseYmd(o.date).getDay()+6)%7]} · ${esc(o.start)}–${esc(o.end)}</small></span><em>${fmtDur(dur(o))}</em></button></li>`).join('')}</ul>`:''}
  <div class="row" style="margin-top:12px"><button class="btn main" type="button" id="oAdd">${svgI('plus')}Añadir salida</button>${mcp?'<button class="btn" type="button" id="oSync">Enviar a Google Calendar</button>':''}</div>`;
+}
+
+
+/* ================= ORGANIZA TU DÍA: sueño, rutina diaria y huecos libres ================= */
+const DIA_DEF={on:{aseo:true,desayuno:true,texto:true,pantallas:false,biblia:true,dientes:true,gym:false,reu:false,est:false},gym:{days:[0,2,4],start:'18:00',min:60},reu:{days:[1],start:'20:00',min:60},est:{days:[0,2,4],start:'21:00',min:30}};
+const DIA=[
+ {k:'aseo',t:'Asearme y lavarme los dientes',cat:'personal',w:'am',min:20,re:/asea|arregl|ducha|levant|despert/i,l:'Asearme y lavarme los dientes',d:'Nada más levantarte · 20 min'},
+ {k:'desayuno',t:'Desayuno',cat:'comida',w:'am',min:20,re:/desayun/i,l:'Desayunar',d:'20 min'},
+ {k:'texto',t:'Leer el texto diario',cat:'espiritual',w:'am',min:10,re:/texto diario|texto del d/i,l:'Leer el texto diario',d:'Por la mañana · 10 min'},
+ {k:'pantallas',t:'Sin pantallas',cat:'descanso',w:'pm',min:20,re:/pantalla/i,l:'Desconectar del móvil',d:'Antes de dormir · 20 min'},
+ {k:'biblia',t:'Lectura de la Biblia',cat:'espiritual',w:'pm',min:15,re:/lectura de la biblia|leer la biblia/i,l:'Leer la Biblia',d:'Por la noche · 15 min'},
+ {k:'dientes',t:'Lavarme los dientes',cat:'personal',w:'pm',min:10,re:/dientes/i,l:'Lavarme los dientes por la noche',d:'Justo antes de dormir · 10 min'},
+ {k:'gym',t:'Gimnasio',cat:'ejercicio',w:'set',re:/gimnas|\bgym\b/i,l:'Ir al gimnasio',d:'Elige los días y la hora'},
+ {k:'reu',t:'Preparar las reuniones',cat:'espiritual',w:'set',re:/prepar.*reuni/i,l:'Preparar las reuniones',d:'Elige los días y la hora'},
+ {k:'est',t:'Estudio personal',cat:'espiritual',w:'set',re:/estudio personal/i,l:'Estudio personal',d:'Elige los días y la hora'}];
+const diaDoc=()=>{const d=S.meta.find(x=>x.id==='dia');if(!d)return null;const c=JSON.parse(JSON.stringify(d));for(const k of['gym','reu','est'])c[k]={...DIA_DEF[k],...(c[k]||{})};c.on={...DIA_DEF.on,...(c.on||{})};return c};
+function diaItems(c){
+ const all=[0,1,2,3,4,5,6],out=[];let t=toM(c.wg),u=toM(c.sl);
+ for(const x of DIA.filter(x=>x.w==='am'&&c.on[x.k])){out.push({id:'dia-'+x.k,title:x.t,start:toT(t),end:toT(t+x.min),days:all,cat:x.cat});t+=x.min}
+ for(const x of DIA.filter(x=>x.w==='pm'&&c.on[x.k]).reverse()){out.push({id:'dia-'+x.k,title:x.t,start:toT(u-x.min),end:toT(u),days:all,cat:x.cat});u-=x.min}
+ for(const x of DIA.filter(x=>x.w==='set'&&c.on[x.k])){const q=c[x.k];if(!q.days.length)continue;out.push({id:'dia-'+x.k,title:x.t,start:q.start,end:toT(toM(q.start)+(+q.min||60)),days:[...q.days].sort(),cat:x.cat})}
+ return out;
+}
+function applyDia(c){
+ const base=(showEx?EX:S.rutina).map(x=>({...x}));
+ let next=base.filter(i=>{if(String(i.id).startsWith('dia-'))return false;if(i.date||i.cat==='predicacion'||i.cat==='trabajo'||i.cat==='estudio'||isSleep(i))return true;return !DIA.some(x=>c.on[x.k]&&x.re.test(i.title))});
+ let has=false;next=next.map(i=>isSleep(i)?(has=true,{...i,start:c.sl,end:c.wg}):i);
+ if(!has)next.push({id:uid(),title:'Dormir',start:c.sl,end:c.wg,days:[0,1,2,3,4,5,6],cat:'descanso'});
+ next=[...next,...diaItems(c)];
+ const p=profile(),doc={...c,id:'dia'};
+ setAll('meta',[...S.meta.filter(x=>x.id!=='dia').map(x=>p&&x.id===p.id?{...x,sl:c.sl,wg:c.wg,wmode:'yo'}:x),doc]);
+ setAll('rutina',next,'Tu día está organizado');
+}
+function gapsFor(d,c){
+ const w=toM(c.wg),L=((toM(c.sl)-w)%1440+1440)%1440||1440,rel=m=>((m-w)%1440+1440)%1440,iv=[];
+ for(const i of dayList(d)){if(isSleep(i))continue;const a=rel(toM(i.start)),e=a+dur(i);if(a<L)iv.push([a,Math.min(L,e)]);if(e>1440)iv.push([0,Math.min(L,e-1440)])}
+ iv.sort((x,y)=>x[0]-y[0]);const g=[];let cur=0;
+ for(const[a,e]of iv){if(a-cur>=30)g.push([w+cur,w+a]);cur=Math.max(cur,e)}
+ if(L-cur>=30)g.push([w+cur,w+L]);
+ return g;
+}
+function renderDia(){
+ const box=$('cDia');if(!box)return;const c=diaDoc();
+ if(!c){box.innerHTML=`<div class="diaintro"><span class="nico go">${svgI('sun')}</span><div><h2>Organiza tu día</h2><p class="sub">Dime a qué hora te quieres dormir y te digo a qué hora levantarte. Elige lo que haces cada día (lavarte los dientes, el texto diario, el gimnasio, preparar las reuniones, tu estudio personal…) y te enseño tus huecos libres.</p></div><button class="btn main" type="button" data-dia>Organizar mi día</button></div>`;return}
+ const td=todayIdx(),its=diaItems(c),slp=((toM(c.wg)-toM(c.sl))%1440+1440)%1440;
+ const ln=i=>`<p><b>${esc(i.start)}</b>${esc(i.title)}</p>`,am=its.filter(i=>DIA.find(x=>'dia-'+x.k===i.id).w==='am'),pm=its.filter(i=>DIA.find(x=>'dia-'+x.k===i.id).w==='pm').sort((a,b)=>toM(a.start)-toM(b.start)),st=its.filter(i=>DIA.find(x=>'dia-'+x.k===i.id).w==='set');
+ const rows=DAYS.map((dn,d)=>{const g=gapsFor(d,c),tot=g.reduce((s,[a,b])=>s+b-a,0);return `<div class="drow${d===td?' hoy':''}"><b>${dn.slice(0,3)}</b><div class="dgaps">${g.length?g.map(([a,b])=>`<span>${toT(a)}–${toT(b)}</span>`).join(''):'<em>Sin huecos libres</em>'}</div><small>${fmtDur(tot)} libres</small></div>`}).join('');
+ box.innerHTML=`<div class="cab"><span class="nico go">${svgI('sun')}</span><div><h2>Tu día</h2><p class="sub">Te duermes a las <b>${esc(c.sl)}</b> y te levantas a las <b>${esc(c.wg)}</b> · ${fmtDur(slp)} de sueño</p></div><button class="btn sm" type="button" data-dia>Cambiar</button></div>
+ <div class="dplan">${am.length?`<div><h3>${svgI('sun')} Al levantarte</h3><p><b>${esc(c.wg)}</b>Levantarte</p>${am.map(ln).join('')}</div>`:''}${st.length?`<div><h3>Durante la semana</h3>${st.map(i=>`<p><b>${esc(i.start)}</b>${esc(i.title)} · ${daysLabel(i.days)}</p>`).join('')}</div>`:''}${pm.length?`<div><h3>${svgI('moon')} Antes de dormir</h3>${pm.map(ln).join('')}<p><b>${esc(c.sl)}</b>A dormir</p></div>`:''}</div>
+ <h3 class="dh">Tus huecos libres</h3><div class="dgrid">${rows}</div>
+ <p class="meta" style="margin:10px 0 0">Ratos de 30 min o más entre que te levantas y te acuestas, sin contar tu rutina, trabajo, clases, reuniones ni predicación.</p>`;
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-dia]'))diaSheet()});
+function diaSheet(){
+ const p={...DEF,...(profile()||{})},r=recSleep(p),need=r.need,slp=rutina().find(isSleep);
+ const c=diaDoc()||{...JSON.parse(JSON.stringify(DIA_DEF)),sl:slp?slp.start:(p.sl||toT(r.sleep)),wg:slp?slp.end:(p.wg||toT(r.wake))};
+ const setH=x=>`<div class="dset" data-set="${x.k}" ${c.on[x.k]?'':'hidden'}><div class="chips">${DAYS.map((d,i)=>`<button type="button" class="chip" data-sd="${i}" aria-pressed="${c[x.k].days.includes(i)}">${d.slice(0,3)}</button>`).join('')}</div><div class="g2"><label class="f">A las<input type="time" data-st value="${esc(c[x.k].start)}"></label><label class="f">Durante<select data-sm>${[30,45,60,90,120].map(m=>`<option value="${m}" ${+c[x.k].min===m?'selected':''}>${fmtDur(m)}</option>`).join('')}</select></label></div></div>`;
+ openDlg(sheetHead('Organiza tu día')+`
+ <div class="g2"><label class="f">Me quiero dormir a las<input type="time" id="dSl" value="${esc(c.sl)}"></label><label class="f">Me levanto a las<input type="time" id="dWg" value="${esc(c.wg)}"></label></div>
+ <p class="osum" id="dSum"></p>
+ <div class="f" style="margin-top:6px">¿Qué quieres hacer?</div>
+ <div class="tgls" id="dT">${DIA.map(x=>`<label class="tgl"><span><b>${x.l}</b><small>${x.d}</small></span><input type="checkbox" role="switch" data-k="${x.k}" ${c.on[x.k]?'checked':''}></label>${x.w==='set'?setH(x):''}`).join('')}</div>
+ <p class="meta" style="margin:8px 0 0">Lo pongo en tu rutina y te enseño tus huecos libres. Si ya tenías algo igual, lo cambio por esto.</p>
+ <div class="row sh-f"><span class="sp"></span><button class="btn main big2" type="button" id="dOk">Guardar mi día</button></div>`);
+ const sum=()=>{const sl=$('dSl').value||c.sl,wg=$('dWg').value||c.wg,d=((toM(wg)-toM(sl))%1440+1440)%1440,ideal=toT(toM(sl)+need);
+  $('dSum').innerHTML=`Dormirás <b>${fmtDur(d)}</b>. Con ${+p.age?p.age+' años':'tu edad'} te conviene dormir ${sleepRange(p.age)}: si te duermes a las ${esc(sl)}, levántate a las <b>${ideal}</b>.${wg!==ideal?` <button class="lnk" type="button" id="dUse">Usar ${ideal}</button>`:''}`;
+  const u=$('dUse');if(u)u.onclick=()=>{$('dWg').value=ideal;sum()}};
+ sum();$('dSl').oninput=$('dWg').oninput=sum;
+ $('dT').onchange=e=>{const t=e.target;if(t.dataset.k){c.on[t.dataset.k]=t.checked;const s2=$('dT').querySelector(`[data-set="${t.dataset.k}"]`);if(s2)s2.hidden=!t.checked;return}
+  const st=t.closest('[data-set]');if(!st)return;const q=c[st.dataset.set];if(t.matches('[data-st]'))q.start=t.value||q.start;if(t.matches('[data-sm]'))q.min=+t.value};
+ $('dT').onclick=e=>{const b=e.target.closest('[data-sd]');if(!b)return;const q=c[b.closest('[data-set]').dataset.set],n=+b.dataset.sd;q.days=q.days.includes(n)?q.days.filter(x=>x!==n):[...q.days,n];b.setAttribute('aria-pressed',q.days.includes(n))};
+ $('dOk').onclick=()=>{c.sl=$('dSl').value||c.sl;c.wg=$('dWg').value||c.wg;closeDlg();applyDia(c)};
 }
 
 /* ================= EN LA NUBE: cuenta y sincronización entre dispositivos (Supabase, cifrado en el dispositivo) ================= */
@@ -1849,8 +1987,8 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;renderIns
 addEventListener('appinstalled',()=>{instEv=null;renderInstall();toast('¡Rumbo instalado! Ya lo tienes como una app más')});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!inClaude()){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 function renderInstall(){
- const b=$('cInst');if(!b)return;const done=isStandalone();
- document.body.classList.toggle('can-inst',!!instEv&&!done);
+ const b=$('cInst'),done=isStandalone();
+ document.body.classList.toggle('can-inst',!!instEv&&!done);if(!b)return;
  b.hidden=done;if(done)return;
  b.innerHTML=`<div class="cab"><span class="nico go">${svgI('down')}</span><div><h2>Instala Rumbo</h2><p class="sub">Como una app más, en el móvil o en el ordenador</p></div></div>
  <p style="margin:0 0 12px">Tendrás su icono en la pantalla de inicio o en el escritorio, se abre en su propia ventana y funciona aunque no tengas internet.</p>
@@ -1894,6 +2032,7 @@ function sleepSheet(){
  $('slOk').onclick=()=>{const[sl,wg]=$('slRes')._v;closeDlg();applySleep(sl,wg)};
 }
 function applySleep(sl,wg){
+ {const c=diaDoc();if(c){applyDia({...c,sl,wg});return}}
  const p=profile();if(p)put('meta',{...p,sl,wg,wmode:'yo'});
  const base=(showEx?EX:S.rutina).map(x=>({...x}));let has=false;
  const next=base.map(i=>{
@@ -2144,7 +2283,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#moodBox [data-m
 function renderCoach(){
  const p=profile();document.body.classList.toggle('noexam',!p||!p.done);renderNube();renderInstall();
  $('coachTitle').textContent=p&&p.name?'Tu plan, '+p.name:'Tu plan';renderProgram();
- {const q={...DEF,...(p||{})},slp=rutina().find(isSleep);$('cSleep').innerHTML=`<div class="cab"><div><h2>Tu sueño</h2><p class="sub">Necesitas ${sleepRange(q.age)}${+q.age?' con '+q.age+' años':''}</p></div></div>${slp?`<div class="slbig"><div><span>${svgI('moon')}A dormir</span><b>${esc(slp.start)}</b></div><div><span>${svgI('sun')}En pie</span><b>${esc(slp.end)}</b><small>${fmtDur(dur(slp))} de sueño</small></div></div>`:''}<button class="btn wide" type="button" data-sleep style="margin-top:12px">Calcular y cambiar</button>`}
+ renderDia();
  if(!p||!p.done){$('focos').innerHTML='<p>Todavía no has hecho el examen. </p><button class="btn main" type="button" id="coachGo">Hacer el examen</button>';$('coachGo').onclick=()=>openOnb(0);$('areas').innerHTML='';$('wheel').innerHTML='';}
  else{const ar=areas({...DEF,...p}),low=[...ar].sort((a,b)=>a.s-b.s).slice(0,3);
   $('focos').innerHTML=low.map(a=>`<div class="foco" style="--c:${a.c}"><b>${esc(a.l)} · ${a.s}/10</b><p>${esc(a.tip)}</p></div>`).join('')+careNote({...DEF,...p});
@@ -2326,6 +2465,7 @@ function wireMic(btn,ta){
 /* ================= boot ================= */
 function renderAll(){renderHoy();renderRumbo();renderCierre();renderSemana();renderHabitos();renderPredi();renderMood();renderCoach()}
 for(const n of Object.keys(S)){const v=lsLoad(n);if(v)S[n]=v.map(CLEAN[n])}
+S.rutina=S.rutina.map(i=>i.title==='Salida del grupo'?{...i,title:'Predicar'}:i);
 if(S.rutina.length)showEx=false;
 applyUI();route();renderAll();nBoot();
 $('bannerGo').onclick=()=>openOnb(0);

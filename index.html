@@ -699,6 +699,14 @@ dialog .in .f+.f,dialog .in .f+.g2,dialog .in .g2+.f{margin-top:4px}
 .qopt:not(.alt){border-color:transparent;background:var(--grad);color:#fff;box-shadow:0 6px 16px var(--glow)}.qopt:not(.alt) small{color:rgba(255,255,255,.88)}
 .qopt:active{transform:scale(.98)}
 .msg p{white-space:pre-line}
+/* ---- días fijos ---- */
+.dtiles.d7{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.d7 .dtile{min-height:52px;padding:4px 2px}.d7 .dtile b{font-size:15px}.d7 .dtile small{font-size:12px;opacity:.9}
+.fxday{border:1px solid var(--line);border-radius:16px;padding:10px 12px;display:grid;gap:10px}.fxday h4{margin:0;font-size:16px}
+.fxe{display:grid;gap:6px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.fxt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.fxt .ttile{min-height:46px;border-radius:12px}.fxt .ttile b{font-size:14.5px}.fxt .ttile small{font-size:12px}
+.fxe2{display:flex;gap:6px;align-items:center}.fxe2 select{flex:1;min-height:40px;min-width:0}.fxe2 input{width:6.6em;min-height:40px}.fxx{flex:none;color:var(--rojo)}
+.fxmore{display:inline-flex;align-items:center;gap:6px;justify-self:start;font-weight:600}.fxmore svg{width:16px;height:16px}
+#fxW{display:grid;gap:12px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -1480,18 +1488,50 @@ function renderPlanPredi(){
  const rows=DAYS.map((dn,d)=>{const its=fx.filter(o=>o.days.includes(d)).sort((a,b)=>toM(a.start)-toM(b.start));
   return `<div class="wrow${d===todayIdx()?' hoy':''}"><button type="button" class="wday" data-wa="${d}">${dn}</button><div class="wl">${its.length?its.map(o=>`<button type="button" class="wchip" data-o="${esc(o.id)}"><b>${esc(o.start)}–${esc(o.end)}</b> ${esc(SHORT(o.title))}${o.wk&&o.wk.length?` <small>${wkLabel(o)}</small>`:''}</button>`).join(''):`<button type="button" class="wfree" data-wa="${d}">Toca para añadir</button>`}</div><button type="button" class="wadd" data-wa="${d}" aria-label="Añadir el ${dn.toLowerCase()}">${svgI('plus')}</button></div>`}).join('');
  $('pPlan').innerHTML=`<div class="cab"><div><h2>Tu semana de predicación</h2><p class="sub">${fx.length?`Unas <b>${fmtH(f.week)} h</b> cada semana. Se pone sola en el calendario.`:'Pon qué haces cada día y se pone solo en el calendario.'}</p></div></div>
+ <button class="btn main wide big2" type="button" id="fxGo" style="margin-bottom:12px">${svgI('cal')}Elegir mis días fijos</button>
  <div class="wk">${rows}</div>
  ${once.length?`<h3 class="dh" style="margin:16px 0 8px">Salidas de un solo día</h3><div class="sals">${once.map(salRow).join('')}</div>`:''}`;
+}
+/* ---- Elegir los días fijos: varios días a la vez y varias salidas el mismo día ---- */
+const FXT=[['10:00','12:00','Mañana'],['17:00','19:00','Tarde']];
+function fixedWizard(){
+ const plan={};
+ for(const o of outings().filter(o=>!o.date))o.days.forEach((d,k)=>(plan[d]=plan[d]||[]).push({id:k?uid():o.id,title:o.title,start:o.start,end:o.end,wk:o.wk||[],skip:o.skip||[],gcal:k?null:o.gcal||null}));
+ for(const d in plan)plan[d].sort((a,b)=>toM(a.start)-toM(b.start));
+ const nueva=()=>({id:uid(),title:'Predicar',start:'10:00',end:'12:00',wk:[],skip:[]});
+ const TY=['Predicar','PPAM (carritos)','PPOC','Revisitas','Curso bíblico'];
+ const ent=(d,e,i)=>{const k=FXT.findIndex(x=>x[0]===e.start&&x[1]===e.end);
+  return `<div class="fxe" data-d="${d}" data-i="${i}"><div class="fxt">${FXT.map(([a,b,l],j)=>`<button type="button" class="ttile" data-t="${j}" aria-pressed="${k===j}"><b>${l}</b><small>${a}–${b}</small></button>`).join('')}<button type="button" class="ttile" data-t="x" aria-pressed="${k<0}"><b>Otra</b><small>${k<0?esc(e.start)+'–'+esc(e.end):'hora'}</small></button></div>
+  <div class="fxe2"><select data-ty aria-label="Tipo">${[...new Set([...TY,e.title])].map(t=>`<option ${t===e.title?'selected':''} value="${esc(t)}">${esc(SHORT(t))}</option>`).join('')}</select>${k<0?`<input type="time" data-s value="${esc(e.start)}" aria-label="Desde"><input type="time" data-e value="${esc(e.end)}" aria-label="Hasta">`:''}<button type="button" class="ib fxx" data-x aria-label="Quitar esta salida">✕</button></div></div>`};
+ const total=()=>Object.entries(plan).reduce((s2,[,es])=>s2+es.reduce((a,e)=>a+dur(e)*(e.wk.length?e.wk.length*12/52:1),0),0);
+ const draw=()=>{const ds=Object.keys(plan).map(Number).sort();
+  $('fxW').innerHTML=`<div class="f">¿Qué días tienes algo fijo?<div class="dtiles d7" id="fxD">${DAYS.map((d,i)=>`<button type="button" class="dtile" data-pd="${i}" aria-pressed="${!!plan[i]}"><b>${d.slice(0,3)}</b>${plan[i]&&plan[i].length>1?`<small>×${plan[i].length}</small>`:''}</button>`).join('')}</div></div>
+  ${ds.length?ds.map(d=>`<div class="fxday"><h4>${DAYS[d]}</h4>${plan[d].map((e,i)=>ent(d,e,i)).join('')}<button type="button" class="lnk fxmore" data-add="${d}">${svgI('plus')}Otra salida el ${DAYS[d].toLowerCase()}</button></div>`).join(''):'<p class="meta" style="margin:4px 0 0">Toca los días en que sales a predicar siempre.</p>'}
+  <p class="osum">${ds.length?`<b>${fmtH(total())} h a la semana</b> · unas ${fmtH(total()*52/12)} h al mes`:''}</p>`};
+ openDlg(sheetHead('Tus días fijos de predicación')+`<div id="fxW"></div><div class="row sh-f"><button class="btn" type="button" data-close>Cancelar</button><span class="sp"></span><button class="btn main big2" type="button" id="fxOk">Guardar</button></div>`);
+ draw();
+ const W=$('fxW'),at=t=>{const x=t.closest('.fxe');return x?plan[x.dataset.d][+x.dataset.i]:null};
+ W.onclick=e=>{let b;
+  if((b=e.target.closest('[data-pd]'))){const d=+b.dataset.pd;if(plan[d])delete plan[d];else plan[d]=[nueva()];draw();return}
+  if((b=e.target.closest('[data-add]'))){const d=+b.dataset.add,last=plan[d][plan[d].length-1],n=nueva();if(last&&last.start==='10:00'){n.start='17:00';n.end='19:00'}plan[d].push(n);draw();return}
+  if((b=e.target.closest('[data-x]'))){const x=b.closest('.fxe'),d=x.dataset.d;plan[d].splice(+x.dataset.i,1);if(!plan[d].length)delete plan[d];draw();return}
+  if((b=e.target.closest('[data-t]'))){const en=at(b);if(!en)return;if(b.dataset.t==='x'){if(FXT.some(x=>x[0]===en.start&&x[1]===en.end)){en.start='09:30';en.end='11:30'}}else{[en.start,en.end]=FXT[+b.dataset.t]}draw()}};
+ W.onchange=e=>{const en=at(e.target);if(!en)return;if(e.target.matches('[data-ty]'))en.title=e.target.value;if(e.target.matches('[data-s]'))en.start=e.target.value||en.start;if(e.target.matches('[data-e]'))en.end=e.target.value||en.end;W.querySelector('.osum').innerHTML=`<b>${fmtH(total())} h a la semana</b> · unas ${fmtH(total()*52/12)} h al mes`};
+ $('fxOk').onclick=()=>{
+  const base=(showEx?EX:S.rutina).map(x=>({...x})).filter(i=>!(isOuting(i)&&!i.date)),add=[];
+  for(const[d,es]of Object.entries(plan))for(const e of es)add.push({id:e.id,title:e.title,start:e.start,end:e.end,days:[+d],cat:'predicacion',...(e.wk.length?{wk:e.wk}:{}),...(e.skip.length?{skip:e.skip}:{}),...(e.gcal?{gcal:e.gcal}:{})});
+  closeDlg();setAll('rutina',[...base,...add],add.length?`Días fijos guardados: ${add.length} ${add.length===1?'salida':'salidas'} a la semana`:'Ya no tienes días fijos');
+ };
 }
 function weekDaySheet(d){
  const pl=losDia(d),date=ymd(addD(monday(),d)),os=outings().filter(o=>!o.date&&o.days.includes(d)).sort((a,b)=>toM(a.start)-toM(b.start));
  const busy=onDay(date).filter(i=>!isOuting(i)&&!i.date),fr=freeOn(date);
  openDlg(sheetHead(pl.replace(/^./,c=>c.toUpperCase()))+`
  ${os.length?`<div class="f">Ya tienes<div class="sals">${os.map(salRow).join('')}</div></div>`:''}
- <div class="f">¿Qué haces ${pl}?<div class="qopts" id="wQ">
+ <div class="f">${os.length?'Añadir otra salida '+pl:'¿Qué haces '+pl+'?'}<div class="qopts" id="wQ">
   <button type="button" class="qopt" data-qo="10:00-12:00"><b>Predicar por la mañana</b><small>10:00 – 12:00</small></button>
   <button type="button" class="qopt" data-qo="17:00-19:00"><b>Predicar por la tarde</b><small>17:00 – 19:00</small></button>
-  <button type="button" class="qopt alt" data-qo="x"><b>Otra hora u otro tipo</b><small>PPAM, PPOC, revisitas, cursos…</small></button></div></div>
+  <button type="button" class="qopt alt" data-qo="x"><b>${os.length?'Otra salida más':'Otra hora u otro tipo'}</b><small>PPAM, PPOC, revisitas, cursos…</small></button></div></div>
  ${fr.length?`<div class="f">Tienes libre ${pl}<div class="chips tsm" id="wF">${fr.map(([a,b])=>`<button type="button" class="chip free" data-fr="${toT(a)}-${toT(b)}">${toT(a)} – ${toT(b)}</button>`).join('')}</div><small class="meta" style="font-weight:400">Toca un hueco para predicar a esa hora.</small></div>`:''}
  ${busy.length?`<details class="omas"><summary>Lo que tienes ${pl} (${busy.length})</summary><div class="busy" style="margin-top:8px">${busy.map(i=>`<span style="--c:${CATS[i.cat]?CATS[i.cat][1]:'#888'}"><b>${esc(i.start)}–${esc(i.end)}</b> ${esc(i.title)}</span>`).join('')}</div></details>`:''}`);
  const box=$('dlgIn');
@@ -1509,6 +1549,7 @@ document.addEventListener('click',e=>{
  const o=e.target.closest('[data-o]');if(o){const it=rutina().find(i=>i.id===o.dataset.o);if(it)outingSheet(it);return}
  const fa=e.target.closest('[data-fa]');if(fa){outingSheet(null,{day:+fa.dataset.fa});return}
  const wa=e.target.closest('[data-wa]');if(wa){weekDaySheet(+wa.dataset.wa);return}
+ if(e.target.closest('#fxGo')){fixedWizard();return}
  if(e.target.closest('#oAdd'))outingSheet(null);
  if(e.target.closest('#oSync'))syncDialog('predicacion');
 });
@@ -2074,7 +2115,7 @@ const UA=navigator.userAgent,isIOS=/iPad|iPhone|iPod/.test(UA)||(navigator.platf
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;renderInstall()});
 addEventListener('appinstalled',()=>{instEv=null;renderInstall();toast('¡Rumbo instalado! Ya lo tienes como una app más')});
 /* ---- versiones y actualizaciones (igual que Atril): sale «Actualizar» cuando hay una versión nueva ---- */
-const VERSION='1.3.0';
+const VERSION='1.3.1';
 let swReg=null,swWait=null,updAvisado=false;
 const vnum=v=>String(v).split('.').map(Number).reduce((a,n)=>a*1000+(n||0),0);
 async function novedades(){try{const r=await fetch('novedades.json?t='+Date.now(),{cache:'no-store'});return r.ok?await r.json():null}catch(e){return null}}
